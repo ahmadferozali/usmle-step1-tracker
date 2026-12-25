@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#060a14" />
   <meta name="color-scheme" content="dark" />
-  <title>USMLE Step 1 Study Tracker (Nov 2026 – Nov 2027)</title>
+  <title>USMLE Step 1 Study Tracker (Dec 2026 – Nov 2027)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -186,7 +186,7 @@
           <button id="btnPrevDay" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Previous day">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <input id="datePicker" type="date" min="2026-11-30" max="2027-11-15" class="px-3 py-1.5 text-sm font-semibold text-cyan-100 border border-cyan-500/30 rounded-lg bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          <input id="datePicker" type="date" min="2026-12-26" max="2027-11-15" class="px-3 py-1.5 text-sm font-semibold text-cyan-100 border border-cyan-500/30 rounded-lg bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
           <button id="btnNextDay" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Next day">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
@@ -223,7 +223,7 @@
               <span id="todayStudyNumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Study Day #1</span>
               <span id="todayStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pending</span>
             </div>
-            <h2 id="todayHeading" class="text-lg sm:text-xl font-bold text-slate-50 pt-1">Monday, Nov 30, 2026</h2>
+            <h2 id="todayHeading" class="text-lg sm:text-xl font-bold text-slate-50 pt-1">Saturday, Dec 26, 2026</h2>
             <p id="todayFocusText" class="text-sm font-medium text-cyan-400"></p>
           </div>
 
@@ -279,6 +279,59 @@
             <span id="btnToggleDayDoneLabel">Mark Day Complete</span>
           </button>
         </div>
+      </div>
+
+      <!-- Current Block Checklist & Progress -->
+      <div id="currentBlockSection" class="cyber-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-cyan-500/15 pb-3.5">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400/90">Current Block Checklist</span>
+              <span id="blockPhaseBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"></span>
+              <span id="blockDateRange" class="text-[11px] text-slate-400"></span>
+            </div>
+            <h3 id="blockTitle" class="text-sm sm:text-base font-bold text-slate-50 leading-snug"></h3>
+          </div>
+          <div class="grid grid-cols-3 gap-2 shrink-0 text-center">
+            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-2.5 py-1.5 min-w-[68px]">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Total</div>
+              <div id="blockTotalTasks" class="text-sm sm:text-base font-bold text-cyan-100">0</div>
+            </div>
+            <div class="bg-slate-900/90 border border-emerald-500/25 rounded-xl px-2.5 py-1.5 min-w-[68px]">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Done</div>
+              <div id="blockDoneTasks" class="text-sm sm:text-base font-bold text-emerald-400">0</div>
+            </div>
+            <div class="bg-slate-900/90 border border-amber-500/25 rounded-xl px-2.5 py-1.5 min-w-[68px]">
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Left</div>
+              <div id="blockLeftTasks" class="text-sm sm:text-base font-bold text-amber-300">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Block Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span id="blockProgressSummary" class="text-slate-300 font-medium">0 of 0 tasks completed</span>
+            <span id="blockProgressPct" class="font-bold text-cyan-300">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-cyan-500/20">
+            <div id="blockProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Block Checklist Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" id="blockFilterBar">
+            <button type="button" data-blockfilter="all" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-cyan-400 text-slate-950">All</button>
+            <button type="button" data-blockfilter="remaining" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40">Remaining</button>
+            <button type="button" data-blockfilter="done" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40">Completed</button>
+            <button type="button" data-blockfilter="videos" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40">Videos Only</button>
+          </div>
+          <span id="blockShowingCount" class="text-[11px] text-slate-400"></span>
+        </div>
+
+        <!-- Scrollable Block Checklist Items -->
+        <div id="currentBlockChecklist" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
       </div>
 
       <!-- Advanced Progress & Productivity Dashboard -->
@@ -348,12 +401,11 @@
         </div>
         <select id="schedPhaseFilter" aria-label="Filter by Phase" class="px-3 py-2 text-xs sm:text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-200">
           <option value="ALL">All Phases</option>
-          <option value="Phase 1: Pre-GIT Foundation">Phase 1: Pre-GIT</option>
-          <option value="Phase 2: GIT 361 Block">Phase 2: GIT 361</option>
-          <option value="Phase 3: ERP 352 Block">Phase 3: ERP 352</option>
-          <option value="Phase 4: MID 363 Block">Phase 4: MID 363</option>
-          <option value="Phase 5: Summer Content Lock-In">Phase 5: Summer Lock-In</option>
-          <option value="Phase 6: Dedicated QBank & NBMEs">Phase 6: Dedicated &amp; NBMEs</option>
+          <option value="Phase 1: GIT 361 Block">Phase 1: GIT 361</option>
+          <option value="Phase 2: ERP 352 Block">Phase 2: ERP 352</option>
+          <option value="Phase 3: MID 363 Block">Phase 3: MID 363</option>
+          <option value="Phase 4: Summer Content Lock-In">Phase 4: Summer Lock-In</option>
+          <option value="Phase 5: Dedicated QBank & NBMEs">Phase 5: Dedicated &amp; NBMEs</option>
           <option value="REST">Post-Final Rests</option>
         </select>
         <select id="schedStatusFilter" aria-label="Filter by Status" class="px-3 py-2 text-xs sm:text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-200">
@@ -676,40 +728,40 @@
 
       // ---------------- Grounded Curriculum Data ----------------
       const BNB_MODULES = [
-        { id: 'bnb_05', type: 'BNB', name: '5. Cardiology', phase: 'Phase 1: Pre-GIT Fresh-Block Sprint (CVP351)', vids: 43, mins: 776, cards: 1729 },
-        { id: 'bnb_09', type: 'BNB', name: '9. Gastroenterology', phase: 'Phase 2: GIT 361 Block', vids: 28, mins: 529, cards: 1591 },
-        { id: 'bnb_19', type: 'BNB', name: '19. Renal', phase: 'Phase 5: Summer Lock-In (Continue REN364 after MID)', vids: 28, mins: 491, cards: 1607 },
-        { id: 'bnb_08', type: 'BNB', name: '8. Endocrinology', phase: 'Phase 3: ERP 352 Block', vids: 18, mins: 387, cards: 1400 },
-        { id: 'bnb_20', type: 'BNB', name: '20. Reproductive', phase: 'Phase 3: ERP 352 Block', vids: 37, mins: 435, cards: 1320 },
-        { id: 'bnb_11', type: 'BNB', name: '11. Hematology', phase: 'Phase 5: Summer Lock-In (Continue HEM352 after MID)', vids: 29, mins: 494, cards: 1593 },
-        { id: 'bnb_13', type: 'BNB', name: '13. Infectious Disease', phase: 'Phase 4 & 5: MID + Early Summer', vids: 35, mins: 693, cards: 3500 },
-        { id: 'bnb_17', type: 'BNB', name: '17. Pulmonary', phase: 'Phase 5: Summer Content Lock-In', vids: 22, mins: 373, cards: 1635 },
-        { id: 'bnb_03', type: 'BNB', name: '3. Biochemistry', phase: 'Phase 5: Summer Content Lock-In', vids: 28, mins: 544, cards: 1619 },
-        { id: 'bnb_01', type: 'BNB', name: '1. Basic Pharmacology', phase: 'Phase 5: Summer Content Lock-In', vids: 5, mins: 86, cards: 85 },
-        { id: 'bnb_12', type: 'BNB', name: '12. Immunology', phase: 'Phase 5: Summer Content Lock-In', vids: 15, mins: 317, cards: 863 },
-        { id: 'bnb_16', type: 'BNB', name: '16. Pathology (General)', phase: 'Phase 5: Summer Content Lock-In', vids: 11, mins: 182, cards: 486 },
-        { id: 'bnb_06', type: 'BNB', name: '6. Cell Biology', phase: 'Phase 5: Summer Content Lock-In', vids: 14, mins: 200, cards: 467 },
-        { id: 'bnb_10', type: 'BNB', name: '10. Genetics', phase: 'Phase 5: Summer Content Lock-In', vids: 12, mins: 146, cards: 265 },
-        { id: 'bnb_14', type: 'BNB', name: '14. Musculoskeletal', phase: 'Phase 5: Summer Content Lock-In', vids: 23, mins: 338, cards: 1107 },
-        { id: 'bnb_07', type: 'BNB', name: '7. Dermatology', phase: 'Phase 5: Summer Content Lock-In', vids: 11, mins: 151, cards: 315 },
-        { id: 'bnb_15', type: 'BNB', name: '15. Neurology', phase: 'Phase 5: Summer Content Lock-In', vids: 44, mins: 638, cards: 2644 },
-        { id: 'bnb_18', type: 'BNB', name: '18. Psychiatry', phase: 'Phase 5: Summer Content Lock-In', vids: 22, mins: 284, cards: 728 },
-        { id: 'bnb_04', type: 'BNB', name: '4. Biostats / Epidemiology', phase: 'Phase 5: Summer Content Lock-In', vids: 11, mins: 172, cards: 288 },
-        { id: 'bnb_02', type: 'BNB', name: '2. Behavioral Science & Ethics', phase: 'Phase 5: Summer Content Lock-In', vids: 6, mins: 86, cards: 238 },
+        { id: 'bnb_09', type: 'BNB', name: '9. Gastroenterology', phase: 'Phase 1: GIT 361 Block', vids: 28, mins: 529, cards: 1591 },
+        { id: 'bnb_08', type: 'BNB', name: '8. Endocrinology', phase: 'Phase 2: ERP 352 Block', vids: 18, mins: 387, cards: 1400 },
+        { id: 'bnb_20', type: 'BNB', name: '20. Reproductive', phase: 'Phase 2: ERP 352 Block', vids: 37, mins: 435, cards: 1320 },
+        { id: 'bnb_13', type: 'BNB', name: '13. Infectious Disease', phase: 'Phase 3: MID 363 Block', vids: 35, mins: 693, cards: 3500 },
+        { id: 'bnb_05', type: 'BNB', name: '5. Cardiology', phase: 'Phase 4: Summer Lock-In (Continue CVP351)', vids: 43, mins: 776, cards: 1729 },
+        { id: 'bnb_19', type: 'BNB', name: '19. Renal', phase: 'Phase 4: Summer Lock-In (Continue REN364)', vids: 28, mins: 491, cards: 1607 },
+        { id: 'bnb_11', type: 'BNB', name: '11. Hematology', phase: 'Phase 4: Summer Lock-In (Continue HEM352)', vids: 29, mins: 494, cards: 1593 },
+        { id: 'bnb_17', type: 'BNB', name: '17. Pulmonary', phase: 'Phase 4: Summer Content Lock-In', vids: 22, mins: 373, cards: 1635 },
+        { id: 'bnb_03', type: 'BNB', name: '3. Biochemistry', phase: 'Phase 4: Summer Content Lock-In', vids: 28, mins: 544, cards: 1619 },
+        { id: 'bnb_01', type: 'BNB', name: '1. Basic Pharmacology', phase: 'Phase 4: Summer Content Lock-In', vids: 5, mins: 86, cards: 85 },
+        { id: 'bnb_12', type: 'BNB', name: '12. Immunology', phase: 'Phase 4: Summer Content Lock-In', vids: 15, mins: 317, cards: 863 },
+        { id: 'bnb_16', type: 'BNB', name: '16. Pathology (General)', phase: 'Phase 4: Summer Content Lock-In', vids: 11, mins: 182, cards: 486 },
+        { id: 'bnb_06', type: 'BNB', name: '6. Cell Biology', phase: 'Phase 4: Summer Content Lock-In', vids: 14, mins: 200, cards: 467 },
+        { id: 'bnb_10', type: 'BNB', name: '10. Genetics', phase: 'Phase 4: Summer Content Lock-In', vids: 12, mins: 146, cards: 265 },
+        { id: 'bnb_14', type: 'BNB', name: '14. Musculoskeletal', phase: 'Phase 4: Summer Content Lock-In', vids: 23, mins: 338, cards: 1107 },
+        { id: 'bnb_07', type: 'BNB', name: '7. Dermatology', phase: 'Phase 4: Summer Content Lock-In', vids: 11, mins: 151, cards: 315 },
+        { id: 'bnb_15', type: 'BNB', name: '15. Neurology', phase: 'Phase 4: Summer Content Lock-In', vids: 44, mins: 638, cards: 2644 },
+        { id: 'bnb_18', type: 'BNB', name: '18. Psychiatry', phase: 'Phase 4: Summer Content Lock-In', vids: 22, mins: 284, cards: 728 },
+        { id: 'bnb_04', type: 'BNB', name: '4. Biostats / Epidemiology', phase: 'Phase 4: Summer Content Lock-In', vids: 11, mins: 172, cards: 288 },
+        { id: 'bnb_02', type: 'BNB', name: '2. Behavioral Science & Ethics', phase: 'Phase 4: Summer Content Lock-In', vids: 6, mins: 86, cards: 238 },
       ];
 
       const SKETCHY_MODULES = [
-        { id: 'sk_01', type: 'SKETCHY', name: 'Sketchy Micro: Bacteria (pp. 1–51)', phase: 'Phase 4: MID 363 Block', cards: 1289 },
-        { id: 'sk_02', type: 'SKETCHY', name: 'Sketchy Micro: Fungi (pp. 52–59)', phase: 'Phase 4: MID 363 Block', cards: 322 },
-        { id: 'sk_03', type: 'SKETCHY', name: 'Sketchy Micro: Parasites (pp. 60–75)', phase: 'Phase 4: MID 363 Block', cards: 482 },
-        { id: 'sk_04', type: 'SKETCHY', name: 'Sketchy Micro: Viruses (pp. 76–105)', phase: 'Phase 4: MID 363 Block', cards: 1021 },
-        { id: 'sk_05', type: 'SKETCHY', name: 'Sketchy Pharm: Antimicrobials (pp. 106–134)', phase: 'Phase 4: MID 363 Block', cards: 893 },
-        { id: 'sk_06', type: 'SKETCHY', name: 'Sketchy Pharm: GI & Endocrine (pp. 178+)', phase: 'Phase 2 & 3: GIT + ERP', cards: 488 },
-        { id: 'sk_07', type: 'SKETCHY', name: 'Sketchy Pharm: Autonomics (pp. 135–143)', phase: 'Phase 1: Pre-GIT Foundation', cards: 416 },
-        { id: 'sk_08', type: 'SKETCHY', name: 'Sketchy Pharm: Cardio & Kidney (pp. 144–158)', phase: 'Phase 1 & 2: Cardio + Renal', cards: 518 },
-        { id: 'sk_09', type: 'SKETCHY', name: 'Sketchy Pharm: Blood & Inflammation (pp. 159–171)', phase: 'Phase 3: ERP + Hematology', cards: 414 },
-        { id: 'sk_10', type: 'SKETCHY', name: 'Sketchy Pharm: Smooth Muscle (pp. 172–177)', phase: 'Phase 5: Summer Content Lock-In', cards: 262 },
-        { id: 'sk_11', type: 'SKETCHY', name: 'Sketchy Pharm: Neuro/Psych & Antineoplastics', phase: 'Phase 5: Summer Content Lock-In', cards: 1181 },
+        { id: 'sk_07', type: 'SKETCHY', name: 'Sketchy Pharm: Autonomics (pp. 135–143)', phase: 'Phase 4: Summer Content Lock-In', cards: 416 },
+        { id: 'sk_08', type: 'SKETCHY', name: 'Sketchy Pharm: Cardio & Kidney (pp. 144–158)', phase: 'Phase 4: Summer Content Lock-In', cards: 518 },
+        { id: 'sk_09', type: 'SKETCHY', name: 'Sketchy Pharm: Blood & Inflammation (pp. 159–171)', phase: 'Phase 4: Summer Content Lock-In', cards: 414 },
+        { id: 'sk_10', type: 'SKETCHY', name: 'Sketchy Pharm: Smooth Muscle (pp. 172–177)', phase: 'Phase 4: Summer Content Lock-In', cards: 262 },
+        { id: 'sk_01', type: 'SKETCHY', name: 'Sketchy Micro: Bacteria (pp. 1–51)', phase: 'Phase 4: Summer Content Lock-In', cards: 1289 },
+        { id: 'sk_02', type: 'SKETCHY', name: 'Sketchy Micro: Fungi (pp. 52–59)', phase: 'Phase 4: Summer Content Lock-In', cards: 322 },
+        { id: 'sk_03', type: 'SKETCHY', name: 'Sketchy Micro: Parasites (pp. 60–75)', phase: 'Phase 4: Summer Content Lock-In', cards: 482 },
+        { id: 'sk_04', type: 'SKETCHY', name: 'Sketchy Micro: Viruses (pp. 76–105)', phase: 'Phase 4: Summer Content Lock-In', cards: 1021 },
+        { id: 'sk_05', type: 'SKETCHY', name: 'Sketchy Pharm: Antimicrobials (pp. 106–134)', phase: 'Phase 4: Summer Content Lock-In', cards: 893 },
+        { id: 'sk_06', type: 'SKETCHY', name: 'Sketchy Pharm: GI & Endocrine (pp. 178+)', phase: 'Phase 4: Summer Content Lock-In', cards: 488 },
+        { id: 'sk_11', type: 'SKETCHY', name: 'Sketchy Pharm: Neuro/Psych & Antineoplastics', phase: 'Phase 4: Summer Content Lock-In', cards: 1181 },
       ];
 
       const ALL_MODULES = [...BNB_MODULES, ...SKETCHY_MODULES];
@@ -786,7 +838,7 @@
 
       function getClampedTodayIso() {
         const t = getLocalTodayIso();
-        if (t < '2026-11-30') return '2026-11-30';
+        if (t < '2026-12-26') return '2026-12-26';
         if (t > '2027-11-15') return '2027-11-15';
         return t;
       }
@@ -821,21 +873,20 @@
 
       function buildBaseCalendar() {
         const list = [];
-        let cur = new Date(Date.UTC(2026, 10, 30)); // 2026-11-30
+        let cur = new Date(Date.UTC(2026, 11, 26)); // 2026-12-26 (Saturday)
         const end = new Date(Date.UTC(2027, 10, 15)); // 2027-11-15
         while (cur <= end) {
           const iso = toIso(cur);
           const dow = cur.getUTCDay(); // 0=Sun..5=Fri..6=Sat
           let phase = 'Exam Day';
-          if (iso <= '2026-12-24') phase = 'Phase 1: Pre-GIT Foundation';
-          else if (iso <= '2027-02-17') phase = 'Phase 2: GIT 361 Block';
+          if (iso <= '2027-02-17') phase = 'Phase 1: GIT 361 Block';
           else if (iso <= '2027-02-20') phase = 'Post-GIT Rest';
-          else if (iso <= '2027-04-25') phase = 'Phase 3: ERP 352 Block';
+          else if (iso <= '2027-04-25') phase = 'Phase 2: ERP 352 Block';
           else if (iso <= '2027-04-28') phase = 'Post-ERP Rest';
-          else if (iso <= '2027-06-06') phase = 'Phase 4: MID 363 Block';
+          else if (iso <= '2027-06-06') phase = 'Phase 3: MID 363 Block';
           else if (iso <= '2027-06-09') phase = 'Post-MID Rest';
-          else if (iso <= '2027-09-10') phase = 'Phase 5: Summer Content Lock-In';
-          else if (iso <= '2027-11-14') phase = 'Phase 6: Dedicated QBank & NBMEs';
+          else if (iso <= '2027-09-10') phase = 'Phase 4: Summer Content Lock-In';
+          else if (iso <= '2027-11-14') phase = 'Phase 5: Dedicated QBank & NBMEs';
 
           let defaultType = 'Study';
           let defaultNote = '';
@@ -919,6 +970,7 @@
             if (vids.length) vidParts.push('BnB: ' + vids.map(v => `${v[0]} (${v[1]}m)`).join(', '));
             if (skVids.length) vidParts.push('Sketchy: ' + skVids.join(', '));
             queue.push({
+              blockName: label,
               focus: `${label} (Day ${i + 1}/${nDays})`,
               videos: vids,
               sketchyVideos: skVids,
@@ -933,41 +985,38 @@
           }
         }
 
-        // Phase 1 (Nov 30 - Dec 24, 22 study days): Realistic Cardio + Sketchy Autonomics/Cardio Pharm ONLY (0 QBank Qs!)
-        const p1 = counts['Phase 1: Pre-GIT Foundation'];
-        addBlock('BnB Cardiology + Sketchy Autonomics & Cardio Pharm', p1, 2100, 0, 2.5, ['cardio'], ['sp_autonomics', 'sp_cardio'], '#AK_Step1_v12::#B&B::05_Cardio & #SketchyPharm::01_Autonomic_Drugs / 02_Cardio_&_Renal', 25);
+        // Phase 1 (GIT 361: Dec 26 - Feb 10, 41 study days -> ALL 28 GI BnB finished 1 week before Feb 17 final! 0 QBank Qs!)
+        const p1 = counts['Phase 1: GIT 361 Block'];
+        addBlock('BnB Gastroenterology (GIT 361 Sync — Done 1 Wk Before Final)', p1, 1591, 0, 1.5, ['gi'], [], '#AK_Step1_v12::#B&B::09_GI', 30);
 
-        // Phase 2 (GIT 361: Dec 25 - Feb 10 -> ALL 28 GI BnB finished 1 week before Feb 17 final! 0 QBank Qs!)
-        const p2 = counts['Phase 2: GIT 361 Block'];
-        addBlock('BnB Gastroenterology (GIT 361 Sync — Done 1 Wk Before Final)', p2, 1591, 0, 1.5, ['gi'], [], '#AK_Step1_v12::#B&B::09_GI', 35);
+        // Phase 2 (ERP 352: Feb 21 - Apr 18, 49 study days -> ALL 55 Endo+Repro BnB finished 1 week before Apr 25 final! 0 QBank Qs!)
+        const p2 = counts['Phase 2: ERP 352 Block'];
+        const p2Endo = Math.round(p2 * 0.45);
+        addBlock('BnB Endocrinology (ERP 352 Sync)', p2Endo, 1400, 0, 1.5, ['endo'], [], '#AK_Step1_v12::#B&B::08_Endocrinology', 35);
+        addBlock('BnB Reproductive (ERP 352 Sync — Done 1 Wk Before Final)', p2 - p2Endo, 1320, 0, 1.5, ['repro'], [], '#AK_Step1_v12::#B&B::20_Repro', 35);
 
-        // Phase 3 (ERP 352: Feb 21 - Apr 18 -> ALL 55 Endo+Repro BnB finished 1 week before Apr 25 final! 0 QBank Qs!)
-        const p3 = counts['Phase 3: ERP 352 Block'];
-        const p3Endo = Math.round(p3 * 0.45);
-        addBlock('BnB Endocrinology (ERP 352 Sync)', p3Endo, 1400, 0, 1.5, ['endo'], [], '#AK_Step1_v12::#B&B::08_Endocrinology', 40);
-        addBlock('BnB Reproductive (ERP 352 Sync — Done 1 Wk Before Final)', p3 - p3Endo, 1320, 0, 1.5, ['repro'], [], '#AK_Step1_v12::#B&B::20_Repro', 40);
+        // Phase 3 (MID 363: Apr 29 - May 30, 27 study days -> ALL 35 ID BnB finished 1 week before Jun 6 final! 0 QBank Qs!)
+        const p3 = counts['Phase 3: MID 363 Block'];
+        addBlock('BnB Infectious Disease (MID 363 Sync — Done 1 Wk Before Final)', p3, 3500, 0, 1.8, ['id'], [], '#AK_Step1_v12::#B&B::13_Infectious_Disease', 45);
 
-        // Phase 4 (MID 363: Apr 29 - May 30 -> ALL 35 ID BnB finished 1 week before Jun 6 final! 0 QBank Qs!)
-        const p4 = counts['Phase 4: MID 363 Block'];
-        addBlock('BnB Infectious Disease (MID 363 Sync — Done 1 Wk Before Final)', p4, 3500, 0, 1.8, ['id'], [], '#AK_Step1_v12::#B&B::13_Infectious_Disease', 45);
+        // Phase 4 (Summer Lock-In: Jun 10 - Sep 10, 79 study days): Cardio -> Renal -> Hematology -> Pulm -> Sketchy Micro/Pharm -> Remaining BnB + START COURSOLOGY QBANK!
+        // Total unique cards: 1591 + 1400 + 1320 + 3500 + 15024 = 22,835 exact!
+        const p4 = counts['Phase 4: Summer Content Lock-In'];
+        addBlock('BnB Cardiology + Sketchy Autonomics & Cardio Pharm (Continue CVP351)', 10, 2100, 319, 5.5, ['cardio'], ['sp_autonomics', 'sp_cardio'], '#AK_Step1_v12::#B&B::05_Cardio & #SketchyPharm::01_Autonomic_Drugs / 02_Cardio_&_Renal', 60);
+        addBlock('BnB Renal + Sketchy Kidney Pharm (Continue REN364)', 8, 1650, 226, 5.5, ['renal'], ['sp_renal'], '#AK_Step1_v12::#B&B::19_Renal & #SketchyPharm::02_Cardio_&_Renal', 65);
+        addBlock('BnB Hematology + Sketchy Blood & Antineoplastics (Continue HEM352)', 8, 1650, 231, 5.5, ['hem'], ['sp_blood', 'sp_antineo'], '#AK_Step1_v12::#B&B::11_Hematology & #SketchyPharm::03_Blood_&_Inflammation', 65);
+        addBlock('BnB Pulmonary + Sketchy Smooth Muscle Pharm (Continue CVP351)', 7, 1650, 264, 5.5, ['pulm'], ['sp_smooth'], '#AK_Step1_v12::#B&B::18_Pulm & #SketchyPharm::04_Smooth_Muscle', 70);
+        addBlock('Sketchy Micro (Bacteria, Fungi, Viruses, Parasites) + Sketchy Antimicrobials & GI/Endo Pharm', 11, 1750, 320, 5.5, [], ['sm_bacteria', 'sm_fungi', 'sm_viruses', 'sm_parasites', 'sp_antimicrobials', 'sp_gi_endo'], '#AK_Step1_v12::#SketchyMicro::* & #SketchyPharm::07_Antimicrobials / 05_GI_&_Endocrine', 70);
+        addBlock('BnB Biochemistry + Basic Pharmacology', 9, 1704, 210, 5.5, ['basic_pharm', 'biochem'], [], '#AK_Step1_v12::#B&B::01_Basic_Pharm & 03_Biochem', 75);
+        addBlock('BnB Immunology + General Pathology', 7, 1349, 200, 5.5, ['immuno', 'path'], [], '#AK_Step1_v12::#B&B::12_Immunology & 16_Pathology', 75);
+        addBlock('BnB Cell Biology + Genetics', 4, 732, 130, 5.5, ['cell_bio', 'genetics'], [], '#AK_Step1_v12::#B&B::06_Cell_Bio & 10_Genetics', 75);
+        addBlock('BnB MSK & Dermatology', 5, 1013, 210, 5.5, ['msk', 'derm'], [], '#AK_Step1_v12::#B&B::14_MSK & 07_Derm', 75);
+        addBlock('BnB Neurology + Sketchy Neuro/Psych Pharm', 6, 900, 230, 5.5, ['neuro'], ['sp_neuro_psych'], '#AK_Step1_v12::#B&B::15_Neuro & #SketchyPharm::06_Neuro_&_Psych', 80);
+        addBlock('BnB Psychiatry, Biostats/Epi & Behavioral Science', p4 - 75, 526, 200, 5.5, ['psych', 'biostats', 'behavioral'], [], '#AK_Step1_v12::#B&B::17_Psych, 04_Biostatists/epi & 02_Behavioral', 80);
 
-        // Phase 5 (Summer Lock-In: Jun 10 - Sep 10, 79 study days): Continue Renal -> Hematology -> Pulm -> Sketchy Micro/Pharm -> Remaining BnB + START COURSOLOGY QBANK!
-        // Remaining unique cards to reach exact 22,835: 22,835 - (2100 + 1591 + 1400 + 1320 + 3500) = 12,924 cards (~163/day in 5-6h full-time summer!)
-        const p5 = counts['Phase 5: Summer Content Lock-In'];
-        addBlock('BnB Renal + Sketchy Kidney Pharm (Continue REN364)', 9, 1650, 226, 5.5, ['renal'], ['sp_renal'], '#AK_Step1_v12::#B&B::19_Renal & #SketchyPharm::02_Cardio_&_Renal', 65);
-        addBlock('BnB Hematology + Sketchy Blood & Antineoplastics (Continue HEM352)', 9, 1650, 231, 5.5, ['hem'], ['sp_blood', 'sp_antineo'], '#AK_Step1_v12::#B&B::11_Hematology & #SketchyPharm::03_Blood_&_Inflammation', 65);
-        addBlock('BnB Pulmonary + Sketchy Smooth Muscle Pharm (Continue CVP351)', 8, 1650, 264, 5.5, ['pulm'], ['sp_smooth'], '#AK_Step1_v12::#B&B::18_Pulm & #SketchyPharm::04_Smooth_Muscle', 70);
-        addBlock('Sketchy Micro (Bacteria, Fungi, Viruses, Parasites) + Sketchy Antimicrobials & GI/Endo Pharm', 12, 1750, 320, 5.5, [], ['sm_bacteria', 'sm_fungi', 'sm_viruses', 'sm_parasites', 'sp_antimicrobials', 'sp_gi_endo'], '#AK_Step1_v12::#SketchyMicro::* & #SketchyPharm::07_Antimicrobials / 05_GI_&_Endocrine', 70);
-        addBlock('BnB Biochemistry + Basic Pharmacology', 10, 1704, 210, 5.5, ['basic_pharm', 'biochem'], [], '#AK_Step1_v12::#B&B::01_Basic_Pharm & 03_Biochem', 75);
-        addBlock('BnB Immunology + General Pathology', 8, 1349, 200, 5.5, ['immuno', 'path'], [], '#AK_Step1_v12::#B&B::12_Immunology & 16_Pathology', 75);
-        addBlock('BnB Cell Biology + Genetics', 5, 732, 130, 5.5, ['cell_bio', 'genetics'], [], '#AK_Step1_v12::#B&B::06_Cell_Bio & 10_Genetics', 75);
-        addBlock('BnB MSK & Dermatology', 6, 1013, 210, 5.5, ['msk', 'derm'], [], '#AK_Step1_v12::#B&B::14_MSK & 07_Derm', 75);
-        addBlock('BnB Neurology + Sketchy Neuro/Psych Pharm', 7, 900, 230, 5.5, ['neuro'], ['sp_neuro_psych'], '#AK_Step1_v12::#B&B::15_Neuro & #SketchyPharm::06_Neuro_&_Psych', 80);
-        addBlock('BnB Psychiatry, Biostats/Epi & Behavioral Science', p5 - 74, 526, 200, 5.5, ['psych', 'biostats', 'behavioral'], [], '#AK_Step1_v12::#B&B::17_Psych, 04_Biostatists/epi & 02_Behavioral', 80);
-
-        // Phase 6 (Dedicated QBank & NBMEs: Sep 11 - Nov 14): Finish remaining Coursology QBank (~1,439 unseen Qs + incorrects) + 3 SAs + 7 NBMEs
-        const p6 = counts['Phase 6: Dedicated QBank & NBMEs'];
-        addBlock('Dedicated: Random Timed Coursology QBank + Anki Reviews Only', p6 - 10, 0, 1439, 5.5, [], [], 'Reviews Only (0 new cards)', 75);
+        // Phase 5 (Dedicated QBank & NBMEs: Sep 11 - Nov 14, 46 study days): Finish remaining Coursology QBank (1,120 unseen Qs + 400 incorrects) + 3 SAs + 7 NBMEs
+        const p5 = counts['Phase 5: Dedicated QBank & NBMEs'];
+        addBlock('Dedicated: Random Timed Coursology QBank + Anki Reviews Only', p5 - 10, 0, 1120, 5.5, [], [], 'Reviews Only (0 new cards)', 75);
         addBlock('Dedicated: Incorrects / Weak-Area Targeted Qs + Rapid Review', 10, 0, 400, 5.5, [], [], 'Reviews Only (0 new cards)', 65);
 
         return queue;
@@ -999,6 +1048,7 @@
           rescheduledAddons: {}, // targetDate -> { videos: [[t,m,from]], cards: n, qs: n }
           rescheduledSources: {}, // sourceDate -> { videos: [title], cards: n, qs: n }
           calSelectedDate: getClampedTodayIso(),
+          blockCheckFilter: 'all',
         };
       }
 
@@ -1112,6 +1162,7 @@
             const extraMins = carriedIn.videos.reduce((a, v) => a + v[1], 0) + (rAdd && rAdd.videos ? rAdd.videos.reduce((a, v) => a + v[1], 0) : 0);
             const hrs = Number((rawTask.hrs + extraMins / 60 + ((carriedIn.cards + (rAdd ? rAdd.cards : 0)) > 0 ? 0.3 : 0)).toFixed(1));
             task = {
+              blockName: rawTask.blockName || rawTask.focus,
               focus: rawTask.focus,
               videos: vids,
               sketchyVideos: rawTask.sketchyVideos || [],
@@ -1147,6 +1198,7 @@
             phase: base.phase,
             dayType,
             studyNum,
+            blockName: task.blockName || '',
             focus: task.focus,
             videos: task.videos || [],
             sketchyVideos: task.sketchyVideos || [],
@@ -1201,6 +1253,188 @@
         document.getElementById('barMods').style.width = `${modsPct}%`;
       }
 
+      // ---------------- Shared Day Checklist Builder + Current Block Checklist ----------------
+      function getDayChecklistItems(day) {
+        const items = [];
+        const spd = Number(state.bnbSpeed) || 1.5;
+        if (day.dayType === 'Study') {
+          if (day.videos && day.videos.length > 0) {
+            day.videos.forEach((v) => {
+              const adjMin = Math.max(3, Math.round(v[1] / spd));
+              const tag = v[2] ? ` <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Rolled from ${v[2]}</span>` : '';
+              items.push({ key: `vid_${v[0]}`, category: 'video', label: `Watch BnB: ${v[0]} (${v[1]}m)${tag}`, est: `~${adjMin}m @${spd}x` });
+            });
+          }
+          if (day.sketchyVideos && day.sketchyVideos.length > 0) {
+            day.sketchyVideos.forEach((sv) => {
+              items.push({ key: `sk_${sv}`, category: 'video', label: `Watch Sketchy: ${sv}`, est: '~14m' });
+            });
+          }
+          if ((!day.videos || !day.videos.length) && (!day.sketchyVideos || !day.sketchyVideos.length) && !day.extraTask && day.qs === 0) {
+            items.push({ key: 'videos', category: 'study', label: `Study focus: ${day.focus}`, est: `~${Math.round(day.hrs * 60)}m` });
+          }
+          if (day.extraTask) {
+            items.push({ key: 'extra', category: 'study', label: day.extraTask, est: '~20m' });
+          }
+          if (day.cards > 0) {
+            const cardEst = Math.max(10, Math.round(day.cards * 0.45));
+            const tagHint = day.ankiTag ? ` <span class="block text-[11px] font-mono text-cyan-400/90 mt-0.5">Tag: ${day.ankiTag}</span>` : '';
+            items.push({ key: 'newCards', category: 'anki', label: `Unsuspend & complete ${day.cards} new AnKing cards${tagHint}`, est: `~${cardEst}m` });
+          }
+          items.push({ key: 'reviews', category: 'anki', label: 'Complete all due daily AnKing review cards', est: `~${day.revMins || 35}m` });
+          if (day.qs > 0) {
+            const qEst = Math.round(day.qs * 2.5);
+            items.push({ key: 'qbank', category: 'qbank', label: `Complete & review ${day.qs} Coursology QBank questions`, est: `~${qEst}m` });
+          }
+        } else if (day.dayType === 'NBME / SA') {
+          items.push({ key: 'exam', category: 'exam', label: `Take full timed exam: ${day.focus}`, est: '~4.5h' });
+          items.push({ key: 'review', category: 'exam', label: 'Review incorrects & log score in QBank & NBMEs tab', est: '~1.5h' });
+          items.push({ key: 'reviews', category: 'anki', label: 'Complete daily AnKing reviews (light if needed)', est: '~30m' });
+        } else if (day.dayType === 'Final Prep') {
+          items.push({ key: 'school', category: 'study', label: 'Final Week: Focus on School Block Final review (All BnB videos done!)', est: 'School' });
+          items.push({ key: 'reviews', category: 'anki', label: 'Keep up with daily AnKing reviews only (0 new cards)', est: '~40m' });
+        } else if (day.dayType === 'Buffer') {
+          items.push({ key: 'rest', category: 'rest', label: 'Rest & recharge (or change Day Type to Study if catching up)', est: 'Rest' });
+          items.push({ key: 'reviews', category: 'anki', label: 'Optional: clear due AnKing reviews', est: '~30m' });
+        } else {
+          items.push({ key: 'rest', category: 'rest', label: day.focus, est: '' });
+        }
+        return items;
+      }
+
+      function renderCurrentBlockChecklist(schedule) {
+        const selIdx = Math.max(0, schedule.findIndex(d => d.date === state.selectedDate));
+        const curDay = schedule[selIdx];
+
+        // Resolve the active study block for the selected day (or nearest study day in same phase / upcoming)
+        let anchorDay = (curDay && curDay.dayType === 'Study' && curDay.blockName) ? curDay : null;
+        if (!anchorDay && curDay) {
+          anchorDay = schedule.slice(selIdx).find(d => d.dayType === 'Study' && d.blockName && d.phase === curDay.phase)
+            || schedule.slice(0, selIdx).reverse().find(d => d.dayType === 'Study' && d.blockName && d.phase === curDay.phase)
+            || schedule.slice(selIdx).find(d => d.dayType === 'Study' && d.blockName)
+            || schedule.slice(0, selIdx).reverse().find(d => d.dayType === 'Study' && d.blockName);
+        }
+
+        const section = document.getElementById('currentBlockSection');
+        if (!anchorDay) {
+          if (section) section.classList.add('hidden');
+          return;
+        }
+        if (section) section.classList.remove('hidden');
+
+        const blockName = anchorDay.blockName;
+        const blockPhase = anchorDay.phase;
+        const blockDays = schedule.filter(d => d.dayType === 'Study' && d.blockName === blockName);
+
+        // Flatten all tasks across all days of this block
+        const allBlockTasks = [];
+        blockDays.forEach(d => {
+          const dChecks = state.dayChecks[d.date] || {};
+          const dItems = getDayChecklistItems(d);
+          dItems.forEach(it => {
+            const isChecked = !!dChecks[it.key] || !!d.done;
+            allBlockTasks.push({
+              date: d.date,
+              studyNum: d.studyNum,
+              key: it.key,
+              category: it.category,
+              label: it.label,
+              est: it.est,
+              checked: isChecked,
+              dayItemsCount: dItems.length,
+            });
+          });
+        });
+
+        const totalCount = allBlockTasks.length;
+        const doneCount = allBlockTasks.filter(t => t.checked).length;
+        const leftCount = Math.max(0, totalCount - doneCount);
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        document.getElementById('blockPhaseBadge').textContent = blockPhase;
+        document.getElementById('blockTitle').textContent = blockName;
+        if (blockDays.length > 0) {
+          const firstD = formatShortDate(blockDays[0].date);
+          const lastD = formatShortDate(blockDays[blockDays.length - 1].date);
+          document.getElementById('blockDateRange').textContent = `${firstD} – ${lastD} (${blockDays.length} study days)`;
+        }
+        document.getElementById('blockTotalTasks').textContent = totalCount.toLocaleString();
+        document.getElementById('blockDoneTasks').textContent = doneCount.toLocaleString();
+        document.getElementById('blockLeftTasks').textContent = leftCount.toLocaleString();
+        document.getElementById('blockProgressSummary').textContent = `${doneCount} of ${totalCount} tasks completed · ${leftCount} left`;
+        document.getElementById('blockProgressPct').textContent = `${pct}%`;
+        document.getElementById('blockProgressBar').style.width = `${pct}%`;
+
+        // Update filter button active styling
+        const activeFilter = state.blockCheckFilter || 'all';
+        document.querySelectorAll('.block-filter-btn').forEach(btn => {
+          const isAct = btn.dataset.blockfilter === activeFilter;
+          btn.className = isAct
+            ? 'block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-cyan-400 text-slate-950'
+            : 'block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40';
+        });
+
+        const visibleTasks = allBlockTasks.filter(t => {
+          if (activeFilter === 'remaining') return !t.checked;
+          if (activeFilter === 'done') return t.checked;
+          if (activeFilter === 'videos') return t.category === 'video';
+          return true;
+        });
+
+        document.getElementById('blockShowingCount').textContent = `Showing ${visibleTasks.length} of ${totalCount} tasks`;
+
+        const listEl = document.getElementById('currentBlockChecklist');
+        if (!visibleTasks.length) {
+          listEl.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center rounded-xl border border-cyan-500/15 bg-slate-900/50">${activeFilter === 'remaining' ? 'All tasks in this block are completed!' : 'No tasks match this filter.'}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = visibleTasks.map(t => {
+          const isSelectedDay = t.date === state.selectedDate;
+          return `
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${t.checked ? 'border-emerald-500/30 bg-emerald-500/10' : isSelectedDay ? 'border-cyan-400/45 bg-cyan-500/10' : 'border-cyan-500/15 bg-slate-900/70 hover:border-cyan-400/35'} transition">
+              <label class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <input type="checkbox" data-bdate="${t.date}" data-bkey="${t.key}" ${t.checked ? 'checked' : ''} class="block-check-input mt-0.5 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <span class="text-xs sm:text-sm ${t.checked ? 'line-through text-slate-400' : 'text-slate-200'} leading-snug">${t.label}</span>
+                </div>
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-jumpdate="${t.date}" class="block-jump-date px-2 py-0.5 text-[10px] font-semibold rounded-md ${isSelectedDay ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-cyan-300 border border-slate-700'} transition" title="Open this day in Today view">${formatShortDate(t.date)}</button>
+                ${t.est ? `<span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-800/90 text-cyan-300 border border-cyan-500/25">${t.est}</span>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.block-check-input').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const bDate = e.target.dataset.bdate;
+            const bKey = e.target.dataset.bkey;
+            const targetDay = schedule.find(d => d.date === bDate);
+            if (!targetDay) return;
+            if (!state.dayChecks[bDate]) state.dayChecks[bDate] = {};
+            const dayItems = getDayChecklistItems(targetDay);
+            // If day was previously marked done as a whole without individual keys, hydrate first
+            if (state.dayDone[bDate] && !e.target.checked) {
+              dayItems.forEach(it => { if (state.dayChecks[bDate][it.key] === undefined) state.dayChecks[bDate][it.key] = true; });
+            }
+            state.dayChecks[bDate][bKey] = e.target.checked;
+            state.dayDone[bDate] = dayItems.every(it => !!state.dayChecks[bDate][it.key]);
+            saveState();
+            renderAll();
+          });
+        });
+
+        listEl.querySelectorAll('.block-jump-date').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDate = btn.dataset.jumpdate;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
       // ---------------- Render Tab 1: Today ----------------
       function renderToday(schedule) {
         const idx = schedule.findIndex(d => d.date === state.selectedDate);
@@ -1231,52 +1465,9 @@
         document.getElementById('todayTargetCards').textContent = day.cards.toLocaleString();
         document.getElementById('todayTargetQs').textContent = day.qs.toLocaleString();
 
-        // Build daily checklist items
+        // Build daily checklist items via shared helper
         const checks = state.dayChecks[day.date] || {};
-        const items = [];
-        const spd = Number(state.bnbSpeed) || 1.5;
-        if (day.dayType === 'Study') {
-          if (day.videos && day.videos.length > 0) {
-            day.videos.forEach((v) => {
-              const adjMin = Math.max(3, Math.round(v[1] / spd));
-              const tag = v[2] ? ` <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Rolled from ${v[2]}</span>` : '';
-              items.push({ key: `vid_${v[0]}`, label: `Watch BnB: ${v[0]} (${v[1]}m)${tag}`, est: `~${adjMin}m @${spd}x` });
-            });
-          }
-          if (day.sketchyVideos && day.sketchyVideos.length > 0) {
-            day.sketchyVideos.forEach((sv) => {
-              items.push({ key: `sk_${sv}`, label: `Watch Sketchy: ${sv}`, est: '~14m' });
-            });
-          }
-          if ((!day.videos || !day.videos.length) && (!day.sketchyVideos || !day.sketchyVideos.length) && !day.extraTask && day.qs === 0) {
-            items.push({ key: 'videos', label: `Study focus: ${day.focus}`, est: `~${Math.round(day.hrs * 60)}m` });
-          }
-          if (day.extraTask) {
-            items.push({ key: 'extra', label: day.extraTask, est: '~20m' });
-          }
-          if (day.cards > 0) {
-            const cardEst = Math.max(10, Math.round(day.cards * 0.45));
-            const tagHint = day.ankiTag ? ` <span class="block text-[11px] font-mono text-cyan-400/90 mt-0.5">Tag: ${day.ankiTag}</span>` : '';
-            items.push({ key: 'newCards', label: `Unsuspend & complete ${day.cards} new AnKing cards${tagHint}`, est: `~${cardEst}m` });
-          }
-          items.push({ key: 'reviews', label: 'Complete all due daily AnKing review cards', est: `~${day.revMins || 35}m` });
-          if (day.qs > 0) {
-            const qEst = Math.round(day.qs * 2.5);
-            items.push({ key: 'qbank', label: `Complete & review ${day.qs} Coursology QBank questions`, est: `~${qEst}m` });
-          }
-        } else if (day.dayType === 'NBME / SA') {
-          items.push({ key: 'exam', label: `Take full timed exam: ${day.focus}`, est: '~4.5h' });
-          items.push({ key: 'review', label: 'Review incorrects & log score in QBank & NBMEs tab', est: '~1.5h' });
-          items.push({ key: 'reviews', label: 'Complete daily AnKing reviews (light if needed)', est: '~30m' });
-        } else if (day.dayType === 'Final Prep') {
-          items.push({ key: 'school', label: 'Final Week: Focus on School Block Final review (All BnB videos done!)', est: 'School' });
-          items.push({ key: 'reviews', label: 'Keep up with daily AnKing reviews only (0 new cards)', est: '~40m' });
-        } else if (day.dayType === 'Buffer') {
-          items.push({ key: 'rest', label: 'Rest & recharge (or change Day Type to Study if catching up)', est: 'Rest' });
-          items.push({ key: 'reviews', label: 'Optional: clear due AnKing reviews', est: '~30m' });
-        } else {
-          items.push({ key: 'rest', label: day.focus, est: '' });
-        }
+        const items = getDayChecklistItems(day);
 
         const container = document.getElementById('dailyChecklistContainer');
         container.innerHTML = items.map(it => {
@@ -2151,7 +2342,7 @@
           b.className = `tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition ${active ? 'tab-active' : 'tab-inactive'}`;
         });
 
-        if (state.activeTab === 'today') { renderToday(schedule); renderAdvancedDashboard(schedule); }
+        if (state.activeTab === 'today') { renderToday(schedule); renderCurrentBlockChecklist(schedule); renderAdvancedDashboard(schedule); }
         else if (state.activeTab === 'calendar') renderCalendar(schedule);
         else if (state.activeTab === 'schedule') renderScheduleTable(schedule);
         else if (state.activeTab === 'modules') { renderBnbAndAnkiTrackers(schedule); renderModules(); }
@@ -2298,7 +2489,7 @@
       });
 
       document.getElementById('btnCalPrev').addEventListener('click', () => {
-        if (state.calYear === 2026 && state.calMonth <= 10) return;
+        if (state.calYear === 2026 && state.calMonth <= 11) return;
         state.calMonth--;
         if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
         saveState();
@@ -2316,6 +2507,14 @@
       document.getElementById('schedSearch').addEventListener('input', () => renderAll());
       document.getElementById('schedPhaseFilter').addEventListener('change', () => renderAll());
       document.getElementById('schedStatusFilter').addEventListener('change', () => renderAll());
+
+      document.querySelectorAll('.block-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.blockCheckFilter = btn.dataset.blockfilter;
+          saveState();
+          renderAll();
+        });
+      });
 
       document.querySelectorAll('.mod-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
