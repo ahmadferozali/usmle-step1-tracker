@@ -1,0 +1,2524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#060a14" />
+  <meta name="color-scheme" content="dark" />
+  <title>USMLE Step 1 Study Tracker (Nov 2026 – Nov 2027)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      background-color: #060a14;
+      color-scheme: dark;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #060a14;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 38%);
+      color: #e2e8f0;
+    }
+    .cyber-card {
+      background: rgba(13, 21, 38, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.18);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(34, 211, 238, 0.07);
+    }
+    .cyber-glow {
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+      color: #020617;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+    .tab-inactive { color: #94a3b8; }
+    .tab-inactive:hover { background-color: rgba(34, 211, 238, 0.10); color: #67e8f9; }
+    .check-item input:checked + span { text-decoration: line-through; color: #64748b; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85) hue-rotate(160deg); }
+    select option { background-color: #0f172a; color: #e2e8f0; }
+    /* Sleek dark cyan scrollbars (eliminates white scrollbar strips) */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060a14; }
+    ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }
+    /* Dark-styled checkboxes so unchecked boxes match the midnight theme */
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: #0b1324;
+      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      border-radius: 5px;
+      display: inline-grid;
+      place-content: center;
+      transition: all 0.15s ease;
+    }
+    input[type="checkbox"]::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      transform: scale(0);
+      transition: transform 0.12s ease-in-out;
+      box-shadow: inset 1em 1em #020617;
+      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    }
+    input[type="checkbox"]:checked {
+      background-color: #22d3ee;
+      border-color: #22d3ee;
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
+    }
+    input[type="checkbox"]:checked::before {
+      transform: scale(1);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased text-slate-200 selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Top Header -->
+  <header class="bg-[#080e1d]/95 backdrop-blur-md border-b border-cyan-500/20 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 text-slate-950 flex items-center justify-center font-extrabold text-sm cyber-glow">S1</div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-cyan-50 tracking-tight leading-tight">USMLE Step 1 Tracker</h1>
+          <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span>Target Exam: Mon, Nov 15, 2027 <span id="headerCountdown" class="font-semibold text-cyan-400 ml-1"></span></span>
+            <span class="text-slate-600 hidden sm:inline">•</span>
+            <span id="liveClock" class="text-cyan-300/90 font-medium"></span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnReschedulePlan" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-cyan-400/50 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Reschedule My Plan</span>
+        </button>
+        <button id="btnBackup" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-cyan-500/30 bg-slate-900/80 text-cyan-200 hover:bg-cyan-500/15 hover:border-cyan-400/50 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Backup</span>
+        </button>
+        <button id="btnResetOpen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-900/80 text-slate-400 hover:text-rose-300 hover:border-rose-500/40 hover:bg-rose-950/50 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Progress Strip + Navigation -->
+    <div class="max-w-5xl mx-auto px-4 pb-3 space-y-2.5">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-slate-400">Study Days Done</div>
+          <div class="flex items-baseline justify-between mt-0.5">
+            <span id="statDaysDone" class="text-base font-bold text-cyan-50">0 / 272</span>
+            <span id="statDaysPct" class="text-xs font-semibold text-cyan-400">0%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barDays" class="h-full bg-gradient-to-r from-cyan-500 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-slate-400">AnKing Unique Cards</div>
+          <div class="flex items-baseline justify-between mt-0.5">
+            <span id="statCards" class="text-base font-bold text-cyan-50">0</span>
+            <span class="text-xs text-slate-500">/ 22,835</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barCards" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-slate-400">Coursology QBank</div>
+          <div class="flex items-baseline justify-between mt-0.5">
+            <span id="statQs" class="text-base font-bold text-cyan-50">0</span>
+            <span class="text-xs text-slate-500">/ 3,660</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barQs" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-slate-400">Modules &amp; Missed</div>
+          <div class="flex items-baseline justify-between mt-0.5">
+            <span id="statMods" class="text-base font-bold text-cyan-50">0 / 31</span>
+            <span id="statMissed" class="text-xs font-medium text-amber-400">0 missed</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barMods" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-slate-900/90 border border-cyan-500/20 p-1 rounded-xl overflow-x-auto" aria-label="Main Navigation">
+        <button id="tabBtnToday" type="button" data-tab="today" class="tab-btn flex-1 min-w-[78px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-active">Today</button>
+        <button id="tabBtnCalendar" type="button" data-tab="calendar" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">Calendar</button>
+        <button id="tabBtnSchedule" type="button" data-tab="schedule" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">Schedule</button>
+        <button id="tabBtnModules" type="button" data-tab="modules" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">Modules</button>
+        <button id="tabBtnQbank" type="button" data-tab="qbank" class="tab-btn flex-1 min-w-[100px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">QBank &amp; NBMEs</button>
+        <button id="tabBtnAnalytics" type="button" data-tab="analytics" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">Analytics</button>
+        <button id="tabBtnSimulator" type="button" data-tab="simulator" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">What-If</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-5">
+
+    <!-- ==================== TAB 1: TODAY ==================== -->
+    <section id="viewToday" class="space-y-4">
+      <!-- Date Navigator Bar -->
+      <div class="cyber-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrevDay" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Previous day">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <input id="datePicker" type="date" min="2026-11-30" max="2027-11-15" class="px-3 py-1.5 text-sm font-semibold text-cyan-100 border border-cyan-500/30 rounded-lg bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          <button id="btnNextDay" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Next day">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnGoToday" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+            <span>Today</span>
+          </button>
+          <button id="btnJumpNext" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            <span>Next Unfinished Day</span>
+          </button>
+          <select id="todayTypeSelect" aria-label="Day Type" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+            <option value="Study">Study</option>
+            <option value="Buffer">Buffer (Rest / Catch-up)</option>
+            <option value="Rest">Rest</option>
+            <option value="Missed">Missed (Auto-Shift)</option>
+            <option value="Final Prep">Final Prep (Reviews Only)</option>
+            <option value="School Final">School Final Exam</option>
+            <option value="NBME / SA">NBME / Self-Assessment</option>
+            <option value="Exam Day">Step 1 Exam Day</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Daily Focus + Interactive Checklist Card -->
+      <div class="cyber-card rounded-2xl p-5 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-cyan-500/15 pb-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="todayPhaseBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phase 1</span>
+              <span id="todayStudyNumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Study Day #1</span>
+              <span id="todayStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pending</span>
+            </div>
+            <h2 id="todayHeading" class="text-lg sm:text-xl font-bold text-slate-50 pt-1">Monday, Nov 30, 2026</h2>
+            <p id="todayFocusText" class="text-sm font-medium text-cyan-400"></p>
+          </div>
+
+          <div class="flex items-center gap-3 text-right">
+            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-3 py-2">
+              <div class="text-[11px] text-slate-400">Target Hrs</div>
+              <div id="todayTargetHrs" class="text-base font-bold text-cyan-50">2.5h</div>
+            </div>
+            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-3 py-2">
+              <div class="text-[11px] text-slate-400">New Cards</div>
+              <div id="todayTargetCards" class="text-base font-bold text-emerald-400">43</div>
+            </div>
+            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-3 py-2">
+              <div class="text-[11px] text-slate-400">Target Qs</div>
+              <div id="todayTargetQs" class="text-base font-bold text-fuchsia-400">10</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist Items -->
+        <div id="dailyChecklistContainer" class="space-y-2.5"></div>
+
+        <!-- Actual Qs + Notes Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-cyan-500/15">
+          <div>
+            <label for="todayActualQs" class="block text-xs font-medium text-slate-400 mb-1">Actual Coursology Qs Done Today</label>
+            <input id="todayActualQs" type="number" min="0" max="300" placeholder="0" class="w-full px-3 py-2 text-sm border border-cyan-500/25 rounded-xl bg-slate-900/90 text-slate-100 placeholder-slate-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="todayNotes" class="block text-xs font-medium text-slate-400 mb-1">Daily Notes / Weak Topics</label>
+            <input id="todayNotes" type="text" placeholder="Jot down weak concepts, missed cards, or school exam reminders..." class="w-full px-3 py-2 text-sm border border-cyan-500/25 rounded-xl bg-slate-900/90 text-slate-100 placeholder-slate-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          </div>
+        </div>
+
+        <!-- Action Buttons: Mark Complete / Missed Auto-Shift / Catch-up Buffer -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnRolloverTasks" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-cyan-400/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 transition">
+              <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
+              <span>Roll Over Unfinished → Next Day</span>
+            </button>
+            <button id="btnMarkMissed" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition">
+              <i data-lucide="calendar-x" class="w-4 h-4"></i>
+              <span>Missed Today (Auto-Shift)</span>
+            </button>
+            <button id="btnUseBuffer" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:bg-slate-800 hover:text-cyan-200 transition">
+              <i data-lucide="fast-forward" class="w-4 h-4"></i>
+              <span>Use Next Friday Buffer to Catch Up</span>
+            </button>
+          </div>
+          <button id="btnToggleDayDone" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="btnToggleDayDoneLabel">Mark Day Complete</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Advanced Progress & Productivity Dashboard -->
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400/90">Resource Completion &amp; Productivity</h3>
+          <span id="dashProductivityBadge" class="text-xs text-slate-400"></span>
+        </div>
+        <div id="dashResourceBars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+        <div id="dashProdStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-cyan-500/15"></div>
+      </div>
+
+      <!-- Upcoming 5 Days Preview -->
+      <div class="cyber-card rounded-2xl p-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400/80 mb-3">Coming Up Next (Auto-Adjusted)</h3>
+        <div id="upcomingPreview" class="divide-y divide-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1.5: CALENDAR ==================== -->
+    <section id="viewCalendar" class="hidden space-y-4">
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <!-- Month Controls + Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/15 pb-3.5">
+          <div class="flex items-center gap-2">
+            <button id="btnCalPrev" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Previous month">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <h2 id="calMonthTitle" class="text-base sm:text-lg font-bold text-cyan-50 min-w-[165px] text-center">December 2026</h2>
+            <button id="btnCalNext" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Next month">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="btnCalToday" type="button" class="ml-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Today</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-emerald-400 bg-emerald-500/25 inline-block"></span>Done</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-amber-400 bg-amber-500/25 inline-block"></span>Partial</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-rose-500 bg-rose-500/25 inline-block"></span>Missed</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-slate-400 bg-slate-500/20 inline-block"></span>Rest</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-sky-400 bg-sky-500/25 inline-block"></span>Exam</span>
+          </div>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-cyan-400/75">
+          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="calGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+
+        <!-- Month Stats Footer -->
+        <div id="calMonthStats" class="pt-3 border-t border-cyan-500/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400"></div>
+      </div>
+
+      <!-- Calendar Day Detail Inspector -->
+      <div id="calDayInspector" class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: SCHEDULE ==================== -->
+    <section id="viewSchedule" class="hidden space-y-4">
+      <div class="cyber-card rounded-2xl p-4 flex flex-wrap items-center gap-2.5">
+        <div class="relative flex-1 min-w-[180px]">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="schedSearch" type="text" placeholder="Search module, date, NBME, Final..." class="w-full pl-9 pr-3 py-2 text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        </div>
+        <select id="schedPhaseFilter" aria-label="Filter by Phase" class="px-3 py-2 text-xs sm:text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-200">
+          <option value="ALL">All Phases</option>
+          <option value="Phase 1: Pre-GIT Foundation">Phase 1: Pre-GIT</option>
+          <option value="Phase 2: GIT 361 Block">Phase 2: GIT 361</option>
+          <option value="Phase 3: ERP 352 Block">Phase 3: ERP 352</option>
+          <option value="Phase 4: MID 363 Block">Phase 4: MID 363</option>
+          <option value="Phase 5: Summer Content Lock-In">Phase 5: Summer Lock-In</option>
+          <option value="Phase 6: Dedicated QBank & NBMEs">Phase 6: Dedicated &amp; NBMEs</option>
+          <option value="REST">Post-Final Rests</option>
+        </select>
+        <select id="schedStatusFilter" aria-label="Filter by Status" class="px-3 py-2 text-xs sm:text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-200">
+          <option value="ALL">All Statuses</option>
+          <option value="PENDING">Unfinished Study Days</option>
+          <option value="DONE">Completed Days</option>
+          <option value="MISSED">Missed Days</option>
+          <option value="BUFFER">Friday Buffers</option>
+          <option value="EXAMS">Finals &amp; NBMEs</option>
+        </select>
+      </div>
+
+      <div class="cyber-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900/95 border-b border-cyan-500/20 text-[11px] font-bold uppercase tracking-wider text-cyan-300/90">
+                <th class="py-2.5 px-3 w-10 text-center">Done</th>
+                <th class="py-2.5 px-3">Date</th>
+                <th class="py-2.5 px-3">Day Type</th>
+                <th class="py-2.5 px-3">Assigned Focus (Auto-Shifts)</th>
+                <th class="py-2.5 px-3 text-right">Cards</th>
+                <th class="py-2.5 px-3 text-right">Qs</th>
+              </tr>
+            </thead>
+            <tbody id="schedTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+        <div id="schedCountFooter" class="px-4 py-2.5 bg-slate-900/90 border-t border-cyan-500/15 text-xs text-slate-400"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MODULES ==================== -->
+    <section id="viewModules" class="hidden space-y-4">
+      <!-- BnB & AnKing Specialized Trackers -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- BnB Tracker Card -->
+        <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-cyan-50">Boards &amp; Beyond Tracker</h2>
+              <p class="text-xs text-slate-400">442 videos · 122.0h base runtime</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="bnbSpeedSelect" class="text-xs text-slate-400">Speed:</label>
+              <select id="bnbSpeedSelect" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-200">
+                <option value="1">1.0x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5" selected>1.5x</option>
+                <option value="1.75">1.75x</option>
+                <option value="2">2.0x</option>
+              </select>
+            </div>
+          </div>
+          <div id="bnbTrackerStats" class="grid grid-cols-3 gap-2"></div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="bnbTrackerBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-400 rounded-full transition-all" style="width: 0%"></div>
+          </div>
+          <div id="bnbEstFinish" class="text-xs text-cyan-300/90"></div>
+        </div>
+
+        <!-- AnKing Tracker Card -->
+        <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-cyan-50">AnKing Step 1 Tracker</h2>
+              <p class="text-xs text-slate-400">22,835 unique cards (B&amp;B + Sketchy Micro &amp; Pharm)</p>
+            </div>
+            <span id="ankiEstBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Est. Finish</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label for="ankiCompletedInput" class="block text-[11px] text-slate-400 mb-1">Cards Completed</label>
+              <input id="ankiCompletedInput" type="number" min="0" max="22835" placeholder="Auto" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+            </div>
+            <div>
+              <label for="ankiNewTargetInput" class="block text-[11px] text-slate-400 mb-1">Daily New Target</label>
+              <input id="ankiNewTargetInput" type="number" min="10" max="300" value="85" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+            </div>
+            <div>
+              <label for="ankiReviewsInput" class="block text-[11px] text-slate-400 mb-1">Current Reviews/d</label>
+              <input id="ankiReviewsInput" type="number" min="0" max="2000" value="0" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+            </div>
+            <div>
+              <label for="ankiRetentionInput" class="block text-[11px] text-slate-400 mb-1">Retention %</label>
+              <input id="ankiRetentionInput" type="number" min="50" max="100" value="88" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+            </div>
+          </div>
+          <div id="ankiTrackerReadout" class="grid grid-cols-3 gap-2 text-xs"></div>
+        </div>
+      </div>
+      <div class="cyber-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5">
+          <button id="modFilterAll" type="button" data-modfilter="ALL" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-900 text-white">All (31)</button>
+          <button id="modFilterBnb" type="button" data-modfilter="BNB" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Boards &amp; Beyond (20)</button>
+          <button id="modFilterSketchy" type="button" data-modfilter="SKETCHY" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Sketchy Micro &amp; Pharm (11)</button>
+        </div>
+        <div id="modSummaryText" class="text-xs font-medium text-cyan-300/90"></div>
+      </div>
+
+      <div id="modulesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: QBANK & NBMES ==================== -->
+    <section id="viewQbank" class="hidden space-y-5">
+      <!-- Dedicated Practice Exams -->
+      <div class="cyber-card rounded-2xl overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-cyan-50">Dedicated Practice Exams (Kept to the End)</h2>
+            <p class="text-xs text-slate-500">3 Coursology Self-Assessments + 7 NBMEs (Sep 12 – Nov 10, 2027)</p>
+          </div>
+          <span id="nbmeSummaryBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">0 / 10 Done</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900/95 border-b border-cyan-500/20 text-[11px] font-bold uppercase tracking-wider text-cyan-300/90">
+                <th class="py-2.5 px-3 w-10 text-center">Done</th>
+                <th class="py-2.5 px-3">Exam</th>
+                <th class="py-2.5 px-3">Target Date</th>
+                <th class="py-2.5 px-3 text-right">Qs</th>
+                <th class="py-2.5 px-3 text-right">Score / EPC %</th>
+              </tr>
+            </thead>
+            <tbody id="nbmeTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Coursology 26 Systems -->
+      <div class="cyber-card rounded-2xl overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-cyan-50">Coursology USMLE 1 QBank by System</h2>
+            <p class="text-xs text-slate-500">Use +10 / +20 buttons or enter your completed count directly</p>
+          </div>
+          <span id="qbankSystemSummary" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">0 / 3,653 Qs</span>
+        </div>
+        <div id="qbankSystemsList" class="divide-y divide-slate-800/80"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ANALYTICS ==================== -->
+    <section id="viewAnalytics" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-cyan-50">Weekly Study Hours (Logged)</h2>
+            <span id="anWeeklyHrsNote" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div class="relative h-64"><canvas id="chartWeeklyHours"></canvas></div>
+        </div>
+
+        <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-cyan-50">Daily Task Completion Rate (%)</h2>
+            <span id="anCompletionNote" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div class="relative h-64"><canvas id="chartDailyCompletion"></canvas></div>
+        </div>
+
+        <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-cyan-50">Resource Completion (%)</h2>
+            <span class="text-[11px] text-slate-400">Live progress across all 5 pillars</span>
+          </div>
+          <div class="relative h-64"><canvas id="chartResources"></canvas></div>
+        </div>
+
+        <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-cyan-50">NBME &amp; Self-Assessment Score Trend</h2>
+            <span id="anTrendNote" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div class="relative h-64"><canvas id="chartExamTrend"></canvas></div>
+        </div>
+      </div>
+
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-cyan-50">QBank Accuracy by Organ System (%)</h2>
+            <p class="text-xs text-slate-400">Log accuracy % next to any system in the QBank &amp; NBMEs tab to populate this graph</p>
+          </div>
+          <span id="anQbankAccNote" class="text-xs text-cyan-300"></span>
+        </div>
+        <div class="relative h-72"><canvas id="chartQbankAccuracy"></canvas></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: WHAT-IF SIMULATOR ==================== -->
+    <section id="viewSimulator" class="hidden space-y-4">
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/15 pb-3.5">
+          <div>
+            <h2 class="text-base font-bold text-cyan-50">What-If Timeline Simulator</h2>
+            <p class="text-xs text-slate-400">Test missed days, extra rest days, and pace changes without altering your real schedule</p>
+          </div>
+          <button id="btnSimReset" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-200 hover:bg-cyan-500/15 transition">Reset Sliders</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Simulated Missed Days</span><span id="simMissedVal" class="font-bold text-amber-400">0 days</span></div>
+            <input id="simMissed" type="range" min="0" max="30" value="0" class="w-full accent-cyan-400" />
+          </div>
+          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Additional Rest Days</span><span id="simRestVal" class="font-bold text-slate-300">0 days</span></div>
+            <input id="simRest" type="range" min="0" max="20" value="0" class="w-full accent-cyan-400" />
+          </div>
+          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Daily New AnKing Cards</span><span id="simCardsVal" class="font-bold text-emerald-400">95 / day</span></div>
+            <input id="simCards" type="range" min="40" max="200" step="5" value="95" class="w-full accent-cyan-400" />
+          </div>
+          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">BnB Playback Speed</span><span id="simSpeedVal" class="font-bold text-cyan-300">1.5x</span></div>
+            <input id="simSpeed" type="range" min="1" max="2" step="0.25" value="1.5" class="w-full accent-cyan-400" />
+          </div>
+          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Daily BnB Video Time</span><span id="simVidHrsVal" class="font-bold text-cyan-300">1.0 hr/d</span></div>
+            <input id="simVidHrs" type="range" min="0.5" max="4" step="0.25" value="1" class="w-full accent-cyan-400" />
+          </div>
+          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Daily QBank Target</span><span id="simQsVal" class="font-bold text-fuchsia-400">25 Qs/d</span></div>
+            <input id="simQs" type="range" min="10" max="100" step="5" value="25" class="w-full accent-cyan-400" />
+          </div>
+        </div>
+
+        <!-- Simulator Output Cards -->
+        <div id="simResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2"></div>
+        <div id="simVerdictBanner" class="p-3.5 rounded-xl border text-xs sm:text-sm font-medium"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Backup / Import Modal -->
+  <div id="modalBackup" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cyber-card rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-cyan-50">Backup &amp; Restore Progress</h3>
+        <button id="btnCloseBackup" type="button" class="p-1 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-slate-300">Your checklist saves automatically in this browser. Copy or download a JSON backup to transfer progress to another device.</p>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnDownloadJson" type="button" class="flex-1 px-3 py-2 text-xs font-semibold rounded-xl bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition">Download JSON</button>
+        <button id="btnCopyJson" type="button" class="flex-1 px-3 py-2 text-xs font-semibold rounded-xl border border-cyan-500/30 bg-slate-900 text-cyan-200 hover:bg-cyan-500/15 transition">Copy JSON</button>
+      </div>
+      <div class="space-y-2 pt-2 border-t border-cyan-500/15">
+        <div class="flex items-center justify-between">
+          <label for="importJsonInput" class="block text-xs font-semibold text-cyan-200">Restore from Backup JSON</label>
+          <label class="text-[11px] font-semibold text-cyan-300 hover:underline cursor-pointer">
+            Upload .json File
+            <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <textarea id="importJsonInput" rows="3" placeholder="Paste your saved JSON or upload a .json file..." class="w-full p-2.5 text-xs font-mono border border-cyan-500/25 rounded-xl bg-slate-950 text-cyan-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400"></textarea>
+        <div id="importConfirmBox" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs text-amber-200 space-y-2">
+          <div>This will overwrite your current saved progress. Are you sure?</div>
+          <div class="flex gap-2">
+            <button id="btnCancelImport" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
+            <button id="btnConfirmImport" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400">Confirm Overwrite</button>
+          </div>
+        </div>
+        <button id="btnImportJson" type="button" class="w-full px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition">Restore Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modalReset" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cyber-card rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+      <h3 class="text-base font-bold text-cyan-50">Reset All Progress?</h3>
+      <p class="text-xs text-slate-300">This clears all checked daily items, missed-day shifts, module ticks, QBank counts, and NBME scores back to Day 1.</p>
+      <div class="flex justify-end gap-2">
+        <button id="btnCancelReset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700">Yes, Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Intelligent Reschedule Preview Modal -->
+  <div id="modalReschedule" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="cyber-card rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-cyan-500/15 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-cyan-50">Intelligent Reschedule Preview</h3>
+          <p class="text-xs text-slate-400">Redistributes incomplete past tasks across upcoming Study days while preserving exams, block finals, and rest days.</p>
+        </div>
+        <button id="btnCloseReschedule" type="button" class="p-1 text-slate-400 hover:text-cyan-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <label class="flex items-center gap-1.5 text-slate-300">
+          Max extra video mins/day:
+          <input id="reschedMaxMins" type="number" min="15" max="90" value="35" class="w-16 px-2 py-1 rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-100 text-right" />
+        </label>
+        <label class="flex items-center gap-1.5 text-slate-300">
+          Max extra cards/day:
+          <input id="reschedMaxCards" type="number" min="15" max="150" value="45" class="w-16 px-2 py-1 rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-100 text-right" />
+        </label>
+        <button id="btnRecomputePreview" type="button" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 font-semibold">Recalculate Preview</button>
+      </div>
+      <div id="reschedulePreviewBody" class="overflow-y-auto flex-1 space-y-2 text-xs pr-1"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-cyan-500/15">
+        <button id="btnClearReschedule" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">Clear Previous Reschedules</button>
+        <div class="flex gap-2">
+          <button id="btnCancelReschedule" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button id="btnApproveReschedule" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:from-cyan-300 hover:to-teal-300 cyber-glow">Approve &amp; Apply Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-xs bg-slate-950 border border-cyan-400/50 text-cyan-200 text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl cyber-glow"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'usmle_step1_tracker_v1';
+
+      // ---------------- Grounded Curriculum Data ----------------
+      const BNB_MODULES = [
+        { id: 'bnb_05', type: 'BNB', name: '5. Cardiology', phase: 'Phase 1: Pre-GIT Fresh-Block Sprint (CVP351)', vids: 43, mins: 776, cards: 1729 },
+        { id: 'bnb_09', type: 'BNB', name: '9. Gastroenterology', phase: 'Phase 2: GIT 361 Block', vids: 28, mins: 529, cards: 1591 },
+        { id: 'bnb_19', type: 'BNB', name: '19. Renal', phase: 'Phase 5: Summer Lock-In (Continue REN364 after MID)', vids: 28, mins: 491, cards: 1607 },
+        { id: 'bnb_08', type: 'BNB', name: '8. Endocrinology', phase: 'Phase 3: ERP 352 Block', vids: 18, mins: 387, cards: 1400 },
+        { id: 'bnb_20', type: 'BNB', name: '20. Reproductive', phase: 'Phase 3: ERP 352 Block', vids: 37, mins: 435, cards: 1320 },
+        { id: 'bnb_11', type: 'BNB', name: '11. Hematology', phase: 'Phase 5: Summer Lock-In (Continue HEM352 after MID)', vids: 29, mins: 494, cards: 1593 },
+        { id: 'bnb_13', type: 'BNB', name: '13. Infectious Disease', phase: 'Phase 4 & 5: MID + Early Summer', vids: 35, mins: 693, cards: 3500 },
+        { id: 'bnb_17', type: 'BNB', name: '17. Pulmonary', phase: 'Phase 5: Summer Content Lock-In', vids: 22, mins: 373, cards: 1635 },
+        { id: 'bnb_03', type: 'BNB', name: '3. Biochemistry', phase: 'Phase 5: Summer Content Lock-In', vids: 28, mins: 544, cards: 1619 },
+        { id: 'bnb_01', type: 'BNB', name: '1. Basic Pharmacology', phase: 'Phase 5: Summer Content Lock-In', vids: 5, mins: 86, cards: 85 },
+        { id: 'bnb_12', type: 'BNB', name: '12. Immunology', phase: 'Phase 5: Summer Content Lock-In', vids: 15, mins: 317, cards: 863 },
+        { id: 'bnb_16', type: 'BNB', name: '16. Pathology (General)', phase: 'Phase 5: Summer Content Lock-In', vids: 11, mins: 182, cards: 486 },
+        { id: 'bnb_06', type: 'BNB', name: '6. Cell Biology', phase: 'Phase 5: Summer Content Lock-In', vids: 14, mins: 200, cards: 467 },
+        { id: 'bnb_10', type: 'BNB', name: '10. Genetics', phase: 'Phase 5: Summer Content Lock-In', vids: 12, mins: 146, cards: 265 },
+        { id: 'bnb_14', type: 'BNB', name: '14. Musculoskeletal', phase: 'Phase 5: Summer Content Lock-In', vids: 23, mins: 338, cards: 1107 },
+        { id: 'bnb_07', type: 'BNB', name: '7. Dermatology', phase: 'Phase 5: Summer Content Lock-In', vids: 11, mins: 151, cards: 315 },
+        { id: 'bnb_15', type: 'BNB', name: '15. Neurology', phase: 'Phase 5: Summer Content Lock-In', vids: 44, mins: 638, cards: 2644 },
+        { id: 'bnb_18', type: 'BNB', name: '18. Psychiatry', phase: 'Phase 5: Summer Content Lock-In', vids: 22, mins: 284, cards: 728 },
+        { id: 'bnb_04', type: 'BNB', name: '4. Biostats / Epidemiology', phase: 'Phase 5: Summer Content Lock-In', vids: 11, mins: 172, cards: 288 },
+        { id: 'bnb_02', type: 'BNB', name: '2. Behavioral Science & Ethics', phase: 'Phase 5: Summer Content Lock-In', vids: 6, mins: 86, cards: 238 },
+      ];
+
+      const SKETCHY_MODULES = [
+        { id: 'sk_01', type: 'SKETCHY', name: 'Sketchy Micro: Bacteria (pp. 1–51)', phase: 'Phase 4: MID 363 Block', cards: 1289 },
+        { id: 'sk_02', type: 'SKETCHY', name: 'Sketchy Micro: Fungi (pp. 52–59)', phase: 'Phase 4: MID 363 Block', cards: 322 },
+        { id: 'sk_03', type: 'SKETCHY', name: 'Sketchy Micro: Parasites (pp. 60–75)', phase: 'Phase 4: MID 363 Block', cards: 482 },
+        { id: 'sk_04', type: 'SKETCHY', name: 'Sketchy Micro: Viruses (pp. 76–105)', phase: 'Phase 4: MID 363 Block', cards: 1021 },
+        { id: 'sk_05', type: 'SKETCHY', name: 'Sketchy Pharm: Antimicrobials (pp. 106–134)', phase: 'Phase 4: MID 363 Block', cards: 893 },
+        { id: 'sk_06', type: 'SKETCHY', name: 'Sketchy Pharm: GI & Endocrine (pp. 178+)', phase: 'Phase 2 & 3: GIT + ERP', cards: 488 },
+        { id: 'sk_07', type: 'SKETCHY', name: 'Sketchy Pharm: Autonomics (pp. 135–143)', phase: 'Phase 1: Pre-GIT Foundation', cards: 416 },
+        { id: 'sk_08', type: 'SKETCHY', name: 'Sketchy Pharm: Cardio & Kidney (pp. 144–158)', phase: 'Phase 1 & 2: Cardio + Renal', cards: 518 },
+        { id: 'sk_09', type: 'SKETCHY', name: 'Sketchy Pharm: Blood & Inflammation (pp. 159–171)', phase: 'Phase 3: ERP + Hematology', cards: 414 },
+        { id: 'sk_10', type: 'SKETCHY', name: 'Sketchy Pharm: Smooth Muscle (pp. 172–177)', phase: 'Phase 5: Summer Content Lock-In', cards: 262 },
+        { id: 'sk_11', type: 'SKETCHY', name: 'Sketchy Pharm: Neuro/Psych & Antineoplastics', phase: 'Phase 5: Summer Content Lock-In', cards: 1181 },
+      ];
+
+      const ALL_MODULES = [...BNB_MODULES, ...SKETCHY_MODULES];
+
+      const PRACTICE_EXAMS = [
+        { id: 'ex_01', name: 'Self-Assessment 1 (Coursology)', date: '2027-09-12', qs: 160 },
+        { id: 'ex_02', name: 'NBME Form 1 (of 7)', date: '2027-09-19', qs: 200 },
+        { id: 'ex_03', name: 'NBME Form 2 (of 7)', date: '2027-09-26', qs: 200 },
+        { id: 'ex_04', name: 'Self-Assessment 2 (Coursology)', date: '2027-10-03', qs: 160 },
+        { id: 'ex_05', name: 'NBME Form 3 (of 7)', date: '2027-10-10', qs: 200 },
+        { id: 'ex_06', name: 'NBME Form 4 (of 7)', date: '2027-10-17', qs: 200 },
+        { id: 'ex_07', name: 'NBME Form 5 (of 7)', date: '2027-10-24', qs: 200 },
+        { id: 'ex_08', name: 'Self-Assessment 3 (Coursology)', date: '2027-10-30', qs: 160 },
+        { id: 'ex_09', name: 'NBME Form 6 (of 7)', date: '2027-11-05', qs: 200 },
+        { id: 'ex_10', name: 'NBME Form 7 (of 7)', date: '2027-11-10', qs: 200 },
+      ];
+      const EXAM_DATE_MAP = Object.fromEntries(PRACTICE_EXAMS.map(e => [e.date, e]));
+
+      const COURSOL_SYSTEMS = [
+        { id: 'sys_01', name: 'Cardiovascular System', total: 419, phase: 'Phase 5 & 6' },
+        { id: 'sys_02', name: 'Nervous System', total: 404, phase: 'Phase 5 & 6' },
+        { id: 'sys_03', name: 'Gastrointestinal & Nutrition', total: 305, phase: 'Phase 2: GIT' },
+        { id: 'sys_04', name: 'Infectious Diseases', total: 272, phase: 'Phase 4: MID' },
+        { id: 'sys_05', name: 'Pulmonary & Critical Care', total: 264, phase: 'Phase 5 & 6' },
+        { id: 'sys_06', name: 'Hematology & Oncology', total: 231, phase: 'Phase 5 & 6' },
+        { id: 'sys_07', name: 'Renal, Urinary Systems & Electrolytes', total: 226, phase: 'Phase 5 & 6' },
+        { id: 'sys_08', name: 'Endocrine, Diabetes & Metabolism', total: 199, phase: 'Phase 3: ERP' },
+        { id: 'sys_09', name: 'Psychiatric/Behavioral & Substance Use', total: 179, phase: 'Phase 5 & 6' },
+        { id: 'sys_10', name: 'Rheumatology/Orthopedics & Sports', total: 166, phase: 'Phase 5 & 6' },
+        { id: 'sys_11', name: 'Biostatistics & Epidemiology', total: 120, phase: 'Phase 5 & 6' },
+        { id: 'sys_12', name: 'Social Sciences (Ethics/Legal/Prof)', total: 108, phase: 'Phase 5 & 6' },
+        { id: 'sys_13', name: 'Allergy & Immunology', total: 107, phase: 'Phase 3 & 5' },
+        { id: 'sys_14', name: 'Dermatology', total: 101, phase: 'Phase 5 & 6' },
+        { id: 'sys_15', name: 'Female Reproductive System & Breast', total: 78, phase: 'Phase 3: ERP' },
+        { id: 'sys_16', name: 'Biochemistry (General Principles)', total: 65, phase: 'Phase 1 & 6' },
+        { id: 'sys_17', name: 'Genetics (General Principles)', total: 62, phase: 'Phase 2 & 6' },
+        { id: 'sys_18', name: 'Pregnancy, Childbirth & Puerperium', total: 53, phase: 'Phase 3: ERP' },
+        { id: 'sys_19', name: 'Male Reproductive System', total: 52, phase: 'Phase 3: ERP' },
+        { id: 'sys_20', name: 'Pharmacology (General Principles)', total: 45, phase: 'Phase 1 & 6' },
+        { id: 'sys_21', name: 'Ear, Nose & Throat (ENT)', total: 40, phase: 'Phase 5 & 6' },
+        { id: 'sys_22', name: 'Pathology (General Principles)', total: 39, phase: 'Phase 2 & 6' },
+        { id: 'sys_23', name: 'Poisoning & Environmental Exposure', total: 32, phase: 'Phase 5 & 6' },
+        { id: 'sys_24', name: 'Microbiology (General Principles)', total: 31, phase: 'Phase 4: MID' },
+        { id: 'sys_25', name: 'Ophthalmology', total: 31, phase: 'Phase 5 & 6' },
+        { id: 'sys_26', name: 'Miscellaneous (Multisystem)', total: 24, phase: 'Phase 6' },
+      ];
+
+      // ---------------- Calendar & Ordered Task Queue Builder ----------------
+      const FINAL_DATES = {
+        '2027-02-17': 'GIT 361 Block Final Exam',
+        '2027-04-25': 'ERP 352 Block Final Exam',
+        '2027-06-06': 'MID 363 Block Final Exam',
+      };
+      const FINAL_PREP_SET = new Set([
+        '2027-02-11', '2027-02-12', '2027-02-13', '2027-02-14', '2027-02-15', '2027-02-16',
+        '2027-04-19', '2027-04-20', '2027-04-21', '2027-04-22', '2027-04-23', '2027-04-24',
+        '2027-05-31', '2027-06-01', '2027-06-02', '2027-06-03', '2027-06-04', '2027-06-05',
+      ]);
+
+      function toIso(d) {
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(d.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getLocalTodayIso() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getClampedTodayIso() {
+        const t = getLocalTodayIso();
+        if (t < '2026-11-30') return '2026-11-30';
+        if (t > '2027-11-15') return '2027-11-15';
+        return t;
+      }
+
+      let lastKnownLocalDate = getLocalTodayIso();
+      function updateLiveClock() {
+        const now = new Date();
+        const clockEl = document.getElementById('liveClock');
+        if (clockEl) {
+          const dateStr = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+          const timeStr = now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+          clockEl.textContent = `Now: ${dateStr} · ${timeStr}`;
+        }
+        const curIso = getLocalTodayIso();
+        if (curIso !== lastKnownLocalDate) {
+          lastKnownLocalDate = curIso;
+          renderAll();
+        }
+      }
+
+      function formatPrettyDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function formatShortDate(iso) {
+        const [y, m, d] = iso.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+      }
+
+      function buildBaseCalendar() {
+        const list = [];
+        let cur = new Date(Date.UTC(2026, 10, 30)); // 2026-11-30
+        const end = new Date(Date.UTC(2027, 10, 15)); // 2027-11-15
+        while (cur <= end) {
+          const iso = toIso(cur);
+          const dow = cur.getUTCDay(); // 0=Sun..5=Fri..6=Sat
+          let phase = 'Exam Day';
+          if (iso <= '2026-12-24') phase = 'Phase 1: Pre-GIT Foundation';
+          else if (iso <= '2027-02-17') phase = 'Phase 2: GIT 361 Block';
+          else if (iso <= '2027-02-20') phase = 'Post-GIT Rest';
+          else if (iso <= '2027-04-25') phase = 'Phase 3: ERP 352 Block';
+          else if (iso <= '2027-04-28') phase = 'Post-ERP Rest';
+          else if (iso <= '2027-06-06') phase = 'Phase 4: MID 363 Block';
+          else if (iso <= '2027-06-09') phase = 'Post-MID Rest';
+          else if (iso <= '2027-09-10') phase = 'Phase 5: Summer Content Lock-In';
+          else if (iso <= '2027-11-14') phase = 'Phase 6: Dedicated QBank & NBMEs';
+
+          let defaultType = 'Study';
+          let defaultNote = '';
+          if (iso === '2027-11-15') { defaultType = 'Exam Day'; defaultNote = 'USMLE Step 1 Exam Day'; }
+          else if (iso === '2027-11-14') { defaultType = 'Rest'; defaultNote = 'Pre-Exam Full Rest Day'; }
+          else if (FINAL_DATES[iso]) { defaultType = 'School Final'; defaultNote = FINAL_DATES[iso]; }
+          else if (FINAL_PREP_SET.has(iso)) { defaultType = 'Final Prep'; defaultNote = 'Focus on School Final (Anki reviews only)'; }
+          else if (phase.includes('Rest')) { defaultType = 'Rest'; defaultNote = 'Post-Final Recovery Day'; }
+          else if (EXAM_DATE_MAP[iso]) { defaultType = 'NBME / SA'; defaultNote = `${EXAM_DATE_MAP[iso].name} (${EXAM_DATE_MAP[iso].qs} Qs)`; }
+          else if (dow === 5) { defaultType = 'Buffer'; defaultNote = 'Weekly Friday Rest / Catch-Up Buffer'; }
+
+          list.push({ date: iso, phase, defaultType, defaultNote });
+          cur.setUTCDate(cur.getUTCDate() + 1);
+        }
+        return list;
+      }
+
+      const BASE_CALENDAR = buildBaseCalendar();
+
+      const BNB_VIDEOS_BY_MOD = {"basic_pharm": [["Enzymes", 14], ["Enzyme Inhibitors", 8], ["Dose-Response", 21], ["Drug Elimination", 17], ["Pharmacokinetics", 27]], "behavioral": [["Ethics Principles", 11], ["Informed Consent", 17], ["Confidentiality", 11], ["Decision-Making Capacity", 8], ["Public Health", 10], ["Quality and Safety", 30]], "biochem": [["DNA Structure", 13], ["Purine Metabolism", 19], ["Pyrimidine Metabolism", 22], ["Glucose", 8], ["Glycolysis", 31], ["Gluconeogenesis", 17], ["Glycogen", 21], ["HMP Shunt", 14], ["Fructose and Galactose", 12], ["Pyruvate Dehydrogenase", 18], ["TCA Cycle", 14], ["Electron Transport Chain", 21], ["Fatty Acids", 27], ["Ketone Bodies", 8], ["Ethanol Metabolism", 19], ["Exercise and Starvation", 22], ["Inborn Errors of Metabolism", 21], ["Amino Acids", 18], ["Phenylalanine and Tyrosine", 25], ["Other Amino Acids", 19], ["Ammonia", 18], ["B Vitamins", 23], ["B12 and Folate", 20], ["Other Vitamins", 33], ["Lipid Metabolism", 20], ["Hyperlipidemia", 10], ["Lipid Drugs", 23], ["Lysosomal Storage Diseases", 31]], "biostats": [["Basic Statistics", 18], ["Hypothesis Testing", 13], ["Tests of Significance", 17], ["Correlations", 7], ["Study Designs", 17], ["Risk Quantification", 18], ["Sensitivity and Specificity", 22], ["Positive and Negative Predictive Value", 12], ["Diagnostic Tests", 15], ["Bias", 19], ["Clinical Trials", 13]], "cardio": [["Cardiac Anatomy", 9], ["Cardiac Physiology", 19], ["CV Response to Exercise", 9], ["Blood Flow Mechanics", 29], ["Regulation of Blood Pressure", 22], ["PV Loops", 16], ["Wiggers’ Diagram", 9], ["Venous Pressure Tracings", 8], ["Starling Curve", 16], ["Atherosclerosis", 16], ["Cardiac Ischemia", 30], ["STEMI", 12], ["Unstable Angina/NSTEMI", 8], ["Stable Angina", 21], ["EKG Basics", 23], ["High Yield EKGs", 17], ["Cardiac Action Potentials", 16], ["AV and Bundle Branch Blocks", 29], ["Atrial Fibrillation and Flutter", 22], ["AVNRT", 9], ["WPW", 9], ["Antiarrhythmic Drugs", 45], ["Heart Murmurs", 22], ["Heart Sounds", 17], ["Heart Failure Basics", 22], ["Systolic and Diastolic Heart Failure", 18], ["Restrictive Cardiomyopathy", 12], ["Acute Heart Failure", 19], ["Chronic Heart Failure", 17], ["Cardiac Embryology", 15], ["Shunts", 18], ["Cyanotic Congenital Heart Disease", 22], ["Coarctation of the Aorta", 11], ["Hypertension", 12], ["Secondary Hypertension", 18], ["Hypertension Drugs", 32], ["Valve Disease", 26], ["Shock", 21], ["Pericardial Disease", 24], ["Aortic Dissection", 16], ["Cardiac Tumors", 6], ["Hypertrophic Cardiomyopathy", 16], ["Endocarditis", 18]], "cell_bio": [["DNA Replication", 17], ["DNA Mutations", 15], ["DNA Repair", 17], ["Transcription", 23], ["Translation", 20], ["PCR", 5], ["Blotting", 8], ["Flow Cytometry", 6], ["ELISA", 9], ["Microarrays and FISH", 5], ["Cell Cycle", 14], ["Cell Structure", 21], ["Cytoskeleton", 15], ["Connective Tissue", 25]], "derm": [["Skin", 14], ["Epithelial Cells", 13], ["Skin Disorders I", 20], ["Skin Disorders II", 10], ["Pigment Disorders", 7], ["Vascular Lesions", 11], ["Skin Infections", 13], ["Blistering Disorders", 10], ["Hypersensitivity Disorders", 13], ["Skin Cancer", 18], ["Neurocutaneous Disorders", 21]], "endo": [["Thyroid Gland", 28], ["Thyroid Disorders", 34], ["Thyroid Cancer", 13], ["Adrenal Glands", 22], ["Congenital Adrenal Hyperplasia", 15], ["Adrenal Disorders", 33], ["Endocrine Pancreas", 23], ["Diabetes", 33], ["Insulin", 9], ["Treatment of Diabetes", 22], ["Reproductive Hormones", 12], ["Male Reproductive Hormones", 28], ["Female Reproductive Hormones", 13], ["Menstrual Cycle", 23], ["Pituitary Gland", 27], ["Parathyroid Glands", 28], ["MEN Syndromes", 8], ["Signaling Pathways", 16]], "gi": [["Gastrointestinal Embryology", 28], ["Gastrointestinal Anatomy", 11], ["Gastrointestinal Blood Supply", 18], ["Gastrointestinal Tract", 19], ["Liver, Gallbladder, and Pancreas", 12], ["Salivary Glands", 14], ["Hernias", 19], ["Bile", 17], ["Bilirubin", 29], ["Gastrointestinal Secretions", 12], ["Gastrointestinal Hormones", 24], ["Exocrine Pancreas", 15], ["Esophageal Disorders", 23], ["Liver Disease", 22], ["Cirrhosis", 23], ["Liver Tumors", 10], ["Wilson’s Disease and Hemochromatosis", 15], ["Gallstones", 20], ["Biliary Disorders", 14], ["Gastric Disorders", 31], ["Malabsorption", 28], ["Acute Pancreatitis", 21], ["Chronic Pancreatitis & Pancreatic Cancer", 11], ["Intestinal Disorders", 23], ["Inflammatory Bowel Disease", 20], ["Colon Cancer", 24], ["Carcinoid Tumors", 7], ["Gastrointestinal Pharmacology", 22]], "genetics": [["Genetic Principles", 24], ["Gene Mapping", 12], ["Meiosis", 16], ["Hardy-Weinberg Law", 12], ["Pedigrees", 18], ["Imprinting", 6], ["Down Syndrome", 14], ["Trisomies", 7], ["Muscular Dystrophy", 9], ["Trinucleotide Repeat Disorders", 10], ["Deletion Syndromes", 5], ["Turner and Klinefelter Syndromes", 13]], "hem": [["Coagulation", 29], ["Platelet Activation", 13], ["Hypercoagulable States", 19], ["Coagulopathies", 14], ["Platelet Disorders", 24], ["Antiplatelet Drugs", 12], ["Anticoagulants", 29], ["Hemolysis Basics", 19], ["Extrinsic Hemolysis", 16], ["Intrinsic Hemolysis", 22], ["Microcytic Anemias", 33], ["Thalassemias", 21], ["Sickle Cell Anemia", 23], ["Other Anemias", 16], ["Blood Groups", 17], ["Acute Leukemia", 18], ["Chronic Leukemia", 15], ["Hodgkin Lymphoma", 9], ["Non-Hodgkin Lymphoma", 22], ["Plasma Cell Disorders", 14], ["Amyloidosis", 15], ["Myeloproliferative Disorders", 18], ["Antimetabolites", 17], ["Alkylating Agents", 10], ["Antitumor Antibiotics", 7], ["Microtubule Inhibitors", 7], ["DNA Drugs", 4], ["Other Cancer Drugs", 18], ["Porphyrias", 14]], "immuno": [["Innate Immunity", 36], ["T-cells", 30], ["B-cells", 31], ["The Complement System", 21], ["Lymph Nodes and Spleen", 16], ["Hypersensitivity", 21], ["Transplants", 16], ["Immune Deficiency Syndromes", 36], ["Glucocorticoids and NSAIDs", 15], ["Immunosuppressive Drugs", 20], ["Systemic Lupus Erythematosus", 15], ["Rheumatoid Arthritis", 17], ["Scleroderma", 10], ["Sjogren’s Syndrome", 10], ["Vasculitis", 25]], "id": [["Bacteria", 22], ["Shapes and Stains", 12], ["Bacterial Culture", 15], ["Special Growth Requirements", 10], ["Virulence", 29], ["Growth and Genetics", 16], ["Bacterial Identification", 17], ["Staphylococci", 18], ["Streptococci", 21], ["Other Gram Positives", 25], ["Gram Negative Rods", 30], ["Other Gram Negatives", 27], ["Spirochetes", 15], ["Zoonotic Infections", 16], ["Mycobacteria", 11], ["Penicillins", 23], ["Beta Lactams", 17], ["Sulfonamides", 14], ["Protein Synthesis Inhibitors", 21], ["Other Antibiotics", 16], ["Fungal Pneumonias", 16], ["Fungal Skin Infections", 10], ["Opportunistic Fungal Infections", 23], ["Antifungal Drugs", 14], ["Malaria", 14], ["Protozoa", 29], ["Helminths", 29], ["Virus Structures", 18], ["DNA Viruses", 18], ["Herpes Viruses", 24], ["RNA Viruses", 43], ["Viral Hepatitis", 26], ["HIV", 19], ["HIV Drugs", 16], ["Antiviral Drugs", 15]], "msk": [["Knee", 18], ["Shoulder and Elbow", 14], ["Brachial Plexus", 17], ["Wrist", 12], ["Hand", 17], ["Lumbosacral Plexus", 19], ["Lumbar Radiculopathy", 15], ["Hip", 11], ["Skeletal Muscle", 20], ["Cardiac Muscle", 9], ["Smooth Muscle", 15], ["Bone", 21], ["Bone Disorders", 19], ["Osteoporosis", 13], ["Osteoporosis Drugs", 9], ["Bone Tumors", 24], ["Osteoarthritis", 15], ["Gout", 13], ["Gout Drugs", 9], ["CPPD", 7], ["Seronegative Spondyloarthritis", 15], ["Muscle Disorders", 12], ["Neuromuscular Disorders", 12]], "neuro": [["Cells of the Nervous System", 14], ["Nerve Damage", 11], ["Blood Brain Barrier", 4], ["Neurotransmitters", 10], ["Dermatomes and Reflexes", 12], ["Cerebral Cortex", 12], ["Spinal Cord", 14], ["Spinal Cord Syndromes", 19], ["Brainstem", 26], ["Cranial Nerves", 18], ["Auditory System", 10], ["Vestibular System", 13], ["Thalamus, Hypothalamus, Limbic System", 17], ["Cerebellum", 19], ["Basal Ganglia", 10], ["Ventricles and Sinuses", 14], ["Cerebral and Lacunar Strokes", 19], ["Vertebrobasilar Stroke Syndromes", 10], ["CNS Aneurysms", 8], ["Intracranial Bleeding", 20], ["Management of TIA/Stroke", 7], ["Autonomic Nervous System", 27], ["ANS Drugs: Norepinephrine", 24], ["ANS Drugs: Acetylcholine", 20], ["The Pupil", 13], ["The Lens", 13], ["The Retina", 17], ["Eye Movements", 8], ["Visual Fields", 9], ["Gaze Palsies", 12], ["Structural Eye Disorders", 14], ["Glaucoma", 12], ["General Anesthesia", 19], ["Local Anesthesia", 8], ["Neuromuscular Blockers", 9], ["Meningitis", 19], ["Seizures", 22], ["Neuroembryology", 17], ["Delirium and Dementia", 22], ["Demyelinating Disease", 13], ["Headaches", 10], ["Brain Tumors", 17], ["Parkinson’s, Huntington’s, and Movement Disorders", 20], ["HIV CNS Infections", 4]], "path": [["Cellular Adaptations", 18], ["Cell Injury", 11], ["Free Radicals", 18], ["Apoptosis", 16], ["Necrosis", 12], ["Inflammation Principles", 25], ["Acute and Chronic Inflammation", 17], ["Granulomatous Inflammation", 9], ["Wound Healing and Scar", 24], ["Pathologic Calcification", 8], ["Neoplasia", 25]], "pulm": [["Pulmonary Embryology", 19], ["Pulmonary Anatomy", 18], ["Pulmonary Physiology", 23], ["Hemoglobin", 17], ["Pulmonary Circulation", 24], ["Hypoxia", 14], ["Ventilation and Perfusion", 26], ["Carbon Dioxide", 21], ["Pulmonary Physical Exam", 10], ["Pulmonary Function Tests", 18], ["Obstructive Lung Disease", 25], ["Restrictive Lung Disease", 15], ["Treatment of COPD and Asthma", 16], ["Pneumonia", 26], ["Pleural Disease", 13], ["Lung Cancer", 13], ["Sleep Apnea", 7], ["Cystic Fibrosis", 13], ["Tuberculosis", 27], ["Sarcoidosis", 8], ["Pulmonary Embolism", 14], ["Chest X-rays", 7]], "psych": [["Conditioning and Transference", 12], ["Ego Defenses", 12], ["Child Abuse and Neglect", 9], ["Childhood Disorders", 13], ["ADHD and Autism", 13], ["Cognitive Disorders", 12], ["Psychosis", 6], ["Psychotic Disorders", 13], ["Dissociative Disorders", 8], ["Somatic and Factitious Disorders", 9], ["Personality Disorders", 14], ["Mood Disorders", 21], ["Anxiety Disorders", 15], ["Eating Disorders", 11], ["Sleep Disorders", 15], ["Alcohol and CNS Depressants", 17], ["Opioids", 12], ["Stimulants", 13], ["Other Drugs", 9], ["Antidepressants", 20], ["Lithium", 9], ["Antipsychotics", 22]], "renal": [["Renal Embryology", 15], ["Renal Anatomy", 5], ["Renal Physiology I", 26], ["Renal Physiology II", 31], ["Nephron Physiology", 38], ["Renal Endocrine Function", 16], ["Acid Excretion", 9], ["Acid-Base Principles", 25], ["Respiratory Disorders", 7], ["Metabolic Alkalosis", 12], ["Renal Tubular Acidosis", 14], ["Metabolic Acidosis", 27], ["Acid Base Problems", 20], ["Electrolyte Disorders", 23], ["Sodium and Water Balance", 23], ["Sodium Disorders", 36], ["Glomerulonephritis Principles", 15], ["Nephritic Syndrome", 21], ["Nephrotic Syndrome", 18], ["MPGN", 7], ["Tubulointerstitial Disease", 14], ["Renal Failure", 21], ["Urinary Tract Infections", 8], ["Cystic Kidney Disease", 7], ["Diuretics", 22], ["Kidney Stones", 11], ["Renal and Bladder Tumors", 12], ["Rhabdomyolysis", 7]], "repro": [["Embryonic Genes", 12], ["Embryogenesis", 8], ["Germ Layers", 8], ["Errors in Morphogenesis", 5], ["Teratogens I", 16], ["Teratogens II", 12], ["Pharyngeal Arches", 14], ["Cleft Lip and Palate", 3], ["Pharyngeal Pouches and Clefts", 6], ["Genital Embryology", 16], ["Spermatogenesis and Oogenesis", 12], ["Placenta", 13], ["Twins", 6], ["Pregnancy", 14], ["Maternal-Fetal Disorders", 17], ["Hypertension in Pregnancy", 11], ["Placental Complications", 14], ["Gestational Tumors", 12], ["TORCH Infections", 14], ["Vaginal Cancer", 5], ["Cervical Cancer", 9], ["Endometrial Disorders", 10], ["Endometriosis", 10], ["Endometrial Cancer", 10], ["Ovarian Cysts", 6], ["Ovarian Epithelial Tumors", 12], ["Ovarian Stromal Tumors", 6], ["Ovarian Germ Cell Tumors", 11], ["Breast Tissue", 12], ["Breast Disorders", 15], ["Breast Carcinoma", 17], ["Penile Disorders", 18], ["Scrotal Disorders", 14], ["Testicular Cancer", 14], ["Prostate", 16], ["Disorders of Sexual Development", 24], ["Hypogonadism", 12]]};
+
+      // Distribute an ordered list of [title, mins] videos across nDays cleanly (preserving curriculum order)
+      function splitVideosAcrossDays(videos, nDays) {
+        const buckets = Array.from({ length: nDays }, () => []);
+        if (!videos || !videos.length) return buckets;
+        const totalMins = videos.reduce((a, v) => a + v[1], 0);
+        const targetPerDay = totalMins / nDays;
+        let curDay = 0;
+        let curMins = 0;
+        for (let i = 0; i < videos.length; i++) {
+          const v = videos[i];
+          const remainingVids = videos.length - i;
+          const remainingDays = nDays - curDay;
+          if (curDay < nDays - 1 && buckets[curDay].length > 0 && (curMins + v[1] * 0.5 > targetPerDay)) {
+            curDay++;
+            curMins = 0;
+          } else if (curDay < nDays - 1 && remainingVids < remainingDays && buckets[curDay].length > 0) {
+            curDay++;
+            curMins = 0;
+          }
+          buckets[curDay].push(v);
+          curMins += v[1];
+        }
+        return buckets;
+      }
+
+      const SKETCHY_VIDEOS_BY_KEY = {"sm_bacteria": ["Actinomyces israelii", "Bacillus anthracis & cereus", "Bartonella henselae", "Bordetella pertussis", "Borrelia burgdorferi", "Chlamydia trachomatis, Chlamydophila pneumoniae & Chlamydophila psittaci", "Klebsiella pneumoniae, Enterobacter spp., Serratia marcescens", "Mycobacterium Tuberculosis", "Neisseria overview", "Staph aureus", "Brucella spp.", "Clostridium tetani", "Coxiella burnetii", "Haemophilus influenzae", "Leptospira interrogans", "Mycobacterium Leprae", "Neisseria meningitidis", "Nocardia asteroides", "Salmonella Part 1 Introduction to Salmonella & NTS", "Staph epidermidis & saprophyticus", "Clostridium botulinum", "Francisella tularensis", "Gardnerella vaginalis", "Legionella pneumophila", "Mycobacterium avium intracellulare, Mycobacterium scrofulaceum, Mycobacterium marinum", "Neisseria gonorrhoeae", "Salmonella Part 2 Typhoidal Salmonella", "Strep pyogenes (group A strep)", "Treponema pallidum", "Clostridium perfringens", "Moraxella catarrhalis", "Mycoplasma pneumoniae", "Pasteurella multocida", "Pseudomonas aeruginosa", "Shigella spp.", "Strep agalactiae (group B strep)", "Clostridioides difficile", "Escherichia coli (ETEC, EHEC)", "Rickettsia overview", "Strep pneumoniae & viridans", "Corynebacterium diphtheriae", "Enterococcus faecium & faecalis", "Rickettsia prowazekii", "Yersinia enterocolitica & pestis", "Campylobacter jejuni", "Listeria monocytogenes", "Rickettsia rickettsii", "Streptococcus gallolyticus (Group D Strep)", "Vibrio spp.", "Helicobacter pylori", "Proteus mirabilis"], "sm_fungi": ["Candida albicans", "Histoplasma capsulatum", "Malassezia furfur", "Aspergillus fumigatus", "Blastomyces dermatitidis", "Epidermophyton spp., Trichophyton spp., Microsporum spp. (dermatophytes)", "Coccidioides immitis", "Cryptococcus neoformans", "Sporothrix schenckii", "Mucor spp. & Rhizopus spp. (Mucormycetes)", "Paracoccidioides brasiliensis", "Pneumocystis jirovecii"], "sm_viruses": ["Herpes Simplex Virus Types 1 & 2 (Herpesviridae)", "Influenzavirus (Orthomyxoviridae)", "PicoRNAviridae Overview", "Epstein-Barr virus (Herpesviridae)", "Measles, Mumps, Parainfluenza Viruses (Paramyxoviridae)", "Poliovirus (PicoRNAviridae)", "Coxsackievirus A & B (PicoRNAviridae)", "Cytomegalovirus (Herpesviridae)", "Respiratory Syncytial Virus & Human Metapneumovirus (Pneumoviridae)", "Rabies Virus (Rhabdoviridae)", "Rhinovirus (PicoRNAviridae)", "Varicella-zoster virus (Herpesviridae)", "Ebolavirus & Marburgvirus (Filoviridae)", "HHV-6 & Roseola (Herpesviridae)", "Hepatitis A Virus (PicoRNAviridae)", "HHV-8 & Kaposi's Sarcoma (Herpesviridae)", "Hantavirus, California Encephalitis Virus, Rift Valley Fever Virus (Bunyaviridae)", "Norovirus & Norwalk Virus (Caliciviridae)", "Flaviviridae overview", "JC Polyomavirus & BK Polyomavirus (Polyomaviridae)", "Lymphocytic Choriomeningitis Virus (Arenaviridae)", "Hepatitis C Virus (Flaviviridae)", "Human Papillomavirus (Papillomaviridae)", "Rotavirus & Colorado Tick Fever Virus (Reoviridae)", "Coronavirus (Coronaviridae)", "Parvovirus B19 (Parvoviridae)", "Adenovirus (Adenoviridae)", "Equine Encephalitis Viruses & Chikungunya Virus (Togaviridae)", "Rubella Virus (Matonaviridae)", "Smallpox Virus, Cowpox Virus, and Molluscum Contagiosum Virus (Poxviridae)", "HIV Overview (Retroviridae)", "Hepatitis B Viral Basics & Infectious Diseases (Hepadnaviridae)", "HIV Life Cycle (Retroviridae)", "Hepatitis B Viral Life Cycle (Hepadnaviridae)"], "sm_parasites": ["Cestodes", "Giardia lamblia", "Intestinal Nematodes - Enterobius, Ancylostoma, Necator, Ascaris, Strongyloides, and Trichinella", "Scabies, Lice, Crabs", "Toxoplasma gondii", "Trichomonas vaginalis", "Trypanosoma cruzi", "Babesia spp.", "Entamoeba histolytica", "Tissue Nematodes - Dracunculus medinensis, Wuchereria bancrofti, Onchocerca volvulus, Toxocara canis, Loa loa", "Trematodes", "Trypanosoma brucei", "Cryptosporidium spp.", "Naegleria fowleri", "Plasmodium Infection & Lifecycle", "Plasmodium Treatment & PPX", "Leishmania braziliensis & donovani", "FAadd Trichuris trichiura (whipworm)"], "sp_autonomics": ["Cholinomimetics", "Sympathomimetics", "Acetylcholinesterase Inhibitors", "Indirect Sympathomimetics", "Alpha drugs", "Muscarinic antagonists", "Beta Blockers"], "sp_cardio_renal": ["Acetazolamide & Mannitol", "Calcium channel blockers", "Class I A-C", "Digoxin", "ACE Inhibitors, ARBs, Aliskiren", "Class II", "Loop Diuretics", "Primary Hypertension & Hypertensive Emergency", "Class III", "Sacubitril-Valsartan Milrinone Nesiritide Ivabradine", "Thiazides", "Class IV", "K+ sparing diuretics", "Class V", "FA-Cardio"], "sp_blood": ["Heparin, LMWH, fondaparinux, direct thrombin inhibitors, Xa inhibitors", "NSAIDs", "Statins", "Cholestyramine & Ezetimibe", "Gout Drugs", "Warfarin", "Antiplatelet agents", "Fibrates & Niacin", "Immunosuppressants", "PCSK9 Inhibitors", "TNF Inhibitors", "Thrombolytics", "zanki extra"], "sp_smooth": ["Antihistamines", "Nitrates", "Asthma Therapy", "Triptans & migraine", "Prostaglandins, Prostacyclin, Bosentan, PDE5 Inhibitors", "FA-pulm"], "sp_gi_endo": ["Antiemetic Agents", "Growth Hormone, Mecasermin, Octreotide, Pegvisomant", "Insulin, Sulfonylureas, Meglitinides, GLP-1 Agonists, DPP-4 Inhibitors", "Propylthiouracil, Methimazole, Levothyroxine", "SERMs & Aromatase Inhibitors", "ADH, DDAVP, ADH Receptor Antagonists", "Bisphosphonates, Raloxifene, Denosumab, Calcitonin", "H2 Receptor Blockers & PPIs", "LHRH agonists GnRH analogs", "Metformin, Thiazolidinediones, Pramlintide, SGLT2 Inhibitors", "Laxatives", "Non-Steroidal Antiandrogens (NSAA)", "Teriparatide, Vitamin D, Cinacalcet, Sevelamer", "Antidiarrheal Agents", "Glucocorticoids", "FA-GI"], "sp_neuro_psych": ["Alzheimer's Disease Medications", "Benzodiazepines & Flumazenil", "First-Generation Antipsychotics", "IV Anesthetics", "Lithium", "Narcolepsy Drugs", "SSRIs, SNRIs, Cyproheptadine", "Skeletal Muscle Relaxants", "Varenicline", "Amphetamine Dexamphetamine Lisdexamfetamine Methylphenidate", "Broad-Spectrum Antiepileptics", "Inhaled Anesthetics & Dantrolene", "Nonbenzodiazepine Hypnotics, Melatonin, Ramelteon", "Second-Generation Antipsychotics", "Tricyclic Antidepressants", "Barbiturates", "Ethosuximide", "MAO Inhibitors", "Opiates, Naloxone, Naltrexone", "Parkinsonism Drugs", "Bupropion, Mirtazapine, Trazodone", "Carbamazepine, Phenytoin, Gabapentin, Tiagabine, Vigabatrin", "Buspirone", "Gabapentin & Pregabalin", "FA Anesthetics", "FA-Neuro"], "sp_antimicrobials": ["HAART overview", "Overview", "Acyclovir, Valacyclovir, Famciclovir", "Amphotericin & Flucytosine", "NRTIs", "Penicillin", "Tetracyclines", "Trimethoprim/Sulfamethoxazole", "Tuberculosis Drugs", "Azoles", "Fluoroquinolones", "Hepatitis C Direct-Acting Antivirals (DAAs)", "Leprosy Drugs", "Macrolides", "NNRTIs", "Nafcillin, Oxacillin, Methicillin, Dicloxacillin", "Ampicillin, Amoxicillin, Piperacillin, Ticarcillin", "Clindamycin", "Ganciclovir, Valganciclovir, Foscarnet, Cidofovir", "Griseofulvin, Terbinafine, Echinocandins", "Metronidazole", "Protease Inhibitors", "Cephalosporins", "Chloramphenicol", "Maraviroc, Fusion Inhibitors, Integrase Inhibitors", "Linezolid", "Monobactams & Carbapenems", "Aminoglycosides", "Vancomycin", "Daptomycin", "Disinfection&Sterility", "Ectoparasites-(Permethrin,Malathion,Lindane)", "Helminths-(Bendazoles,Pyrantel-Pamoate,Ivermectin,Diethylcarbamazine,Praziquantel)", "Mupirocin", "Protozoa-(Chloroquine,Pyrimethamine,Suramin-and-Melarsoprol,Nifurtimox-and-Benznidazole,Sodium-Stibogluconate)", "zanki extra"], "sp_antineo": ["Alkylating Agents", "Interferons", "Kinase Inhibitors", "Methotrexate, Leucovorin, 5-fluorouracil, Hydroxyurea", "Azathioprine, 6-mercaptopurine, Mycophenolate Mofetil", "Monoclonal Antibody Therapy", "Platins", "Cytotoxic Antibiotics", "Cytotoxic Nucleoside Analogs", "Topoisomerase Inhibitors", "Mitotic Inhibitors", "Cancer Immunotherapy", "Retinoids BCG", "SmallMoleculeInhibitors(TyrosineKinase ProteasomeInhibitors CDKInhibitors)", "zanki extra"], "sp_cardio": ["Calcium channel blockers", "Class I A-C", "Digoxin", "ACE Inhibitors, ARBs, Aliskiren", "Class II", "Primary Hypertension & Hypertensive Emergency", "Class III", "Sacubitril-Valsartan Milrinone Nesiritide Ivabradine", "Class IV", "Class V", "FA-Cardio"], "sp_renal": ["Acetazolamide & Mannitol", "Loop Diuretics", "Thiazides", "K+ sparing diuretics"]};
+
+      function splitListAcrossDays(items, nDays) {
+        const buckets = Array.from({ length: nDays }, () => []);
+        if (!items || !items.length || nDays <= 0) return buckets;
+        const base = Math.floor(items.length / nDays);
+        const rem = items.length % nDays;
+        let idx = 0;
+        for (let i = 0; i < nDays; i++) {
+          const take = base + (i < rem ? 1 : 0);
+          buckets[i] = items.slice(idx, idx + take);
+          idx += take;
+        }
+        return buckets;
+      }
+
+      function buildTaskQueue() {
+        const counts = {};
+        BASE_CALENDAR.forEach(d => {
+          if (d.defaultType === 'Study') counts[d.phase] = (counts[d.phase] || 0) + 1;
+        });
+        const queue = [];
+        function addBlock(label, nDays, cardsTotal, qsTotal, hrs, bnbKeys = [], sketchyKeys = [], ankiTag = '', revMins = 35) {
+          const baseC = Math.floor(cardsTotal / nDays), remC = cardsTotal % nDays;
+          const baseQ = Math.floor(qsTotal / nDays), remQ = qsTotal % nDays;
+          const combinedVids = bnbKeys.flatMap(k => BNB_VIDEOS_BY_MOD[k] || []);
+          const dayVids = splitVideosAcrossDays(combinedVids, nDays);
+          const combinedSk = sketchyKeys.flatMap(k => SKETCHY_VIDEOS_BY_KEY[k] || []);
+          const daySk = splitListAcrossDays(combinedSk, nDays);
+
+          for (let i = 0; i < nDays; i++) {
+            const vids = dayVids[i] || [];
+            const skVids = daySk[i] || [];
+            const vidParts = [];
+            if (vids.length) vidParts.push('BnB: ' + vids.map(v => `${v[0]} (${v[1]}m)`).join(', '));
+            if (skVids.length) vidParts.push('Sketchy: ' + skVids.join(', '));
+            queue.push({
+              focus: `${label} (Day ${i + 1}/${nDays})`,
+              videos: vids,
+              sketchyVideos: skVids,
+              vidSummary: vidParts.join(' · '),
+              extraTask: '',
+              ankiTag,
+              revMins,
+              cards: baseC + (i < remC ? 1 : 0),
+              qs: baseQ + (i < remQ ? 1 : 0),
+              hrs,
+            });
+          }
+        }
+
+        // Phase 1 (Nov 30 - Dec 24, 22 study days): Realistic Cardio + Sketchy Autonomics/Cardio Pharm ONLY (0 QBank Qs!)
+        const p1 = counts['Phase 1: Pre-GIT Foundation'];
+        addBlock('BnB Cardiology + Sketchy Autonomics & Cardio Pharm', p1, 2100, 0, 2.5, ['cardio'], ['sp_autonomics', 'sp_cardio'], '#AK_Step1_v12::#B&B::05_Cardio & #SketchyPharm::01_Autonomic_Drugs / 02_Cardio_&_Renal', 25);
+
+        // Phase 2 (GIT 361: Dec 25 - Feb 10 -> ALL 28 GI BnB finished 1 week before Feb 17 final! 0 QBank Qs!)
+        const p2 = counts['Phase 2: GIT 361 Block'];
+        addBlock('BnB Gastroenterology (GIT 361 Sync — Done 1 Wk Before Final)', p2, 1591, 0, 1.5, ['gi'], [], '#AK_Step1_v12::#B&B::09_GI', 35);
+
+        // Phase 3 (ERP 352: Feb 21 - Apr 18 -> ALL 55 Endo+Repro BnB finished 1 week before Apr 25 final! 0 QBank Qs!)
+        const p3 = counts['Phase 3: ERP 352 Block'];
+        const p3Endo = Math.round(p3 * 0.45);
+        addBlock('BnB Endocrinology (ERP 352 Sync)', p3Endo, 1400, 0, 1.5, ['endo'], [], '#AK_Step1_v12::#B&B::08_Endocrinology', 40);
+        addBlock('BnB Reproductive (ERP 352 Sync — Done 1 Wk Before Final)', p3 - p3Endo, 1320, 0, 1.5, ['repro'], [], '#AK_Step1_v12::#B&B::20_Repro', 40);
+
+        // Phase 4 (MID 363: Apr 29 - May 30 -> ALL 35 ID BnB finished 1 week before Jun 6 final! 0 QBank Qs!)
+        const p4 = counts['Phase 4: MID 363 Block'];
+        addBlock('BnB Infectious Disease (MID 363 Sync — Done 1 Wk Before Final)', p4, 3500, 0, 1.8, ['id'], [], '#AK_Step1_v12::#B&B::13_Infectious_Disease', 45);
+
+        // Phase 5 (Summer Lock-In: Jun 10 - Sep 10, 79 study days): Continue Renal -> Hematology -> Pulm -> Sketchy Micro/Pharm -> Remaining BnB + START COURSOLOGY QBANK!
+        // Remaining unique cards to reach exact 22,835: 22,835 - (2100 + 1591 + 1400 + 1320 + 3500) = 12,924 cards (~163/day in 5-6h full-time summer!)
+        const p5 = counts['Phase 5: Summer Content Lock-In'];
+        addBlock('BnB Renal + Sketchy Kidney Pharm (Continue REN364)', 9, 1650, 226, 5.5, ['renal'], ['sp_renal'], '#AK_Step1_v12::#B&B::19_Renal & #SketchyPharm::02_Cardio_&_Renal', 65);
+        addBlock('BnB Hematology + Sketchy Blood & Antineoplastics (Continue HEM352)', 9, 1650, 231, 5.5, ['hem'], ['sp_blood', 'sp_antineo'], '#AK_Step1_v12::#B&B::11_Hematology & #SketchyPharm::03_Blood_&_Inflammation', 65);
+        addBlock('BnB Pulmonary + Sketchy Smooth Muscle Pharm (Continue CVP351)', 8, 1650, 264, 5.5, ['pulm'], ['sp_smooth'], '#AK_Step1_v12::#B&B::18_Pulm & #SketchyPharm::04_Smooth_Muscle', 70);
+        addBlock('Sketchy Micro (Bacteria, Fungi, Viruses, Parasites) + Sketchy Antimicrobials & GI/Endo Pharm', 12, 1750, 320, 5.5, [], ['sm_bacteria', 'sm_fungi', 'sm_viruses', 'sm_parasites', 'sp_antimicrobials', 'sp_gi_endo'], '#AK_Step1_v12::#SketchyMicro::* & #SketchyPharm::07_Antimicrobials / 05_GI_&_Endocrine', 70);
+        addBlock('BnB Biochemistry + Basic Pharmacology', 10, 1704, 210, 5.5, ['basic_pharm', 'biochem'], [], '#AK_Step1_v12::#B&B::01_Basic_Pharm & 03_Biochem', 75);
+        addBlock('BnB Immunology + General Pathology', 8, 1349, 200, 5.5, ['immuno', 'path'], [], '#AK_Step1_v12::#B&B::12_Immunology & 16_Pathology', 75);
+        addBlock('BnB Cell Biology + Genetics', 5, 732, 130, 5.5, ['cell_bio', 'genetics'], [], '#AK_Step1_v12::#B&B::06_Cell_Bio & 10_Genetics', 75);
+        addBlock('BnB MSK & Dermatology', 6, 1013, 210, 5.5, ['msk', 'derm'], [], '#AK_Step1_v12::#B&B::14_MSK & 07_Derm', 75);
+        addBlock('BnB Neurology + Sketchy Neuro/Psych Pharm', 7, 900, 230, 5.5, ['neuro'], ['sp_neuro_psych'], '#AK_Step1_v12::#B&B::15_Neuro & #SketchyPharm::06_Neuro_&_Psych', 80);
+        addBlock('BnB Psychiatry, Biostats/Epi & Behavioral Science', p5 - 74, 526, 200, 5.5, ['psych', 'biostats', 'behavioral'], [], '#AK_Step1_v12::#B&B::17_Psych, 04_Biostatists/epi & 02_Behavioral', 80);
+
+        // Phase 6 (Dedicated QBank & NBMEs: Sep 11 - Nov 14): Finish remaining Coursology QBank (~1,439 unseen Qs + incorrects) + 3 SAs + 7 NBMEs
+        const p6 = counts['Phase 6: Dedicated QBank & NBMEs'];
+        addBlock('Dedicated: Random Timed Coursology QBank + Anki Reviews Only', p6 - 10, 0, 1439, 5.5, [], [], 'Reviews Only (0 new cards)', 75);
+        addBlock('Dedicated: Incorrects / Weak-Area Targeted Qs + Rapid Review', 10, 0, 400, 5.5, [], [], 'Reviews Only (0 new cards)', 65);
+
+        return queue;
+      }
+
+      const TASK_QUEUE = buildTaskQueue();
+
+      // ---------------- Persistent State ----------------
+      function defaultState() {
+        return {
+          selectedDate: getClampedTodayIso(),
+          activeTab: 'today',
+          calYear: Number(getClampedTodayIso().slice(0, 4)),
+          calMonth: Number(getClampedTodayIso().slice(5, 7)) - 1,
+          modFilter: 'ALL',
+          dayTypeOverrides: {}, // date -> 'Missed' | 'Study' | 'Rest' | ...
+          dayChecks: {},        // date -> { videos: bool, newCards: bool, reviews: bool, qbank: bool }
+          dayDone: {},          // date -> bool
+          dayActualQs: {},      // date -> number
+          dayNotes: {},         // date -> string
+          rollovers: {},        // sourceDate -> { videos: [[title, mins, fromDate]], cards: n, qs: n, extraTasks: [] }
+          modulesDone: {},      // modId -> bool
+          qbankDone: {},        // sysId -> number
+          examDone: {},         // examId -> bool
+          examScores: {},       // examId -> string
+          qbankAccuracy: {},    // sysId -> number (0..100)
+          bnbSpeed: 1.5,
+          ankiStats: { completedOverride: '', dailyNew: 85, currentReviews: 0, retention: 88 },
+          rescheduledAddons: {}, // targetDate -> { videos: [[t,m,from]], cards: n, qs: n }
+          rescheduledSources: {}, // sourceDate -> { videos: [title], cards: n, qs: n }
+          calSelectedDate: getClampedTodayIso(),
+        };
+      }
+
+      function loadState() {
+        const todayClamped = getClampedTodayIso();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const merged = Object.assign(defaultState(), JSON.parse(raw));
+          // Automatically sync active date & calendar month to real today on each new day open
+          merged.selectedDate = todayClamped;
+          merged.calSelectedDate = todayClamped;
+          merged.calYear = Number(todayClamped.slice(0, 4));
+          merged.calMonth = Number(todayClamped.slice(5, 7)) - 1;
+          return merged;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions gracefully
+        }
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      // ---------------- Auto-Shift Schedule Computation ----------------
+      function computeSchedule() {
+        let studyIdx = 0;
+        let pendingRollover = { videos: [], cards: 0, qs: 0, extraTasks: [] };
+
+        return BASE_CALENDAR.map(base => {
+          const dayType = state.dayTypeOverrides[base.date] || base.defaultType;
+          let studyNum = null;
+          let task = null;
+          let carriedIn = { videos: [], cards: 0, qs: 0, extraTasks: [] };
+
+          if (dayType === 'Study') {
+            studyNum = studyIdx + 1;
+            const rawTask = TASK_QUEUE[studyIdx] || { focus: 'Flex Review / Catch-Up (All Queue Items Complete!)', videos: [], vidSummary: '', extraTask: '', cards: 0, qs: 40, hrs: 4.0 };
+            studyIdx++;
+
+            carriedIn = {
+              videos: [...pendingRollover.videos],
+              cards: pendingRollover.cards,
+              qs: pendingRollover.qs,
+              extraTasks: [...pendingRollover.extraTasks],
+            };
+            pendingRollover = { videos: [], cards: 0, qs: 0, extraTasks: [] };
+
+            let vids = [...carriedIn.videos, ...(rawTask.videos || []).map(v => [v[0], v[1], null])];
+            let cards = rawTask.cards + carriedIn.cards;
+            let qs = rawTask.qs + carriedIn.qs;
+            let extraTasks = [...carriedIn.extraTasks, ...(rawTask.extraTask ? [rawTask.extraTask] : [])];
+
+            const ro = state.rollovers && state.rollovers[base.date];
+            if (ro) {
+              if (ro.videos && ro.videos.length) {
+                const movedSet = new Set(ro.videos.map(v => v[0]));
+                vids = vids.filter(v => !movedSet.has(v[0]));
+                pendingRollover.videos.push(...ro.videos.map(v => [v[0], v[1], base.date]));
+              }
+              if (ro.cards > 0) {
+                cards = Math.max(0, cards - ro.cards);
+                pendingRollover.cards += ro.cards;
+              }
+              if (ro.qs > 0) {
+                qs = Math.max(0, qs - ro.qs);
+                pendingRollover.qs += ro.qs;
+              }
+              if (ro.extraTasks && ro.extraTasks.length) {
+                const movedEx = new Set(ro.extraTasks);
+                extraTasks = extraTasks.filter(x => !movedEx.has(x));
+                pendingRollover.extraTasks.push(...ro.extraTasks);
+              }
+            }
+
+            // Apply Intelligent Rescheduler deductions (from source days) & additions (to target days)
+            const rSrc = state.rescheduledSources && state.rescheduledSources[base.date];
+            if (rSrc) {
+              if (rSrc.videos && rSrc.videos.length) {
+                const sSet = new Set(rSrc.videos);
+                vids = vids.filter(v => !sSet.has(v[0]));
+              }
+              if (rSrc.cards > 0) cards = Math.max(0, cards - rSrc.cards);
+              if (rSrc.qs > 0) qs = Math.max(0, qs - rSrc.qs);
+            }
+            const rAdd = state.rescheduledAddons && state.rescheduledAddons[base.date];
+            if (rAdd) {
+              if (rAdd.videos && rAdd.videos.length) {
+                vids = [...vids, ...rAdd.videos];
+              }
+              if (rAdd.cards > 0) cards += rAdd.cards;
+              if (rAdd.qs > 0) qs += rAdd.qs;
+            }
+
+            const vidSummary = vids.length ? vids.map(v => `${v[0]} (${v[1]}m)`).join(', ') : '';
+            const extraMins = carriedIn.videos.reduce((a, v) => a + v[1], 0) + (rAdd && rAdd.videos ? rAdd.videos.reduce((a, v) => a + v[1], 0) : 0);
+            const hrs = Number((rawTask.hrs + extraMins / 60 + ((carriedIn.cards + (rAdd ? rAdd.cards : 0)) > 0 ? 0.3 : 0)).toFixed(1));
+            task = {
+              focus: rawTask.focus,
+              videos: vids,
+              sketchyVideos: rawTask.sketchyVideos || [],
+              vidSummary,
+              extraTask: extraTasks.join(' · '),
+              extraTasks,
+              ankiTag: rawTask.ankiTag || '',
+              revMins: rawTask.revMins || 35,
+              cards,
+              qs,
+              hrs,
+              hasCarryIn: carriedIn.videos.length > 0 || carriedIn.cards > 0 || carriedIn.qs > 0 || carriedIn.extraTasks.length > 0,
+              rolledOut: !!ro,
+            };
+          } else if (dayType === 'Final Prep') {
+            task = { focus: 'School Final Prep (Anki Reviews Only)', cards: 0, qs: 0, hrs: 1.0 };
+          } else if (dayType === 'School Final') {
+            task = { focus: base.defaultNote || 'School Block Final Exam', cards: 0, qs: 0, hrs: 0 };
+          } else if (dayType === 'NBME / SA') {
+            const ex = EXAM_DATE_MAP[base.date];
+            task = { focus: ex ? `${ex.name} (${ex.qs} Qs) + Review` : 'Full Practice Exam + Review', cards: 0, qs: ex ? ex.qs : 200, hrs: 6.0 };
+          } else if (dayType === 'Exam Day') {
+            task = { focus: 'USMLE Step 1 Exam Day — You Got This!', cards: 0, qs: 0, hrs: 0 };
+          } else if (dayType === 'Buffer') {
+            task = { focus: 'Weekly Friday Rest / Catch-Up Buffer (Switch to Study to Catch Up)', cards: 0, qs: 0, hrs: 0 };
+          } else if (dayType === 'Missed') {
+            task = { focus: 'Missed Day — All upcoming study tasks auto-shifted forward by 1 day', cards: 0, qs: 0, hrs: 0 };
+          } else {
+            task = { focus: base.defaultNote || 'Scheduled Rest & Recovery Day', cards: 0, qs: 0, hrs: 0 };
+          }
+          return {
+            date: base.date,
+            phase: base.phase,
+            dayType,
+            studyNum,
+            focus: task.focus,
+            videos: task.videos || [],
+            sketchyVideos: task.sketchyVideos || [],
+            vidSummary: task.vidSummary || '',
+            extraTask: task.extraTask || '',
+            ankiTag: task.ankiTag || '',
+            revMins: task.revMins || 35,
+            extraTasks: task.extraTasks || [],
+            cards: task.cards,
+            qs: task.qs,
+            hrs: task.hrs,
+            hasCarryIn: !!task.hasCarryIn,
+            rolledOut: !!task.rolledOut,
+            done: !!state.dayDone[base.date],
+          };
+        });
+      }
+
+      // ---------------- Render Header Stats ----------------
+      function renderHeaderStats(schedule) {
+        const [ty, tm, td] = getLocalTodayIso().split('-').map(Number);
+        const todayUtc = Date.UTC(ty, tm - 1, td);
+        const examUtc = Date.UTC(2027, 10, 15);
+        const diffDays = Math.max(0, Math.round((examUtc - todayUtc) / 86400000));
+        document.getElementById('headerCountdown').textContent = `(${diffDays} days left)`;
+
+        const studyDays = schedule.filter(d => d.dayType === 'Study');
+        const doneStudyDays = studyDays.filter(d => d.done);
+        const missedDays = schedule.filter(d => d.dayType === 'Missed').length;
+
+        const daysPct = studyDays.length ? Math.round((doneStudyDays.length / studyDays.length) * 100) : 0;
+        document.getElementById('statDaysDone').textContent = `${doneStudyDays.length} / ${studyDays.length}`;
+        document.getElementById('statDaysPct').textContent = `${daysPct}%`;
+        document.getElementById('barDays').style.width = `${daysPct}%`;
+
+        const cardsDone = doneStudyDays.reduce((acc, d) => acc + d.cards, 0);
+        const cardsPct = Math.min(100, Math.round((cardsDone / 22835) * 100));
+        document.getElementById('statCards').textContent = cardsDone.toLocaleString();
+        document.getElementById('barCards').style.width = `${cardsPct}%`;
+
+        const qsFromSystems = Object.values(state.qbankDone).reduce((a, b) => a + (Number(b) || 0), 0);
+        const qsFromDaily = Object.values(state.dayActualQs).reduce((a, b) => a + (Number(b) || 0), 0);
+        const qsDisplay = Math.max(qsFromSystems, qsFromDaily);
+        const qsPct = Math.min(100, Math.round((qsDisplay / 3660) * 100));
+        document.getElementById('statQs').textContent = qsDisplay.toLocaleString();
+        document.getElementById('barQs').style.width = `${qsPct}%`;
+
+        const modsDone = ALL_MODULES.filter(m => state.modulesDone[m.id]).length;
+        const modsPct = Math.round((modsDone / ALL_MODULES.length) * 100);
+        document.getElementById('statMods').textContent = `${modsDone} / ${ALL_MODULES.length}`;
+        document.getElementById('statMissed').textContent = `${missedDays} missed`;
+        document.getElementById('barMods').style.width = `${modsPct}%`;
+      }
+
+      // ---------------- Render Tab 1: Today ----------------
+      function renderToday(schedule) {
+        const idx = schedule.findIndex(d => d.date === state.selectedDate);
+        const day = schedule[idx >= 0 ? idx : 0];
+        state.selectedDate = day.date;
+
+        document.getElementById('datePicker').value = day.date;
+        document.getElementById('todayTypeSelect').value = day.dayType;
+        document.getElementById('todayPhaseBadge').textContent = day.phase;
+        document.getElementById('todayStudyNumBadge').textContent = day.studyNum ? `Study Day #${day.studyNum}` : day.dayType;
+
+        const statusBadge = document.getElementById('todayStatusBadge');
+        if (day.done) {
+          statusBadge.textContent = 'Completed';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        } else if (day.dayType === 'Missed') {
+          statusBadge.textContent = 'Missed (Shifted)';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+        } else {
+          statusBadge.textContent = 'In Progress';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700';
+        }
+
+        const isRealToday = day.date === getLocalTodayIso();
+        document.getElementById('todayHeading').innerHTML = `${formatPrettyDate(day.date)}${isRealToday ? ' <span class="ml-2 align-middle px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-cyan-400 text-slate-950">Today</span>' : ''}`;
+        document.getElementById('todayFocusText').textContent = day.focus;
+        document.getElementById('todayTargetHrs').textContent = `${day.hrs}h`;
+        document.getElementById('todayTargetCards').textContent = day.cards.toLocaleString();
+        document.getElementById('todayTargetQs').textContent = day.qs.toLocaleString();
+
+        // Build daily checklist items
+        const checks = state.dayChecks[day.date] || {};
+        const items = [];
+        const spd = Number(state.bnbSpeed) || 1.5;
+        if (day.dayType === 'Study') {
+          if (day.videos && day.videos.length > 0) {
+            day.videos.forEach((v) => {
+              const adjMin = Math.max(3, Math.round(v[1] / spd));
+              const tag = v[2] ? ` <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Rolled from ${v[2]}</span>` : '';
+              items.push({ key: `vid_${v[0]}`, label: `Watch BnB: ${v[0]} (${v[1]}m)${tag}`, est: `~${adjMin}m @${spd}x` });
+            });
+          }
+          if (day.sketchyVideos && day.sketchyVideos.length > 0) {
+            day.sketchyVideos.forEach((sv) => {
+              items.push({ key: `sk_${sv}`, label: `Watch Sketchy: ${sv}`, est: '~14m' });
+            });
+          }
+          if ((!day.videos || !day.videos.length) && (!day.sketchyVideos || !day.sketchyVideos.length) && !day.extraTask && day.qs === 0) {
+            items.push({ key: 'videos', label: `Study focus: ${day.focus}`, est: `~${Math.round(day.hrs * 60)}m` });
+          }
+          if (day.extraTask) {
+            items.push({ key: 'extra', label: day.extraTask, est: '~20m' });
+          }
+          if (day.cards > 0) {
+            const cardEst = Math.max(10, Math.round(day.cards * 0.45));
+            const tagHint = day.ankiTag ? ` <span class="block text-[11px] font-mono text-cyan-400/90 mt-0.5">Tag: ${day.ankiTag}</span>` : '';
+            items.push({ key: 'newCards', label: `Unsuspend & complete ${day.cards} new AnKing cards${tagHint}`, est: `~${cardEst}m` });
+          }
+          items.push({ key: 'reviews', label: 'Complete all due daily AnKing review cards', est: `~${day.revMins || 35}m` });
+          if (day.qs > 0) {
+            const qEst = Math.round(day.qs * 2.5);
+            items.push({ key: 'qbank', label: `Complete & review ${day.qs} Coursology QBank questions`, est: `~${qEst}m` });
+          }
+        } else if (day.dayType === 'NBME / SA') {
+          items.push({ key: 'exam', label: `Take full timed exam: ${day.focus}`, est: '~4.5h' });
+          items.push({ key: 'review', label: 'Review incorrects & log score in QBank & NBMEs tab', est: '~1.5h' });
+          items.push({ key: 'reviews', label: 'Complete daily AnKing reviews (light if needed)', est: '~30m' });
+        } else if (day.dayType === 'Final Prep') {
+          items.push({ key: 'school', label: 'Final Week: Focus on School Block Final review (All BnB videos done!)', est: 'School' });
+          items.push({ key: 'reviews', label: 'Keep up with daily AnKing reviews only (0 new cards)', est: '~40m' });
+        } else if (day.dayType === 'Buffer') {
+          items.push({ key: 'rest', label: 'Rest & recharge (or change Day Type to Study if catching up)', est: 'Rest' });
+          items.push({ key: 'reviews', label: 'Optional: clear due AnKing reviews', est: '~30m' });
+        } else {
+          items.push({ key: 'rest', label: day.focus, est: '' });
+        }
+
+        const container = document.getElementById('dailyChecklistContainer');
+        container.innerHTML = items.map(it => {
+          const isChecked = !!checks[it.key];
+          return `
+            <label class="check-item flex items-center justify-between gap-3 p-3 rounded-xl border ${isChecked ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-cyan-500/20 bg-slate-900/75 hover:border-cyan-400/45 hover:bg-slate-900'} cursor-pointer transition">
+              <div class="flex items-start gap-3 min-w-0 flex-1">
+                <input type="checkbox" data-checkkey="${it.key}" ${isChecked ? 'checked' : ''} class="daily-check-input mt-0.5 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0" />
+                <span class="text-sm text-slate-200 leading-snug">${it.label}</span>
+              </div>
+              ${it.est ? `<span class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-800/90 text-cyan-300 border border-cyan-500/25">${it.est}</span>` : ''}
+            </label>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.daily-check-input').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const k = e.target.dataset.checkkey;
+            if (!state.dayChecks[day.date]) state.dayChecks[day.date] = {};
+            state.dayChecks[day.date][k] = e.target.checked;
+            const allChecked = items.every(it => !!state.dayChecks[day.date][it.key]);
+            state.dayDone[day.date] = allChecked;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('todayActualQs').value = state.dayActualQs[day.date] ?? '';
+        document.getElementById('todayNotes').value = state.dayNotes[day.date] ?? '';
+
+        const doneBtn = document.getElementById('btnToggleDayDone');
+        const doneLbl = document.getElementById('btnToggleDayDoneLabel');
+        if (day.done) {
+          doneLbl.textContent = 'Completed (Undo)';
+          doneBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+        } else {
+          doneLbl.textContent = 'Mark Day Complete';
+          doneBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:from-cyan-300 hover:to-teal-300 transition cyber-glow';
+        }
+
+        // Render Upcoming 5 days
+        const nextFive = schedule.slice(idx + 1, idx + 6);
+        const upEl = document.getElementById('upcomingPreview');
+        if (!nextFive.length) {
+          upEl.innerHTML = '<div class="text-xs text-slate-500 py-2">You have reached Exam Day!</div>';
+        } else {
+          upEl.innerHTML = nextFive.map(d => `
+            <button type="button" data-jumpdate="${d.date}" class="upcoming-row w-full py-2.5 flex items-center justify-between gap-3 text-left hover:bg-cyan-500/10 px-2 rounded-lg transition">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-cyan-100">${formatShortDate(d.date)} <span class="text-[11px] font-medium text-slate-400 ml-1">(${d.dayType})</span>${d.hasCarryIn ? ' <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300">+Rolled</span>' : ''}</div>
+                <div class="text-xs text-slate-200 font-medium truncate">${d.vidSummary ? `BnB: ${d.vidSummary}` : d.focus}</div>
+                ${d.vidSummary ? `<div class="text-[11px] text-slate-400 truncate">${d.focus}</div>` : ''}
+              </div>
+              <div class="text-right shrink-0 text-[11px] font-medium text-slate-400">
+                ${d.cards > 0 ? `<span class="text-emerald-400 font-semibold">${d.cards}c</span>` : ''}
+                ${d.qs > 0 ? `<span class="text-fuchsia-400 font-semibold ml-1.5">${d.qs}Q</span>` : ''}
+              </div>
+            </button>
+          `).join('');
+          upEl.querySelectorAll('.upcoming-row').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.selectedDate = btn.dataset.jumpdate;
+              saveState();
+              renderAll();
+            });
+          });
+        }
+      }
+
+      // ---------------- Render Tab 2: Full Schedule ----------------
+      function renderScheduleTable(schedule) {
+        const q = (document.getElementById('schedSearch').value || '').trim().toLowerCase();
+        const phaseF = document.getElementById('schedPhaseFilter').value;
+        const statusF = document.getElementById('schedStatusFilter').value;
+
+        const filtered = schedule.filter(d => {
+          if (phaseF === 'REST') {
+            if (!d.phase.includes('Rest')) return false;
+          } else if (phaseF !== 'ALL' && d.phase !== phaseF) {
+            return false;
+          }
+          if (statusF === 'PENDING' && (d.done || d.dayType !== 'Study')) return false;
+          if (statusF === 'DONE' && !d.done) return false;
+          if (statusF === 'MISSED' && d.dayType !== 'Missed') return false;
+          if (statusF === 'BUFFER' && d.dayType !== 'Buffer') return false;
+          if (statusF === 'EXAMS' && !['School Final', 'NBME / SA', 'Exam Day'].includes(d.dayType)) return false;
+          if (q && !(d.date.includes(q) || d.focus.toLowerCase().includes(q) || (d.vidSummary || '').toLowerCase().includes(q) || d.phase.toLowerCase().includes(q) || d.dayType.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('schedTableBody');
+        const typeOptions = ['Study', 'Buffer', 'Rest', 'Missed', 'Final Prep', 'School Final', 'NBME / SA', 'Exam Day'];
+
+        tbody.innerHTML = filtered.map(d => {
+          let rowCls = 'hover:bg-cyan-500/5';
+          if (d.dayType === 'Missed') rowCls = 'bg-amber-500/10';
+          else if (d.dayType === 'Buffer' || d.dayType === 'Rest') rowCls = 'bg-slate-900/60';
+          else if (d.dayType === 'NBME / SA') rowCls = 'bg-fuchsia-500/10';
+          else if (d.dayType === 'School Final' || d.dayType === 'Exam Day') rowCls = 'bg-rose-500/10';
+          else if (d.done) rowCls = 'bg-emerald-500/10';
+
+          return `
+            <tr class="${rowCls}">
+              <td class="py-2 px-3 text-center">
+                <input type="checkbox" data-done-date="${d.date}" ${d.done ? 'checked' : ''} class="sched-done-cb w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+              </td>
+              <td class="py-2 px-3 whitespace-nowrap">
+                <button type="button" data-open-date="${d.date}" class="sched-open-btn font-semibold text-cyan-300 hover:underline text-left">${d.date}</button>
+                <div class="text-[11px] text-slate-400">${formatShortDate(d.date).split(',')[0]}</div>
+              </td>
+              <td class="py-2 px-3">
+                <select data-type-date="${d.date}" class="sched-type-sel px-2 py-1 text-xs rounded-lg border border-cyan-500/25 bg-slate-900 text-slate-200">
+                  ${typeOptions.map(opt => `<option value="${opt}" ${d.dayType === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </td>
+              <td class="py-2 px-3">
+                <div class="font-medium text-slate-100 ${d.done ? 'line-through text-slate-500' : ''}">${d.vidSummary ? `BnB: ${d.vidSummary}` : d.focus}</div>
+                <div class="text-[11px] text-slate-400">${d.vidSummary ? `${d.focus} · ` : ''}${d.phase}${d.studyNum ? ` · Day #${d.studyNum}` : ''}</div>
+              </td>
+              <td class="py-2 px-3 text-right font-medium text-emerald-400">${d.cards > 0 ? d.cards : '—'}</td>
+              <td class="py-2 px-3 text-right font-medium text-fuchsia-400">${d.qs > 0 ? d.qs : '—'}</td>
+            </tr>
+          `;
+        }).join('');
+
+        document.getElementById('schedCountFooter').textContent = `Showing ${filtered.length} of ${schedule.length} days. Click any date to open its daily checklist.`;
+
+        tbody.querySelectorAll('.sched-done-cb').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            state.dayDone[e.target.dataset.doneDate] = e.target.checked;
+            saveState();
+            renderAll();
+          });
+        });
+        tbody.querySelectorAll('.sched-type-sel').forEach(sel => {
+          sel.addEventListener('change', (e) => {
+            const dt = e.target.dataset.typeDate;
+            state.dayTypeOverrides[dt] = e.target.value;
+            saveState();
+            renderAll();
+            showToast(`Updated ${dt} to ${e.target.value} — schedule recalculated.`);
+          });
+        });
+        tbody.querySelectorAll('.sched-open-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDate = btn.dataset.openDate;
+            state.activeTab = 'today';
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // ---------------- Render Tab 3: Modules ----------------
+      function renderModules() {
+        const f = state.modFilter;
+        document.querySelectorAll('.mod-filter-btn').forEach(b => {
+          const active = b.dataset.modfilter === f;
+          b.className = `mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition ${active ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300 border border-cyan-500/20 hover:bg-cyan-500/15'}`;
+        });
+
+        const list = ALL_MODULES.filter(m => f === 'ALL' || m.type === f);
+        const doneCount = list.filter(m => state.modulesDone[m.id]).length;
+        const bnbDoneMins = BNB_MODULES.filter(m => state.modulesDone[m.id]).reduce((a, b) => a + b.mins, 0);
+        document.getElementById('modSummaryText').textContent = `${doneCount} / ${list.length} checked · BnB watched: ${(bnbDoneMins / 60).toFixed(1)} / 122.0 hrs (1.0x)`;
+
+        const container = document.getElementById('modulesList');
+        container.innerHTML = list.map(m => {
+          const checked = !!state.modulesDone[m.id];
+          const meta = m.type === 'BNB'
+            ? `${m.vids} vids · ${(m.mins / 60).toFixed(1)}h (${(m.mins / 90).toFixed(1)}h @1.5x) · ${m.cards.toLocaleString()} cards`
+            : `${m.cards.toLocaleString()} tagged AnKing cards`;
+          return `
+            <label class="check-item flex items-start gap-3 p-3.5 rounded-2xl border ${checked ? 'border-emerald-500/35 bg-emerald-500/10' : 'border-cyan-500/20 bg-slate-900/80 hover:border-cyan-400/50'} cursor-pointer transition">
+              <input type="checkbox" data-modid="${m.id}" ${checked ? 'checked' : ''} class="mod-cb mt-0.5 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-slate-100">${m.name}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${m.type === 'BNB' ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'bg-teal-500/15 text-teal-300 border border-teal-500/30'}">${m.type === 'BNB' ? 'B&B' : 'Sketchy'}</span>
+                </div>
+                <div class="text-xs text-slate-400 mt-0.5">${meta}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${m.phase}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.mod-cb').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            state.modulesDone[e.target.dataset.modid] = e.target.checked;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      // ---------------- Render Tab 4: QBank & NBMEs ----------------
+      function renderQbank() {
+        const doneExams = PRACTICE_EXAMS.filter(e => state.examDone[e.id]).length;
+        document.getElementById('nbmeSummaryBadge').textContent = `${doneExams} / ${PRACTICE_EXAMS.length} Done`;
+
+        const nbmeBody = document.getElementById('nbmeTableBody');
+        nbmeBody.innerHTML = PRACTICE_EXAMS.map(ex => {
+          const checked = !!state.examDone[ex.id];
+          const score = state.examScores[ex.id] || '';
+          return `
+            <tr class="${checked ? 'bg-emerald-500/10' : 'hover:bg-cyan-500/5'}">
+              <td class="py-2.5 px-3 text-center">
+                <input type="checkbox" data-exid="${ex.id}" ${checked ? 'checked' : ''} class="ex-cb w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+              </td>
+              <td class="py-2.5 px-3 font-semibold text-slate-100 ${checked ? 'line-through text-slate-500' : ''}">${ex.name}</td>
+              <td class="py-2.5 px-3 text-cyan-300 whitespace-nowrap">${ex.date}</td>
+              <td class="py-2.5 px-3 text-right text-slate-300">${ex.qs}</td>
+              <td class="py-2.5 px-3 text-right">
+                <input type="text" data-exscore="${ex.id}" value="${score}" placeholder="e.g. 72%" class="ex-score w-20 px-2 py-1 text-xs text-right border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        nbmeBody.querySelectorAll('.ex-cb').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            state.examDone[e.target.dataset.exid] = e.target.checked;
+            saveState();
+            renderAll();
+          });
+        });
+        nbmeBody.querySelectorAll('.ex-score').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            state.examScores[e.target.dataset.exscore] = e.target.value.trim();
+            saveState();
+          });
+        });
+
+        // Coursology 26 systems
+        const totalSysQs = COURSOL_SYSTEMS.reduce((a, b) => a + b.total, 0);
+        const doneSysQs = COURSOL_SYSTEMS.reduce((a, s) => a + (Number(state.qbankDone[s.id]) || 0), 0);
+        document.getElementById('qbankSystemSummary').textContent = `${doneSysQs.toLocaleString()} / ${totalSysQs.toLocaleString()} Qs`;
+
+        const sysContainer = document.getElementById('qbankSystemsList');
+        sysContainer.innerHTML = COURSOL_SYSTEMS.map(s => {
+          const val = Number(state.qbankDone[s.id]) || 0;
+          const pct = Math.min(100, Math.round((val / s.total) * 100));
+          return `
+            <div class="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-cyan-500/5">
+              <div class="flex-1 min-w-[200px]">
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="font-semibold text-slate-100">${s.name}</span>
+                  <span class="text-xs font-medium text-cyan-300">${val} / ${s.total} (${pct}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-400 rounded-full transition-all" style="width: ${pct}%"></div>
+                </div>
+                <div class="text-[11px] text-slate-400 mt-1">${s.phase}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-addsys="${s.id}" data-delta="10" class="qb-add-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">+10</button>
+                <button type="button" data-addsys="${s.id}" data-delta="20" class="qb-add-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">+20</button>
+                <input type="number" min="0" max="${s.total}" value="${val}" data-inpsys="${s.id}" aria-label="${s.name} completed" class="qb-num-inp w-16 px-2 py-1 text-xs text-right border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+                <input type="number" min="0" max="100" value="${state.qbankAccuracy && state.qbankAccuracy[s.id] !== undefined ? state.qbankAccuracy[s.id] : ''}" placeholder="Acc%" data-accsys="${s.id}" aria-label="${s.name} accuracy percent" class="qb-acc-inp w-16 px-2 py-1 text-xs text-right border border-fuchsia-500/25 rounded-lg bg-slate-900 text-fuchsia-200 placeholder-slate-500" />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        sysContainer.querySelectorAll('.qb-add-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sid = btn.dataset.addsys;
+            const delta = Number(btn.dataset.delta);
+            const sys = COURSOL_SYSTEMS.find(x => x.id === sid);
+            const cur = Number(state.qbankDone[sid]) || 0;
+            state.qbankDone[sid] = Math.min(sys.total, cur + delta);
+            saveState();
+            renderAll();
+          });
+        });
+        sysContainer.querySelectorAll('.qb-num-inp').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const sid = e.target.dataset.inpsys;
+            const sys = COURSOL_SYSTEMS.find(x => x.id === sid);
+            const v = Math.max(0, Math.min(sys.total, Number(e.target.value) || 0));
+            state.qbankDone[sid] = v;
+            saveState();
+            renderAll();
+          });
+        });
+        sysContainer.querySelectorAll('.qb-acc-inp').forEach(inp => {
+          inp.addEventListener('change', (e) => {
+            const sid = e.target.dataset.accsys;
+            if (!state.qbankAccuracy) state.qbankAccuracy = {};
+            const raw = e.target.value.trim();
+            if (raw === '') delete state.qbankAccuracy[sid];
+            else state.qbankAccuracy[sid] = Math.max(0, Math.min(100, Number(raw) || 0));
+            saveState();
+          });
+        });
+      }
+
+      // ---------------- Calendar Completion Status & Renderer ----------------
+      function getDayCompletionState(day) {
+        if (day.dayType === 'School Final' || day.dayType === 'NBME / SA' || day.dayType === 'Exam Day') return 'exam';
+        if (day.dayType === 'Rest' || day.dayType === 'Buffer') return 'rest';
+        if (day.dayType === 'Missed') return 'missed';
+
+        const checks = state.dayChecks[day.date] || {};
+        const checkedCount = Object.values(checks).filter(Boolean).length;
+        const actualQs = Number(state.dayActualQs[day.date]) || 0;
+        const hasRolledOut = !!((state.rollovers && state.rollovers[day.date]) || (state.rescheduledSources && state.rescheduledSources[day.date]));
+
+        if (hasRolledOut) {
+          return (checkedCount > 0 || actualQs > 0) ? 'partial' : 'missed';
+        }
+        if (day.done) return 'done';
+        if (checkedCount > 0 || actualQs > 0) return 'partial';
+
+        // Past scheduled study day strictly before real local today with 0 work -> missed (red)
+        if (day.dayType === 'Study' && day.date < getLocalTodayIso()) return 'missed';
+        return 'future';
+      }
+
+      function renderCalendar(schedule) {
+        const yr = state.calYear;
+        const mo = state.calMonth;
+        const schedMap = Object.fromEntries(schedule.map(d => [d.date, d]));
+
+        const firstDay = new Date(Date.UTC(yr, mo, 1));
+        const monthName = firstDay.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+        document.getElementById('calMonthTitle').textContent = monthName;
+
+        const startDow = firstDay.getUTCDay();
+        const daysInMonth = new Date(Date.UTC(yr, mo + 1, 0)).getUTCDate();
+
+        let cellsHtml = '';
+        for (let i = 0; i < startDow; i++) {
+          cellsHtml += '<div class="h-14 sm:h-16 rounded-xl bg-slate-950/30"></div>';
+        }
+
+        let doneCount = 0, partialCount = 0, missedCount = 0, restCount = 0, examCount = 0;
+        for (let dNum = 1; dNum <= daysInMonth; dNum++) {
+          const iso = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
+          const day = schedMap[iso];
+          if (!day) {
+            cellsHtml += `<div class="h-14 sm:h-16 rounded-xl bg-slate-950/30 flex items-center justify-center text-xs text-slate-700">${dNum}</div>`;
+            continue;
+          }
+
+          const status = getDayCompletionState(day);
+          let circleCls = 'text-slate-300';
+          if (status === 'done') {
+            doneCount++;
+            circleCls = 'border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 font-bold shadow-[0_0_10px_rgba(52,211,153,0.35)]';
+          } else if (status === 'partial') {
+            partialCount++;
+            circleCls = 'border-2 border-amber-400 bg-amber-500/20 text-amber-200 font-bold shadow-[0_0_10px_rgba(251,191,36,0.3)]';
+          } else if (status === 'missed') {
+            missedCount++;
+            circleCls = 'border-2 border-rose-500 bg-rose-500/20 text-rose-200 font-bold';
+          } else if (status === 'rest') {
+            restCount++;
+            circleCls = 'border-2 border-slate-500/70 bg-slate-700/30 text-slate-300';
+          } else if (status === 'exam') {
+            examCount++;
+            circleCls = 'border-2 border-sky-400 bg-sky-500/25 text-sky-200 font-bold shadow-[0_0_10px_rgba(56,189,248,0.35)]';
+          }
+
+          const isRealToday = iso === getLocalTodayIso();
+          const isSelected = (state.calSelectedDate || state.selectedDate) === iso;
+          const cellBorder = isSelected
+            ? 'border-cyan-400 bg-cyan-500/15'
+            : (isRealToday ? 'border-cyan-400/80 bg-cyan-500/10 cyber-glow' : 'border-slate-800/80 bg-slate-900/60 hover:border-cyan-500/40 hover:bg-slate-900');
+
+          cellsHtml += `
+            <button type="button" data-caldate="${iso}" class="cal-day-btn relative h-14 sm:h-16 rounded-xl border ${cellBorder} flex flex-col items-center justify-center transition p-1" title="${iso}${isRealToday ? ' (TODAY)' : ''} — ${day.dayType}: ${day.focus}">
+              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm ${circleCls}">${dNum}</span>
+              ${isRealToday ? '<span class="text-[9px] font-bold uppercase tracking-wider text-cyan-300 leading-none mt-0.5">Today</span>' : ''}
+            </button>
+          `;
+        }
+
+        const grid = document.getElementById('calGrid');
+        grid.innerHTML = cellsHtml;
+        grid.querySelectorAll('.cal-day-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.calSelectedDate = btn.dataset.caldate;
+            saveState();
+            renderCalendar(schedule);
+          });
+        });
+
+        document.getElementById('calMonthStats').innerHTML = `
+          <div>Click any date below to inspect its tasks, completed work, and missed work.</div>
+          <div class="font-medium text-slate-300 flex flex-wrap gap-2.5">
+            <span class="text-emerald-400">${doneCount} done</span>
+            <span class="text-amber-400">${partialCount} partial</span>
+            <span class="text-rose-400">${missedCount} missed</span>
+            <span class="text-slate-400">${restCount} rest</span>
+            <span class="text-sky-400">${examCount} exams</span>
+          </div>
+        `;
+
+        // Render Day Detail Inspector
+        const inspectIso = state.calSelectedDate || state.selectedDate;
+        const d = schedMap[inspectIso] || schedule[0];
+        const checks = state.dayChecks[d.date] || {};
+        const completedList = [];
+        const missedList = [];
+        if (d.dayType === 'Study') {
+          (d.videos || []).forEach(v => {
+            if (checks[`vid_${v[0]}`] || d.done) completedList.push(`BnB: ${v[0]} (${v[1]}m)`);
+            else missedList.push(`BnB: ${v[0]} (${v[1]}m)`);
+          });
+          if (d.cards > 0) {
+            if (checks.newCards || d.done) completedList.push(`${d.cards} new AnKing cards`);
+            else missedList.push(`${d.cards} new AnKing cards`);
+          }
+          if (checks.reviews || d.done) completedList.push('Daily AnKing reviews');
+          else missedList.push('Daily AnKing reviews');
+          if (d.qs > 0) {
+            const aq = Number(state.dayActualQs[d.date]) || 0;
+            if (checks.qbank || d.done || aq >= d.qs) completedList.push(`${Math.max(aq, d.qs)} Coursology Qs`);
+            else if (aq > 0) { completedList.push(`${aq} Coursology Qs`); missedList.push(`${d.qs - aq} remaining Qs`); }
+            else missedList.push(`${d.qs} Coursology Qs`);
+          }
+        }
+        const inspector = document.getElementById('calDayInspector');
+        inspector.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/15 pb-3">
+            <div>
+              <div class="text-xs font-semibold text-cyan-400">${d.phase} · ${d.dayType}</div>
+              <h3 class="text-base font-bold text-slate-50">${formatPrettyDate(d.date)}</h3>
+              <p class="text-xs text-slate-300 mt-0.5">${d.focus}</p>
+            </div>
+            <button type="button" id="btnCalOpenToday" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition">Open in Today Tab</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-3">
+              <div class="font-bold text-emerald-300 mb-1.5">Completed Work (${completedList.length})</div>
+              ${completedList.length ? `<ul class="space-y-1 text-slate-200">${completedList.map(x => `<li>✓ ${x}</li>`).join('')}</ul>` : '<div class="text-slate-500">No completed tasks recorded for this date.</div>'}
+            </div>
+            <div class="bg-rose-500/5 border border-rose-500/20 rounded-xl p-3">
+              <div class="font-bold text-rose-300 mb-1.5">Remaining / Missed Work (${missedList.length})</div>
+              ${missedList.length ? `<ul class="space-y-1 text-slate-200">${missedList.map(x => `<li>• ${x}</li>`).join('')}</ul>` : '<div class="text-slate-500">No remaining tasks for this date.</div>'}
+            </div>
+          </div>
+        `;
+        document.getElementById('btnCalOpenToday').addEventListener('click', () => {
+          state.selectedDate = d.date;
+          state.activeTab = 'today';
+          saveState();
+          renderAll();
+        });
+      }
+
+      // ---------------- Advanced Dashboard, BnB/AnKing Trackers, Analytics, Simulator & Rescheduler ----------------
+      function renderAdvancedDashboard(schedule) {
+        // BnB hours watched (from checked modules OR individual checked videos)
+        let bnbCheckedMins = 0;
+        const checkedVidTitles = new Set();
+        Object.values(state.dayChecks || {}).forEach(ch => {
+          Object.entries(ch).forEach(([k, v]) => {
+            if (v && k.startsWith('vid_')) checkedVidTitles.add(k.slice(4));
+          });
+        });
+        Object.values(BNB_VIDEOS_BY_MOD).flat().forEach(v => {
+          if (checkedVidTitles.has(v[0])) bnbCheckedMins += v[1];
+        });
+        const bnbModMins = BNB_MODULES.filter(m => state.modulesDone[m.id]).reduce((a, b) => a + b.mins, 0);
+        const bnbDoneMins = Math.max(bnbCheckedMins, bnbModMins);
+        const bnbTotalMins = 7322;
+        const bnbPct = Math.min(100, Math.round((bnbDoneMins / bnbTotalMins) * 100));
+
+        // AnKing
+        const doneStudyDays = schedule.filter(d => d.dayType === 'Study' && d.done);
+        const autoCards = doneStudyDays.reduce((a, d) => a + d.cards, 0);
+        const ankiOv = state.ankiStats && state.ankiStats.completedOverride !== '' ? Number(state.ankiStats.completedOverride) : null;
+        const ankiDone = ankiOv !== null && !isNaN(ankiOv) ? Math.min(22835, ankiOv) : autoCards;
+        const ankiPct = Math.min(100, Math.round((ankiDone / 22835) * 100));
+
+        // Sketchy
+        const skDone = SKETCHY_MODULES.filter(m => state.modulesDone[m.id]).length;
+        const skPct = Math.round((skDone / SKETCHY_MODULES.length) * 100);
+
+        // QBank
+        const qsSys = Object.values(state.qbankDone || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const qsDay = Object.values(state.dayActualQs || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const qsDone = Math.max(qsSys, qsDay);
+        const qsPct = Math.min(100, Math.round((qsDone / 3660) * 100));
+
+        const bars = [
+          { name: 'Boards & Beyond', pct: bnbPct, sub: `${(bnbDoneMins / 60).toFixed(1)}h done · ${((bnbTotalMins - bnbDoneMins) / 60).toFixed(1)}h left`, cls: 'from-cyan-400 to-sky-400' },
+          { name: 'AnKing Step 1', pct: ankiPct, sub: `${ankiDone.toLocaleString()} done · ${(22835 - ankiDone).toLocaleString()} left`, cls: 'from-emerald-400 to-teal-300' },
+          { name: 'Sketchy Micro & Pharm', pct: skPct, sub: `${skDone} done · ${SKETCHY_MODULES.length - skDone} sections left`, cls: 'from-teal-400 to-cyan-300' },
+          { name: 'Coursology QBank', pct: qsPct, sub: `${qsDone.toLocaleString()} done · ${Math.max(0, 3660 - qsDone).toLocaleString()} left`, cls: 'from-fuchsia-400 to-cyan-400' },
+        ];
+        document.getElementById('dashResourceBars').innerHTML = bars.map(b => `
+          <div class="bg-slate-900/75 border border-cyan-500/15 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-semibold"><span class="text-slate-200">${b.name}</span><span class="text-cyan-300">${b.pct}%</span></div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full my-1.5 overflow-hidden"><div class="h-full bg-gradient-to-r ${b.cls} rounded-full" style="width:${b.pct}%"></div></div>
+            <div class="text-[11px] text-slate-400">${b.sub}</div>
+          </div>
+        `).join('');
+
+        // Weekly & Monthly Productivity relative to selectedDate
+        const selIdx = Math.max(0, schedule.findIndex(d => d.date === state.selectedDate));
+        const weekSlice = schedule.slice(Math.max(0, selIdx - 6), selIdx + 1);
+        const monthPrefix = state.selectedDate.slice(0, 7);
+        const monthSlice = schedule.filter(d => d.date.startsWith(monthPrefix));
+
+        const wkStudy = weekSlice.filter(d => d.dayType === 'Study');
+        const wkDone = wkStudy.filter(d => d.done);
+        const wkHrs = wkDone.reduce((a, d) => a + d.hrs, 0);
+        const moStudy = monthSlice.filter(d => d.dayType === 'Study');
+        const moDone = moStudy.filter(d => d.done);
+        const moHrs = moDone.reduce((a, d) => a + d.hrs, 0);
+
+        document.getElementById('dashProductivityBadge').textContent = `Window ending ${state.selectedDate}`;
+        document.getElementById('dashProdStats').innerHTML = `
+          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">7-Day Study Days</div><div class="text-sm font-bold text-cyan-200">${wkDone.length} / ${wkStudy.length}</div></div>
+          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">7-Day Est. Hours</div><div class="text-sm font-bold text-emerald-300">${wkHrs.toFixed(1)}h</div></div>
+          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">Monthly Study Days</div><div class="text-sm font-bold text-cyan-200">${moDone.length} / ${moStudy.length}</div></div>
+          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">Monthly Est. Hours</div><div class="text-sm font-bold text-fuchsia-300">${moHrs.toFixed(1)}h</div></div>
+        `;
+      }
+
+      function renderBnbAndAnkiTrackers(schedule) {
+        const speed = Number(state.bnbSpeed) || 1.5;
+        const speedSel = document.getElementById('bnbSpeedSelect');
+        if (speedSel) speedSel.value = String(speed);
+
+        let bnbCheckedMins = 0;
+        const checkedVidTitles = new Set();
+        Object.values(state.dayChecks || {}).forEach(ch => {
+          Object.entries(ch).forEach(([k, v]) => { if (v && k.startsWith('vid_')) checkedVidTitles.add(k.slice(4)); });
+        });
+        Object.values(BNB_VIDEOS_BY_MOD).flat().forEach(v => { if (checkedVidTitles.has(v[0])) bnbCheckedMins += v[1]; });
+        const bnbModMins = BNB_MODULES.filter(m => state.modulesDone[m.id]).reduce((a, b) => a + b.mins, 0);
+        const doneMins = Math.max(bnbCheckedMins, bnbModMins);
+        const totalMins = 7322;
+        const remMins = Math.max(0, totalMins - doneMins);
+        const remHrsAtSpeed = (remMins / 60) / speed;
+        const pct = Math.min(100, Math.round((doneMins / totalMins) * 100));
+
+        document.getElementById('bnbTrackerStats').innerHTML = `
+          <div class="bg-slate-900/80 border border-cyan-500/15 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Completed</div><div class="text-sm font-bold text-emerald-400">${(doneMins / 60).toFixed(1)}h (${pct}%)</div></div>
+          <div class="bg-slate-900/80 border border-cyan-500/15 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Remaining (${speed}x)</div><div class="text-sm font-bold text-cyan-300">${remHrsAtSpeed.toFixed(1)}h</div></div>
+          <div class="bg-slate-900/80 border border-cyan-500/15 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Base Left (1.0x)</div><div class="text-sm font-bold text-slate-200">${(remMins / 60).toFixed(1)}h</div></div>
+        `;
+        document.getElementById('bnbTrackerBar').style.width = `${pct}%`;
+
+        // Find last Study day with BnB videos in current schedule
+        const lastBnbDay = [...schedule].reverse().find(d => d.dayType === 'Study' && d.videos && d.videos.length > 0);
+        document.getElementById('bnbEstFinish').textContent = remMins === 0
+          ? 'All 442 Boards & Beyond videos completed!'
+          : `Scheduled finish: ${lastBnbDay ? lastBnbDay.date : '2027-09-10'} · At ${speed}x speed (~1.0 hr/day): ~${Math.ceil(remHrsAtSpeed)} study days needed.`;
+
+        // AnKing Tracker
+        const as = state.ankiStats || { completedOverride: '', dailyNew: 85, currentReviews: 0, retention: 88 };
+        document.getElementById('ankiCompletedInput').value = as.completedOverride;
+        document.getElementById('ankiNewTargetInput').value = as.dailyNew;
+        document.getElementById('ankiReviewsInput').value = as.currentReviews;
+        document.getElementById('ankiRetentionInput').value = as.retention;
+
+        const autoCards = schedule.filter(d => d.dayType === 'Study' && d.done).reduce((a, d) => a + d.cards, 0);
+        const completedCards = as.completedOverride !== '' ? Math.min(22835, Math.max(0, Number(as.completedOverride) || 0)) : autoCards;
+        const remCards = Math.max(0, 22835 - completedCards);
+        const dailyNew = Math.max(10, Number(as.dailyNew) || 85);
+        const studyDaysNeeded = Math.ceil(remCards / dailyNew);
+        const upcomingStudyDays = schedule.filter(d => d.date >= state.selectedDate && d.dayType === 'Study');
+        const estDate = upcomingStudyDays[Math.min(upcomingStudyDays.length - 1, Math.max(0, studyDaysNeeded - 1))]?.date || 'After Nov 15, 2027';
+
+        // Account for increasing daily review workload (retention-adjusted steady-state multiplier ~6.5x-8.5x dailyNew)
+        const retFactor = 1 + Math.max(0, (92 - (Number(as.retention) || 88)) * 0.04);
+        const projPeakReviews = Math.round(Math.max(Number(as.currentReviews) || 0, dailyNew * 7.0 * retFactor));
+        const projReviewHrs = (projPeakReviews * 8 / 3600).toFixed(1); // ~8 sec/card
+
+        document.getElementById('ankiEstBadge').textContent = remCards === 0 ? 'Complete!' : `Est. Finish: ${estDate}`;
+        document.getElementById('ankiTrackerReadout').innerHTML = `
+          <div class="bg-slate-900/80 border border-emerald-500/20 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Remaining Cards</div><div class="text-sm font-bold text-emerald-300">${remCards.toLocaleString()}</div><div class="text-[10px] text-slate-500">${studyDaysNeeded} study days</div></div>
+          <div class="bg-slate-900/80 border border-amber-500/20 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Proj. Peak Reviews</div><div class="text-sm font-bold text-amber-300">~${projPeakReviews}/day</div><div class="text-[10px] text-slate-500">~${projReviewHrs}h/d reviews</div></div>
+          <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Total Progress</div><div class="text-sm font-bold text-cyan-300">${Math.round((completedCards / 22835) * 100)}%</div><div class="text-[10px] text-slate-500">${completedCards.toLocaleString()} / 22,835</div></div>
+        `;
+      }
+
+      // ---------------- Analytics Charts (Chart.js, 100% Real Data) ----------------
+      const chartInstances = {};
+      function destroyChart(key) {
+        if (chartInstances[key]) { chartInstances[key].destroy(); delete chartInstances[key]; }
+      }
+
+      function renderAnalytics(schedule) {
+        if (!window.Chart) return;
+        const gridColor = 'rgba(148, 163, 184, 0.12)';
+        const tickColor = '#94a3b8';
+
+        // 1. Weekly Study Hours (group completed study days by week)
+        const weekMap = new Map();
+        schedule.filter(d => d.done && d.hrs > 0).forEach(d => {
+          const dt = new Date(d.date + 'T00:00:00Z');
+          const wkStart = new Date(dt);
+          wkStart.setUTCDate(dt.getUTCDate() - dt.getUTCDay());
+          const key = toIso(wkStart);
+          weekMap.set(key, (weekMap.get(key) || 0) + d.hrs);
+        });
+        const wkLabels = [...weekMap.keys()].slice(-10);
+        const wkData = wkLabels.map(k => Number(weekMap.get(k).toFixed(1)));
+        document.getElementById('anWeeklyHrsNote').textContent = wkLabels.length ? `${wkLabels.length} active week(s) logged` : 'Complete days to populate';
+
+        destroyChart('weekly');
+        chartInstances.weekly = new Chart(document.getElementById('chartWeeklyHours'), {
+          type: 'bar',
+          data: {
+            labels: wkLabels.length ? wkLabels : ['No logged weeks yet'],
+            datasets: [{ label: 'Hours', data: wkData.length ? wkData : [0], backgroundColor: 'rgba(34, 211, 238, 0.7)', borderColor: '#22d3ee', borderWidth: 1, borderRadius: 6 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: gridColor } }, y: { beginAtZero: true, ticks: { color: tickColor }, grid: { color: gridColor } } } }
+        });
+
+        // 2. Daily Task Completion Rate (%) across days with any interaction
+        const interacted = schedule.filter(d => d.dayType === 'Study' && (d.done || (state.dayChecks[d.date] && Object.values(state.dayChecks[d.date]).some(Boolean)))).slice(-14);
+        const compLabels = interacted.map(d => d.date.slice(5));
+        const compRates = interacted.map(d => {
+          if (d.done) return 100;
+          const totalItems = (d.videos ? d.videos.length : 0) + (d.cards > 0 ? 1 : 0) + 1 + (d.qs > 0 ? 1 : 0);
+          const checked = Object.values(state.dayChecks[d.date] || {}).filter(Boolean).length;
+          return totalItems ? Math.min(100, Math.round((checked / totalItems) * 100)) : 0;
+        });
+        document.getElementById('anCompletionNote').textContent = interacted.length ? `Last ${interacted.length} active day(s)` : 'Check off tasks to populate';
+
+        destroyChart('daily');
+        chartInstances.daily = new Chart(document.getElementById('chartDailyCompletion'), {
+          type: 'line',
+          data: {
+            labels: compLabels.length ? compLabels : ['No days logged'],
+            datasets: [{ label: 'Completion %', data: compRates.length ? compRates : [0], borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.15)', fill: true, tension: 0.3, pointRadius: 4 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: gridColor } }, y: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } } } }
+        });
+
+        // 3. Resource-Specific Completion %
+        const bnbPct = Math.min(100, Math.round((BNB_MODULES.filter(m => state.modulesDone[m.id]).reduce((a, b) => a + b.mins, 0) / 7322) * 100));
+        const skPct = Math.round((SKETCHY_MODULES.filter(m => state.modulesDone[m.id]).length / SKETCHY_MODULES.length) * 100);
+        const ankiCards = schedule.filter(d => d.dayType === 'Study' && d.done).reduce((a, d) => a + d.cards, 0);
+        const ankiPct = Math.min(100, Math.round((ankiCards / 22835) * 100));
+        const qsDone = Math.max(Object.values(state.qbankDone || {}).reduce((a, b) => a + (Number(b) || 0), 0), Object.values(state.dayActualQs || {}).reduce((a, b) => a + (Number(b) || 0), 0));
+        const qbPct = Math.min(100, Math.round((qsDone / 3660) * 100));
+        const exPct = Math.round((PRACTICE_EXAMS.filter(e => state.examDone[e.id]).length / PRACTICE_EXAMS.length) * 100);
+
+        destroyChart('resources');
+        chartInstances.resources = new Chart(document.getElementById('chartResources'), {
+          type: 'bar',
+          data: {
+            labels: ['Boards & Beyond', 'AnKing', 'Sketchy', 'Coursology QBank', 'NBMEs / SAs'],
+            datasets: [{ label: '% Complete', data: [bnbPct, ankiPct, skPct, qbPct, exPct], backgroundColor: ['#22d3ee', '#34d399', '#2dd4bf', '#e879f9', '#38bdf8'], borderRadius: 6 }]
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } }, y: { ticks: { color: '#e2e8f0', font: { size: 11 } }, grid: { display: false } } } }
+        });
+
+        // 4. NBME & SA Performance Trend
+        const scoredExams = PRACTICE_EXAMS.filter(e => state.examScores[e.id] && !isNaN(parseFloat(state.examScores[e.id])));
+        document.getElementById('anTrendNote').textContent = scoredExams.length ? `${scoredExams.length} exam(s) scored` : 'Enter NBME/SA scores to populate';
+        destroyChart('trend');
+        chartInstances.trend = new Chart(document.getElementById('chartExamTrend'), {
+          type: 'line',
+          data: {
+            labels: scoredExams.length ? scoredExams.map(e => e.name.replace(' (Coursology)', '').replace(' (of 7)', '')) : ['No scores logged'],
+            datasets: [{ label: 'Score / EPC %', data: scoredExams.length ? scoredExams.map(e => parseFloat(state.examScores[e.id])) : [0], borderColor: '#e879f9', backgroundColor: 'rgba(232, 121, 249, 0.15)', fill: true, tension: 0.25, pointRadius: 5 }]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: gridColor } }, y: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } } } }
+        });
+
+        // 5. QBank Accuracy by Organ System
+        const accSystems = COURSOL_SYSTEMS.filter(s => state.qbankAccuracy && state.qbankAccuracy[s.id] !== undefined);
+        document.getElementById('anQbankAccNote').textContent = accSystems.length ? `Avg: ${(accSystems.reduce((a, s) => a + state.qbankAccuracy[s.id], 0) / accSystems.length).toFixed(1)}% across ${accSystems.length} system(s)` : '0 systems with accuracy logged';
+        destroyChart('qbankAcc');
+        chartInstances.qbankAcc = new Chart(document.getElementById('chartQbankAccuracy'), {
+          type: 'bar',
+          data: {
+            labels: accSystems.length ? accSystems.map(s => s.name) : ['No system accuracy logged yet'],
+            datasets: [{ label: 'Accuracy %', data: accSystems.length ? accSystems.map(s => state.qbankAccuracy[s.id]) : [0], backgroundColor: 'rgba(56, 189, 248, 0.75)', borderColor: '#38bdf8', borderWidth: 1, borderRadius: 5 }]
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } }, y: { ticks: { color: '#e2e8f0', font: { size: 10 } }, grid: { display: false } } } }
+        });
+      }
+
+      // ---------------- What-If Simulator ----------------
+      function renderSimulator(schedule) {
+        const missed = Number(document.getElementById('simMissed').value) || 0;
+        const extraRest = Number(document.getElementById('simRest').value) || 0;
+        const dailyCards = Number(document.getElementById('simCards').value) || 95;
+        const speed = Number(document.getElementById('simSpeed').value) || 1.5;
+        const vidHrs = Number(document.getElementById('simVidHrs').value) || 1.0;
+        const dailyQs = Number(document.getElementById('simQs').value) || 25;
+
+        document.getElementById('simMissedVal').textContent = `${missed} days`;
+        document.getElementById('simRestVal').textContent = `${extraRest} days`;
+        document.getElementById('simCardsVal').textContent = `${dailyCards} / day`;
+        document.getElementById('simSpeedVal').textContent = `${speed}x`;
+        document.getElementById('simVidHrsVal').textContent = `${vidHrs.toFixed(2)} hr/d`;
+        document.getElementById('simQsVal').textContent = `${dailyQs} Qs/d`;
+
+        const availStudyDays = schedule.filter(d => d.date >= state.selectedDate && d.dayType === 'Study');
+        const netAvailDays = Math.max(0, availStudyDays.length - missed - extraRest);
+
+        // Remaining workloads from real state
+        const doneCards = schedule.filter(d => d.dayType === 'Study' && d.done).reduce((a, d) => a + d.cards, 0);
+        const remCards = Math.max(0, 22835 - doneCards);
+        const cardsDays = Math.ceil(remCards / dailyCards);
+
+        const bnbModMins = BNB_MODULES.filter(m => state.modulesDone[m.id]).reduce((a, b) => a + b.mins, 0);
+        const remBnbHrs = Math.max(0, (7322 - bnbModMins) / 60) / speed;
+        const bnbDays = Math.ceil(remBnbHrs / vidHrs);
+
+        const qsDone = Math.max(Object.values(state.qbankDone || {}).reduce((a, b) => a + (Number(b) || 0), 0), Object.values(state.dayActualQs || {}).reduce((a, b) => a + (Number(b) || 0), 0));
+        const remQs = Math.max(0, 3660 - qsDone);
+        const qbankDays = Math.ceil(remQs / dailyQs);
+
+        const shiftedPool = availStudyDays.slice(missed + extraRest);
+        const projDate = (nDays) => {
+          if (nDays <= 0) return 'Done';
+          if (nDays <= shiftedPool.length) return shiftedPool[nDays - 1].date;
+          return `+${nDays - shiftedPool.length}d past Nov 15`;
+        };
+
+        const ankiFinish = projDate(cardsDays);
+        const bnbFinish = projDate(bnbDays);
+        const qbankFinish = projDate(qbankDays);
+        const dedicatedMargin = netAvailDays - Math.max(cardsDays, bnbDays);
+
+        document.getElementById('simResultsGrid').innerHTML = `
+          <div class="bg-slate-900/80 border border-emerald-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Projected AnKing Finish</div><div class="text-base font-bold text-emerald-300 mt-1">${ankiFinish}</div><div class="text-[11px] text-slate-500">${cardsDays} study days needed</div></div>
+          <div class="bg-slate-900/80 border border-cyan-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Projected BnB Finish (${speed}x)</div><div class="text-base font-bold text-cyan-300 mt-1">${bnbFinish}</div><div class="text-[11px] text-slate-500">${remBnbHrs.toFixed(1)}h across ${bnbDays} days</div></div>
+          <div class="bg-slate-900/80 border border-fuchsia-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Projected QBank Finish</div><div class="text-base font-bold text-fuchsia-300 mt-1">${qbankFinish}</div><div class="text-[11px] text-slate-500">${remQs.toLocaleString()} Qs across ${qbankDays} days</div></div>
+          <div class="bg-slate-900/80 border border-sky-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Dedicated Revision Margin</div><div class="text-base font-bold ${dedicatedMargin >= 30 ? 'text-emerald-300' : (dedicatedMargin >= 0 ? 'text-amber-300' : 'text-rose-400')} mt-1">${dedicatedMargin} study days</div><div class="text-[11px] text-slate-500">Net study days left: ${netAvailDays}</div></div>
+        `;
+
+        const verdict = document.getElementById('simVerdictBanner');
+        if (dedicatedMargin >= 35 && qbankDays <= netAvailDays) {
+          verdict.className = 'p-3.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-200 text-xs sm:text-sm font-medium';
+          verdict.textContent = `On Track: Even with ${missed} missed + ${extraRest} extra rest days, you still keep ${dedicatedMargin} dedicated study days before Nov 15, 2027 for NBMEs and revision.`;
+        } else if (dedicatedMargin >= 0) {
+          verdict.className = 'p-3.5 rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-200 text-xs sm:text-sm font-medium';
+          verdict.textContent = `Tight Margin: Dedicated revision drops to ${dedicatedMargin} study days. Consider raising your daily new cards or converting Friday buffers if you take these extra days off.`;
+        } else {
+          verdict.className = 'p-3.5 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-xs sm:text-sm font-medium';
+          verdict.textContent = `Over Exam Date: At this simulated pace, content finishes ${Math.abs(dedicatedMargin)} study days past Nov 15, 2027. Increase daily new cards or video speed to stay on target.`;
+        }
+      }
+
+      // ---------------- Intelligent Multi-Day Rescheduler (Preview & Approve) ----------------
+      let pendingRescheduleProposal = null;
+
+      function computeRescheduleProposal() {
+        const schedule = computeSchedule();
+        const maxMins = Math.max(15, Number(document.getElementById('reschedMaxMins').value) || 35);
+        const maxCards = Math.max(15, Number(document.getElementById('reschedMaxCards').value) || 45);
+
+        // Identify incomplete Study days on or before selectedDate
+        const pastIncomplete = schedule.filter(d => d.date <= state.selectedDate && d.dayType === 'Study' && !d.done);
+        const missedPool = []; // { fromDate, videos, cards, qs }
+        const sourcesPatch = {};
+
+        pastIncomplete.forEach(d => {
+          const checks = state.dayChecks[d.date] || {};
+          const uVids = (d.videos || []).filter(v => !checks[`vid_${v[0]}`]);
+          const uCards = (d.cards > 0 && !checks.newCards) ? d.cards : 0;
+          const aq = Number(state.dayActualQs[d.date]) || 0;
+          const uQs = (d.qs > 0 && !checks.qbank) ? Math.max(0, d.qs - aq) : 0;
+          if (uVids.length || uCards || uQs) {
+            missedPool.push({ fromDate: d.date, videos: uVids, cards: uCards, qs: uQs });
+            sourcesPatch[d.date] = { videos: uVids.map(v => v[0]), cards: uCards, qs: uQs };
+          }
+        });
+
+        // Target upcoming available Study days STRICTLY preserving finals, NBMEs, rest, buffers
+        const targets = schedule.filter(d => d.date > state.selectedDate && d.dayType === 'Study' && !d.done);
+        const addonsPatch = {};
+        const addedMinsByDate = {};
+        const addedCardsByDate = {};
+
+        function ensureTarget(dt) {
+          if (!addonsPatch[dt]) addonsPatch[dt] = { videos: [], cards: 0, qs: 0 };
+          if (!addedMinsByDate[dt]) addedMinsByDate[dt] = 0;
+          if (!addedCardsByDate[dt]) addedCardsByDate[dt] = 0;
+        }
+
+        // Distribute videos across targets respecting maxMins cap
+        let tIdx = 0;
+        missedPool.forEach(item => {
+          item.videos.forEach(v => {
+            if (!targets.length) return;
+            let placed = false;
+            for (let tries = 0; tries < targets.length; tries++) {
+              const cand = targets[(tIdx + tries) % targets.length];
+              ensureTarget(cand.date);
+              if (addedMinsByDate[cand.date] + v[1] <= maxMins || tries === targets.length - 1) {
+                addonsPatch[cand.date].videos.push([v[0], v[1], item.fromDate]);
+                addedMinsByDate[cand.date] += v[1];
+                tIdx = (tIdx + tries + 1) % targets.length;
+                placed = true;
+                break;
+              }
+            }
+          });
+          // Distribute cards respecting maxCards cap
+          let remC = item.cards;
+          let cIdx = 0;
+          while (remC > 0 && cIdx < targets.length) {
+            const cand = targets[cIdx];
+            ensureTarget(cand.date);
+            const room = Math.max(0, maxCards - addedCardsByDate[cand.date]);
+            if (room > 0) {
+              const take = Math.min(remC, room);
+              addonsPatch[cand.date].cards += take;
+              addedCardsByDate[cand.date] += take;
+              remC -= take;
+            }
+            cIdx++;
+          }
+          // Distribute Qs (max 15 extra/day)
+          let remQ = item.qs;
+          let qIdx = 0;
+          while (remQ > 0 && qIdx < targets.length) {
+            const cand = targets[qIdx];
+            ensureTarget(cand.date);
+            const take = Math.min(remQ, 15);
+            addonsPatch[cand.date].qs += take;
+            remQ -= take;
+            qIdx++;
+          }
+        });
+
+        pendingRescheduleProposal = { missedPool, sourcesPatch, addonsPatch };
+        const body = document.getElementById('reschedulePreviewBody');
+        if (!missedPool.length) {
+          body.innerHTML = '<div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200">No incomplete tasks found on or before your currently selected date (' + state.selectedDate + '). You are completely caught up!</div>';
+          return;
+        }
+        const targetEntries = Object.entries(addonsPatch).filter(([, v]) => v.videos.length || v.cards || v.qs);
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-200">
+            Found <strong>${missedPool.length}</strong> incomplete day(s) on/before ${state.selectedDate}. Redistributing evenly across <strong>${targetEntries.length}</strong> upcoming Study day(s) (finals, NBMEs, and rest days untouched).
+          </div>
+          <div class="space-y-2 mt-2">
+            ${targetEntries.map(([dt, add]) => `
+              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-cyan-300">${dt} (${formatShortDate(dt)})</div>
+                  <div class="text-slate-300 mt-0.5">${add.videos.length ? `+${add.videos.length} BnB video(s): ${add.videos.map(v => `${v[0]} (${v[1]}m)`).join(', ')}` : 'No extra videos'}</div>
+                </div>
+                <div class="text-right font-semibold space-x-2">
+                  ${add.cards ? `<span class="text-emerald-400">+${add.cards} cards</span>` : ''}
+                  ${add.qs ? `<span class="text-fuchsia-400">+${add.qs} Qs</span>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // ---------------- Master Render ----------------
+      function renderAll() {
+        const schedule = computeSchedule();
+        renderHeaderStats(schedule);
+
+        // Tabs visibility
+        const views = { today: 'viewToday', calendar: 'viewCalendar', schedule: 'viewSchedule', modules: 'viewModules', qbank: 'viewQbank', analytics: 'viewAnalytics', simulator: 'viewSimulator' };
+        Object.entries(views).forEach(([k, id]) => {
+          document.getElementById(id).classList.toggle('hidden', state.activeTab !== k);
+        });
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const active = b.dataset.tab === state.activeTab;
+          b.className = `tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition ${active ? 'tab-active' : 'tab-inactive'}`;
+        });
+
+        if (state.activeTab === 'today') { renderToday(schedule); renderAdvancedDashboard(schedule); }
+        else if (state.activeTab === 'calendar') renderCalendar(schedule);
+        else if (state.activeTab === 'schedule') renderScheduleTable(schedule);
+        else if (state.activeTab === 'modules') { renderBnbAndAnkiTrackers(schedule); renderModules(); }
+        else if (state.activeTab === 'qbank') renderQbank();
+        else if (state.activeTab === 'analytics') renderAnalytics(schedule);
+        else if (state.activeTab === 'simulator') renderSimulator(schedule);
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // ---------------- Event Listeners ----------------
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.getElementById('btnPrevDay').addEventListener('click', () => {
+        const idx = BASE_CALENDAR.findIndex(d => d.date === state.selectedDate);
+        if (idx > 0) {
+          state.selectedDate = BASE_CALENDAR[idx - 1].date;
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('btnNextDay').addEventListener('click', () => {
+        const idx = BASE_CALENDAR.findIndex(d => d.date === state.selectedDate);
+        if (idx >= 0 && idx < BASE_CALENDAR.length - 1) {
+          state.selectedDate = BASE_CALENDAR[idx + 1].date;
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('datePicker').addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (BASE_CALENDAR.some(d => d.date === val)) {
+          state.selectedDate = val;
+          saveState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('btnJumpNext').addEventListener('click', () => {
+        const schedule = computeSchedule();
+        const nextPending = schedule.find(d => d.dayType === 'Study' && !d.done);
+        if (nextPending) {
+          state.selectedDate = nextPending.date;
+          saveState();
+          renderAll();
+          showToast(`Jumped to Study Day #${nextPending.studyNum} (${nextPending.date})`);
+        } else {
+          showToast('All study days are marked complete!');
+        }
+      });
+
+      document.getElementById('todayTypeSelect').addEventListener('change', (e) => {
+        state.dayTypeOverrides[state.selectedDate] = e.target.value;
+        saveState();
+        renderAll();
+        showToast(`Day set to "${e.target.value}" — future tasks auto-adjusted.`);
+      });
+
+      document.getElementById('btnRolloverTasks').addEventListener('click', () => {
+        const schedule = computeSchedule();
+        const day = schedule.find(d => d.date === state.selectedDate);
+        if (!day || day.dayType !== 'Study') {
+          showToast('Rollover only applies to Study days.');
+          return;
+        }
+        const checks = state.dayChecks[day.date] || {};
+        const unfinishedVids = (day.videos || []).filter(v => !checks[`vid_${v[0]}`]);
+        const unfinishedCards = (day.cards > 0 && !checks['newCards']) ? day.cards : 0;
+        const actualQs = Number(state.dayActualQs[day.date]) || 0;
+        const unfinishedQs = (day.qs > 0 && !checks['qbank']) ? Math.max(0, day.qs - actualQs) : 0;
+        const unfinishedExtra = (day.extraTask && !checks['extra']) ? day.extraTasks : [];
+
+        if (!unfinishedVids.length && !unfinishedCards && !unfinishedQs && !unfinishedExtra.length) {
+          showToast('All tasks for this day are already checked off!');
+          return;
+        }
+        if (!state.rollovers) state.rollovers = {};
+        const prev = state.rollovers[day.date] || { videos: [], cards: 0, qs: 0, extraTasks: [] };
+        state.rollovers[day.date] = {
+          videos: [...prev.videos, ...unfinishedVids],
+          cards: prev.cards + unfinishedCards,
+          qs: prev.qs + unfinishedQs,
+          extraTasks: [...prev.extraTasks, ...unfinishedExtra],
+        };
+        state.dayDone[day.date] = true;
+        saveState();
+        renderAll();
+        const parts = [];
+        if (unfinishedVids.length) parts.push(`${unfinishedVids.length} video(s)`);
+        if (unfinishedCards) parts.push(`${unfinishedCards} cards`);
+        if (unfinishedQs) parts.push(`${unfinishedQs} Qs`);
+        showToast(`Rolled over ${parts.join(', ')} to your next Study day!`);
+      });
+
+      document.getElementById('btnMarkMissed').addEventListener('click', () => {
+        state.dayTypeOverrides[state.selectedDate] = 'Missed';
+        state.dayDone[state.selectedDate] = false;
+        saveState();
+        renderAll();
+        showToast('Marked as Missed — all upcoming tasks shifted forward by 1 day.');
+      });
+
+      document.getElementById('btnUseBuffer').addEventListener('click', () => {
+        const schedule = computeSchedule();
+        const nextBuf = schedule.find(d => d.date >= state.selectedDate && d.dayType === 'Buffer');
+        if (nextBuf) {
+          state.dayTypeOverrides[nextBuf.date] = 'Study';
+          saveState();
+          renderAll();
+          showToast(`Converted Friday ${nextBuf.date} buffer into a Study catch-up day.`);
+        } else {
+          showToast('No upcoming Friday Buffer days left to convert.');
+        }
+      });
+
+      document.getElementById('btnToggleDayDone').addEventListener('click', () => {
+        const cur = !!state.dayDone[state.selectedDate];
+        state.dayDone[state.selectedDate] = !cur;
+        saveState();
+        renderAll();
+        showToast(!cur ? 'Day marked complete!' : 'Day marked incomplete.');
+      });
+
+      document.getElementById('todayActualQs').addEventListener('change', (e) => {
+        const v = Math.max(0, Number(e.target.value) || 0);
+        state.dayActualQs[state.selectedDate] = v;
+        saveState();
+        renderHeaderStats(computeSchedule());
+      });
+
+      document.getElementById('todayNotes').addEventListener('input', (e) => {
+        state.dayNotes[state.selectedDate] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btnCalPrev').addEventListener('click', () => {
+        if (state.calYear === 2026 && state.calMonth <= 10) return;
+        state.calMonth--;
+        if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btnCalNext').addEventListener('click', () => {
+        if (state.calYear === 2027 && state.calMonth >= 10) return;
+        state.calMonth++;
+        if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('schedSearch').addEventListener('input', () => renderAll());
+      document.getElementById('schedPhaseFilter').addEventListener('change', () => renderAll());
+      document.getElementById('schedStatusFilter').addEventListener('change', () => renderAll());
+
+      document.querySelectorAll('.mod-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.modFilter = btn.dataset.modfilter;
+          saveState();
+          renderModules();
+        });
+      });
+
+      // Backup Modal
+      const modalBackup = document.getElementById('modalBackup');
+      document.getElementById('btnBackup').addEventListener('click', () => modalBackup.classList.remove('hidden'));
+      document.getElementById('btnCloseBackup').addEventListener('click', () => modalBackup.classList.add('hidden'));
+
+      document.getElementById('btnDownloadJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'usmle_step1_tracker_backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON downloaded.');
+      });
+
+      document.getElementById('btnCopyJson').addEventListener('click', () => {
+        const text = JSON.stringify(state);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Backup JSON copied to clipboard.')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Backup JSON copied to clipboard.'); }
+        catch (e) { showToast('Copy failed — use Download JSON instead.'); }
+        document.body.removeChild(ta);
+      }
+
+      let stagedImportObj = null;
+      document.getElementById('importFileInput').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          document.getElementById('importJsonInput').value = String(reader.result || '');
+          showToast('JSON file loaded — click Restore Progress to review.');
+        };
+        reader.readAsText(f);
+      });
+
+      document.getElementById('btnImportJson').addEventListener('click', () => {
+        const raw = document.getElementById('importJsonInput').value.trim();
+        if (!raw) { showToast('Paste your backup JSON or upload a file first.'); return; }
+        try {
+          stagedImportObj = JSON.parse(raw);
+          document.getElementById('importConfirmBox').classList.remove('hidden');
+        } catch (e) {
+          showToast('Invalid JSON format.');
+        }
+      });
+
+      document.getElementById('btnCancelImport').addEventListener('click', () => {
+        stagedImportObj = null;
+        document.getElementById('importConfirmBox').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmImport').addEventListener('click', () => {
+        if (!stagedImportObj) return;
+        state = Object.assign(defaultState(), stagedImportObj);
+        stagedImportObj = null;
+        saveState();
+        document.getElementById('importConfirmBox').classList.add('hidden');
+        modalBackup.classList.add('hidden');
+        document.getElementById('importJsonInput').value = '';
+        renderAll();
+        showToast('Progress restored safely!');
+      });
+
+      // Reschedule Modal Listeners
+      const modalResched = document.getElementById('modalReschedule');
+      document.getElementById('btnReschedulePlan').addEventListener('click', () => {
+        computeRescheduleProposal();
+        modalResched.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseReschedule').addEventListener('click', () => modalResched.classList.add('hidden'));
+      document.getElementById('btnCancelReschedule').addEventListener('click', () => modalResched.classList.add('hidden'));
+      document.getElementById('btnRecomputePreview').addEventListener('click', () => computeRescheduleProposal());
+
+      document.getElementById('btnApproveReschedule').addEventListener('click', () => {
+        if (!pendingRescheduleProposal || !pendingRescheduleProposal.missedPool.length) {
+          modalResched.classList.add('hidden');
+          return;
+        }
+        if (!state.rescheduledSources) state.rescheduledSources = {};
+        if (!state.rescheduledAddons) state.rescheduledAddons = {};
+        Object.entries(pendingRescheduleProposal.sourcesPatch).forEach(([dt, src]) => {
+          const prev = state.rescheduledSources[dt] || { videos: [], cards: 0, qs: 0 };
+          state.rescheduledSources[dt] = {
+            videos: [...new Set([...prev.videos, ...src.videos])],
+            cards: prev.cards + src.cards,
+            qs: prev.qs + src.qs,
+          };
+          state.dayDone[dt] = true;
+        });
+        Object.entries(pendingRescheduleProposal.addonsPatch).forEach(([dt, add]) => {
+          const prev = state.rescheduledAddons[dt] || { videos: [], cards: 0, qs: 0 };
+          state.rescheduledAddons[dt] = {
+            videos: [...prev.videos, ...add.videos],
+            cards: prev.cards + add.cards,
+            qs: prev.qs + add.qs,
+          };
+        });
+        pendingRescheduleProposal = null;
+        saveState();
+        modalResched.classList.add('hidden');
+        renderAll();
+        showToast('Schedule intelligently redistributed!');
+      });
+
+      document.getElementById('btnClearReschedule').addEventListener('click', () => {
+        state.rescheduledSources = {};
+        state.rescheduledAddons = {};
+        saveState();
+        computeRescheduleProposal();
+        renderAll();
+        showToast('Cleared previous rescheduler adjustments.');
+      });
+
+      // BnB Speed & AnKing Tracker Listeners
+      document.getElementById('bnbSpeedSelect').addEventListener('change', (e) => {
+        state.bnbSpeed = Number(e.target.value) || 1.5;
+        saveState();
+        renderBnbAndAnkiTrackers(computeSchedule());
+      });
+
+      ['ankiCompletedInput', 'ankiNewTargetInput', 'ankiReviewsInput', 'ankiRetentionInput'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          if (!state.ankiStats) state.ankiStats = { completedOverride: '', dailyNew: 85, currentReviews: 0, retention: 88 };
+          state.ankiStats.completedOverride = document.getElementById('ankiCompletedInput').value.trim();
+          state.ankiStats.dailyNew = Math.max(10, Number(document.getElementById('ankiNewTargetInput').value) || 85);
+          state.ankiStats.currentReviews = Math.max(0, Number(document.getElementById('ankiReviewsInput').value) || 0);
+          state.ankiStats.retention = Math.max(50, Math.min(100, Number(document.getElementById('ankiRetentionInput').value) || 88));
+          saveState();
+          renderBnbAndAnkiTrackers(computeSchedule());
+        });
+      });
+
+      // What-If Simulator Listeners
+      ['simMissed', 'simRest', 'simCards', 'simSpeed', 'simVidHrs', 'simQs'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => renderSimulator(computeSchedule()));
+      });
+      document.getElementById('btnSimReset').addEventListener('click', () => {
+        document.getElementById('simMissed').value = 0;
+        document.getElementById('simRest').value = 0;
+        document.getElementById('simCards').value = 95;
+        document.getElementById('simSpeed').value = 1.5;
+        document.getElementById('simVidHrs').value = 1;
+        document.getElementById('simQs').value = 25;
+        renderSimulator(computeSchedule());
+      });
+
+      // Reset Modal
+      const modalReset = document.getElementById('modalReset');
+      document.getElementById('btnResetOpen').addEventListener('click', () => modalReset.classList.remove('hidden'));
+      document.getElementById('btnCancelReset').addEventListener('click', () => modalReset.classList.add('hidden'));
+      document.getElementById('btnConfirmReset').addEventListener('click', () => {
+        state = defaultState();
+        saveState();
+        modalReset.classList.add('hidden');
+        renderAll();
+        showToast('All progress reset to Day 1.');
+      });
+
+      document.getElementById('btnGoToday').addEventListener('click', () => {
+        const t = getClampedTodayIso();
+        state.selectedDate = t;
+        state.calSelectedDate = t;
+        state.calYear = Number(t.slice(0, 4));
+        state.calMonth = Number(t.slice(5, 7)) - 1;
+        saveState();
+        renderAll();
+        showToast(`Jumped to today (${t})`);
+      });
+
+      document.getElementById('btnCalToday').addEventListener('click', () => {
+        const t = getClampedTodayIso();
+        state.calSelectedDate = t;
+        state.calYear = Number(t.slice(0, 4));
+        state.calMonth = Number(t.slice(5, 7)) - 1;
+        saveState();
+        renderCalendar(computeSchedule());
+      });
+
+      updateLiveClock();
+      setInterval(updateLiveClock, 15000);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
