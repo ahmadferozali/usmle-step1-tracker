@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#060a14" />
+  <meta name="theme-color" content="#0a0a0a" />
   <meta name="color-scheme" content="dark" />
   <title>USMLE Step 1 Study Tracker (Dec 2026 – Nov 2027)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     html {
-      background-color: #060a14;
+      background-color: #0a0a0a;
       color-scheme: dark;
       margin: 0;
       padding: 0;
@@ -22,48 +22,48 @@
     }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #060a14;
+      background-color: #0a0a0a;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 0%, rgba(6, 182, 212, 0.11) 0%, transparent 42%),
-        radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.08) 0%, transparent 38%);
-      color: #e2e8f0;
+      color: #e4e4e7;
     }
     .cyber-card {
-      background: rgba(13, 21, 38, 0.88);
-      border: 1px solid rgba(34, 211, 238, 0.18);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(34, 211, 238, 0.07);
+      background: #121214;
+      border: 1px solid #242428;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     }
     .cyber-glow {
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.28);
+      box-shadow: none;
     }
     .tab-active {
-      background: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
-      color: #020617;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+      background: #f4f4f5;
+      color: #09090b;
+      box-shadow: none;
     }
-    .tab-inactive { color: #94a3b8; }
-    .tab-inactive:hover { background-color: rgba(34, 211, 238, 0.10); color: #67e8f9; }
-    .check-item input:checked + span { text-decoration: line-through; color: #64748b; }
-    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85) hue-rotate(160deg); }
-    select option { background-color: #0f172a; color: #e2e8f0; }
-    /* Sleek dark cyan scrollbars (eliminates white scrollbar strips) */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #060a14; }
-    ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.28); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.5); }
-    /* Dark-styled checkboxes so unchecked boxes match the midnight theme */
+    .tab-inactive { color: #a1a1aa; }
+    .tab-inactive:hover { background-color: rgba(255, 255, 255, 0.06); color: #f4f4f5; }
+    .check-item input:checked + span { text-decoration: line-through; color: #71717a; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.82); }
+    select option { background-color: #18181b; color: #f4f4f5; }
+    /* Minimal matte dark scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #2e2e33; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #52525b; }
+    /* Clean monochrome checkboxes */
     input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
-      background-color: #0b1324;
-      border: 1.5px solid rgba(34, 211, 238, 0.45);
+      background-color: #18181b;
+      border: 1.5px solid #52525b;
       border-radius: 5px;
       display: inline-grid;
       place-content: center;
       transition: all 0.15s ease;
+    }
+    input[type="checkbox"]:hover {
+      border-color: #a1a1aa;
     }
     input[type="checkbox"]::before {
       content: "";
@@ -71,46 +71,46 @@
       height: 9px;
       transform: scale(0);
       transition: transform 0.12s ease-in-out;
-      box-shadow: inset 1em 1em #020617;
+      box-shadow: inset 1em 1em #09090b;
       clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
     }
     input[type="checkbox"]:checked {
-      background-color: #22d3ee;
-      border-color: #22d3ee;
-      box-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
+      background-color: #f4f4f5;
+      border-color: #f4f4f5;
+      box-shadow: none;
     }
     input[type="checkbox"]:checked::before {
       transform: scale(1);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased text-slate-200 selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="min-h-screen antialiased text-zinc-200 selection:bg-white/20 selection:text-white">
 
   <!-- Top Header -->
-  <header class="bg-[#080e1d]/95 backdrop-blur-md border-b border-cyan-500/20 sticky top-0 z-30">
+  <header class="bg-[#0a0a0a]/95 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-sky-600 text-slate-950 flex items-center justify-center font-extrabold text-sm cyber-glow">S1</div>
+        <div class="w-9 h-9 rounded-xl bg-zinc-100 text-zinc-950 flex items-center justify-center font-extrabold text-sm cyber-glow">S1</div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-cyan-50 tracking-tight leading-tight">USMLE Step 1 Tracker</h1>
-          <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span>Target Exam: Mon, Nov 15, 2027 <span id="headerCountdown" class="font-semibold text-cyan-400 ml-1"></span></span>
-            <span class="text-slate-600 hidden sm:inline">•</span>
-            <span id="liveClock" class="text-cyan-300/90 font-medium"></span>
+          <h1 class="text-base sm:text-lg font-bold text-zinc-50 tracking-tight leading-tight">USMLE Step 1 Tracker</h1>
+          <p class="text-xs text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span>Target Exam: Mon, Nov 15, 2027 <span id="headerCountdown" class="font-semibold text-zinc-400 ml-1"></span></span>
+            <span class="text-zinc-600 hidden sm:inline">•</span>
+            <span id="liveClock" class="text-zinc-300 font-medium"></span>
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnReschedulePlan" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-cyan-400/50 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25 transition">
+        <button id="btnReschedulePlan" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-600 bg-zinc-100/15 text-zinc-200 hover:bg-zinc-100/25 transition">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span>Reschedule My Plan</span>
         </button>
-        <button id="btnBackup" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-cyan-500/30 bg-slate-900/80 text-cyan-200 hover:bg-cyan-500/15 hover:border-cyan-400/50 transition">
+        <button id="btnBackup" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-800 bg-zinc-900/80 text-zinc-200 hover:bg-zinc-100/15 hover:border-zinc-600 transition">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
           <span>Backup</span>
         </button>
-        <button id="btnResetOpen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-900/80 text-slate-400 hover:text-rose-300 hover:border-rose-500/40 hover:bg-rose-950/50 transition">
+        <button id="btnResetOpen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-zinc-700 bg-zinc-900/80 text-zinc-400 hover:text-rose-300 hover:border-rose-500/40 hover:bg-rose-950/50 transition">
           <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
           <span>Reset</span>
         </button>
@@ -120,50 +120,50 @@
     <!-- Compact Progress Strip + Navigation -->
     <div class="max-w-5xl mx-auto px-4 pb-3 space-y-2.5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
-          <div class="text-[11px] font-medium text-slate-400">Study Days Done</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-zinc-400">Study Days Done</div>
           <div class="flex items-baseline justify-between mt-0.5">
-            <span id="statDaysDone" class="text-base font-bold text-cyan-50">0 / 272</span>
-            <span id="statDaysPct" class="text-xs font-semibold text-cyan-400">0%</span>
+            <span id="statDaysDone" class="text-base font-bold text-zinc-50">0 / 272</span>
+            <span id="statDaysPct" class="text-xs font-semibold text-zinc-400">0%</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
-            <div id="barDays" class="h-full bg-gradient-to-r from-cyan-500 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barDays" class="h-full bg-zinc-100 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
-          <div class="text-[11px] font-medium text-slate-400">AnKing Unique Cards</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-zinc-400">AnKing Unique Cards</div>
           <div class="flex items-baseline justify-between mt-0.5">
-            <span id="statCards" class="text-base font-bold text-cyan-50">0</span>
-            <span class="text-xs text-slate-500">/ 22,835</span>
+            <span id="statCards" class="text-base font-bold text-zinc-50">0</span>
+            <span class="text-xs text-zinc-500">/ 22,835</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
-            <div id="barCards" class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barCards" class="h-full bg-zinc-200 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
-          <div class="text-[11px] font-medium text-slate-400">Coursology QBank</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-zinc-400">Coursology QBank</div>
           <div class="flex items-baseline justify-between mt-0.5">
-            <span id="statQs" class="text-base font-bold text-cyan-50">0</span>
-            <span class="text-xs text-slate-500">/ 3,660</span>
+            <span id="statQs" class="text-base font-bold text-zinc-50">0</span>
+            <span class="text-xs text-zinc-500">/ 3,660</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
-            <div id="barQs" class="h-full bg-gradient-to-r from-fuchsia-500 to-cyan-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barQs" class="h-full bg-zinc-300 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
-        <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl px-3 py-2">
-          <div class="text-[11px] font-medium text-slate-400">Modules &amp; Missed</div>
+        <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl px-3 py-2">
+          <div class="text-[11px] font-medium text-zinc-400">Modules &amp; Missed</div>
           <div class="flex items-baseline justify-between mt-0.5">
-            <span id="statMods" class="text-base font-bold text-cyan-50">0 / 31</span>
+            <span id="statMods" class="text-base font-bold text-zinc-50">0 / 31</span>
             <span id="statMissed" class="text-xs font-medium text-amber-400">0 missed</span>
           </div>
-          <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
-            <div id="barMods" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
+            <div id="barMods" class="h-full bg-zinc-100 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1 bg-slate-900/90 border border-cyan-500/20 p-1 rounded-xl overflow-x-auto" aria-label="Main Navigation">
+      <nav class="flex items-center gap-1 bg-zinc-900/90 border border-zinc-800 p-1 rounded-xl overflow-x-auto" aria-label="Main Navigation">
         <button id="tabBtnToday" type="button" data-tab="today" class="tab-btn flex-1 min-w-[78px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-active">Today</button>
         <button id="tabBtnCalendar" type="button" data-tab="calendar" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">Calendar</button>
         <button id="tabBtnSchedule" type="button" data-tab="schedule" class="tab-btn flex-1 min-w-[84px] py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold transition tab-inactive">Schedule</button>
@@ -183,25 +183,25 @@
       <!-- Date Navigator Bar -->
       <div class="cyber-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2">
-          <button id="btnPrevDay" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Previous day">
+          <button id="btnPrevDay" type="button" class="p-2 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-100/15 text-zinc-300 transition" aria-label="Previous day">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <input id="datePicker" type="date" min="2026-12-26" max="2027-11-15" class="px-3 py-1.5 text-sm font-semibold text-cyan-100 border border-cyan-500/30 rounded-lg bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
-          <button id="btnNextDay" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Next day">
+          <input id="datePicker" type="date" min="2026-12-26" max="2027-11-15" class="px-3 py-1.5 text-sm font-semibold text-zinc-100 border border-zinc-800 rounded-lg bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-500" />
+          <button id="btnNextDay" type="button" class="p-2 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-100/15 text-zinc-300 transition" aria-label="Next day">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button id="btnGoToday" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition">
+          <button id="btnGoToday" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-zinc-100 text-zinc-950 hover:bg-white transition">
             <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
             <span>Today</span>
           </button>
-          <button id="btnJumpNext" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+          <button id="btnJumpNext" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-zinc-100/15 text-zinc-300 border border-zinc-800 hover:bg-zinc-100/25 transition">
             <i data-lucide="compass" class="w-3.5 h-3.5"></i>
             <span>Next Unfinished Day</span>
           </button>
-          <select id="todayTypeSelect" aria-label="Day Type" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-100 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+          <select id="todayTypeSelect" aria-label="Day Type" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-500">
             <option value="Study">Study</option>
             <option value="Buffer">Buffer (Rest / Catch-up)</option>
             <option value="Rest">Rest</option>
@@ -216,29 +216,29 @@
 
       <!-- Daily Focus + Interactive Checklist Card -->
       <div class="cyber-card rounded-2xl p-5 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-cyan-500/15 pb-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800 pb-4">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span id="todayPhaseBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Phase 1</span>
-              <span id="todayStudyNumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">Study Day #1</span>
-              <span id="todayStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Pending</span>
+              <span id="todayPhaseBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-100/15 text-zinc-300 border border-zinc-800">Phase 1</span>
+              <span id="todayStudyNumBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-zinc-800 text-zinc-300 border border-zinc-700">Study Day #1</span>
+              <span id="todayStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-100 text-zinc-600">Pending</span>
             </div>
-            <h2 id="todayHeading" class="text-lg sm:text-xl font-bold text-slate-50 pt-1">Saturday, Dec 26, 2026</h2>
-            <p id="todayFocusText" class="text-sm font-medium text-cyan-400"></p>
+            <h2 id="todayHeading" class="text-lg sm:text-xl font-bold text-zinc-50 pt-1">Saturday, Dec 26, 2026</h2>
+            <p id="todayFocusText" class="text-sm font-medium text-zinc-400"></p>
           </div>
 
           <div class="flex items-center gap-3 text-right">
-            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-3 py-2">
-              <div class="text-[11px] text-slate-400">Target Hrs</div>
-              <div id="todayTargetHrs" class="text-base font-bold text-cyan-50">2.5h</div>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2">
+              <div class="text-[11px] text-zinc-400">Target Hrs</div>
+              <div id="todayTargetHrs" class="text-base font-bold text-zinc-50">2.5h</div>
             </div>
-            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-3 py-2">
-              <div class="text-[11px] text-slate-400">New Cards</div>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2">
+              <div class="text-[11px] text-zinc-400">New Cards</div>
               <div id="todayTargetCards" class="text-base font-bold text-emerald-400">43</div>
             </div>
-            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-3 py-2">
-              <div class="text-[11px] text-slate-400">Target Qs</div>
-              <div id="todayTargetQs" class="text-base font-bold text-fuchsia-400">10</div>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-3 py-2">
+              <div class="text-[11px] text-zinc-400">Target Qs</div>
+              <div id="todayTargetQs" class="text-base font-bold text-zinc-300">10</div>
             </div>
           </div>
         </div>
@@ -247,21 +247,21 @@
         <div id="dailyChecklistContainer" class="space-y-2.5"></div>
 
         <!-- Actual Qs + Notes Row -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-cyan-500/15">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-zinc-800">
           <div>
-            <label for="todayActualQs" class="block text-xs font-medium text-slate-400 mb-1">Actual Coursology Qs Done Today</label>
-            <input id="todayActualQs" type="number" min="0" max="300" placeholder="0" class="w-full px-3 py-2 text-sm border border-cyan-500/25 rounded-xl bg-slate-900/90 text-slate-100 placeholder-slate-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            <label for="todayActualQs" class="block text-xs font-medium text-zinc-400 mb-1">Actual Coursology Qs Done Today</label>
+            <input id="todayActualQs" type="number" min="0" max="300" placeholder="0" class="w-full px-3 py-2 text-sm border border-zinc-800 rounded-xl bg-zinc-900/90 text-zinc-100 placeholder-zinc-500 focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-500" />
           </div>
           <div class="sm:col-span-2">
-            <label for="todayNotes" class="block text-xs font-medium text-slate-400 mb-1">Daily Notes / Weak Topics</label>
-            <input id="todayNotes" type="text" placeholder="Jot down weak concepts, missed cards, or school exam reminders..." class="w-full px-3 py-2 text-sm border border-cyan-500/25 rounded-xl bg-slate-900/90 text-slate-100 placeholder-slate-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            <label for="todayNotes" class="block text-xs font-medium text-zinc-400 mb-1">Daily Notes / Weak Topics</label>
+            <input id="todayNotes" type="text" placeholder="Jot down weak concepts, missed cards, or school exam reminders..." class="w-full px-3 py-2 text-sm border border-zinc-800 rounded-xl bg-zinc-900/90 text-zinc-100 placeholder-zinc-500 focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-500" />
           </div>
         </div>
 
         <!-- Action Buttons: Mark Complete / Missed Auto-Shift / Catch-up Buffer -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btnRolloverTasks" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-cyan-400/40 bg-cyan-500/15 text-cyan-300 hover:bg-cyan-500/25 transition">
+            <button id="btnRolloverTasks" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-zinc-600 bg-zinc-100/15 text-zinc-300 hover:bg-zinc-100/25 transition">
               <i data-lucide="arrow-right-circle" class="w-4 h-4"></i>
               <span>Roll Over Unfinished → Next Day</span>
             </button>
@@ -269,12 +269,12 @@
               <i data-lucide="calendar-x" class="w-4 h-4"></i>
               <span>Missed Today (Auto-Shift)</span>
             </button>
-            <button id="btnUseBuffer" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 bg-slate-900/90 text-slate-300 hover:bg-slate-800 hover:text-cyan-200 transition">
+            <button id="btnUseBuffer" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-zinc-700 bg-zinc-900/90 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-200 transition">
               <i data-lucide="fast-forward" class="w-4 h-4"></i>
               <span>Use Next Friday Buffer to Catch Up</span>
             </button>
           </div>
-          <button id="btnToggleDayDone" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition shadow-sm">
+          <button id="btnToggleDayDone" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white transition shadow-sm">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
             <span id="btnToggleDayDoneLabel">Mark Day Complete</span>
           </button>
@@ -283,26 +283,26 @@
 
       <!-- Current Block Checklist & Progress -->
       <div id="currentBlockSection" class="cyber-card rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-cyan-500/15 pb-3.5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-800 pb-3.5">
           <div class="space-y-1 min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-cyan-400/90">Current Block Checklist</span>
-              <span id="blockPhaseBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30"></span>
-              <span id="blockDateRange" class="text-[11px] text-slate-400"></span>
+              <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Current Block Checklist</span>
+              <span id="blockPhaseBadge" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-zinc-100/15 text-zinc-300 border border-zinc-800"></span>
+              <span id="blockDateRange" class="text-[11px] text-zinc-400"></span>
             </div>
-            <h3 id="blockTitle" class="text-sm sm:text-base font-bold text-slate-50 leading-snug"></h3>
+            <h3 id="blockTitle" class="text-sm sm:text-base font-bold text-zinc-50 leading-snug"></h3>
           </div>
           <div class="grid grid-cols-3 gap-2 shrink-0 text-center">
-            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl px-2.5 py-1.5 min-w-[68px]">
-              <div class="text-[10px] uppercase tracking-wider text-slate-400">Total</div>
-              <div id="blockTotalTasks" class="text-sm sm:text-base font-bold text-cyan-100">0</div>
+            <div class="bg-zinc-900/90 border border-zinc-800 rounded-xl px-2.5 py-1.5 min-w-[68px]">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Total</div>
+              <div id="blockTotalTasks" class="text-sm sm:text-base font-bold text-zinc-100">0</div>
             </div>
-            <div class="bg-slate-900/90 border border-emerald-500/25 rounded-xl px-2.5 py-1.5 min-w-[68px]">
-              <div class="text-[10px] uppercase tracking-wider text-slate-400">Done</div>
+            <div class="bg-zinc-900/90 border border-emerald-500/25 rounded-xl px-2.5 py-1.5 min-w-[68px]">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Done</div>
               <div id="blockDoneTasks" class="text-sm sm:text-base font-bold text-emerald-400">0</div>
             </div>
-            <div class="bg-slate-900/90 border border-amber-500/25 rounded-xl px-2.5 py-1.5 min-w-[68px]">
-              <div class="text-[10px] uppercase tracking-wider text-slate-400">Left</div>
+            <div class="bg-zinc-900/90 border border-amber-500/25 rounded-xl px-2.5 py-1.5 min-w-[68px]">
+              <div class="text-[10px] uppercase tracking-wider text-zinc-400">Left</div>
               <div id="blockLeftTasks" class="text-sm sm:text-base font-bold text-amber-300">0</div>
             </div>
           </div>
@@ -311,23 +311,23 @@
         <!-- Block Progress Bar -->
         <div class="space-y-1.5">
           <div class="flex items-center justify-between text-xs">
-            <span id="blockProgressSummary" class="text-slate-300 font-medium">0 of 0 tasks completed</span>
-            <span id="blockProgressPct" class="font-bold text-cyan-300">0%</span>
+            <span id="blockProgressSummary" class="text-zinc-300 font-medium">0 of 0 tasks completed</span>
+            <span id="blockProgressPct" class="font-bold text-zinc-300">0%</span>
           </div>
-          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-cyan-500/20">
-            <div id="blockProgressBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden border border-zinc-800">
+            <div id="blockProgressBar" class="h-full bg-zinc-100 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
 
         <!-- Block Checklist Filter Pills -->
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5" id="blockFilterBar">
-            <button type="button" data-blockfilter="all" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-cyan-400 text-slate-950">All</button>
-            <button type="button" data-blockfilter="remaining" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40">Remaining</button>
-            <button type="button" data-blockfilter="done" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40">Completed</button>
-            <button type="button" data-blockfilter="videos" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40">Videos Only</button>
+            <button type="button" data-blockfilter="all" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-zinc-100 text-zinc-950">All</button>
+            <button type="button" data-blockfilter="remaining" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600">Remaining</button>
+            <button type="button" data-blockfilter="done" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600">Completed</button>
+            <button type="button" data-blockfilter="videos" class="block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600">Videos Only</button>
           </div>
-          <span id="blockShowingCount" class="text-[11px] text-slate-400"></span>
+          <span id="blockShowingCount" class="text-[11px] text-zinc-400"></span>
         </div>
 
         <!-- Scrollable Block Checklist Items -->
@@ -337,17 +337,17 @@
       <!-- Advanced Progress & Productivity Dashboard -->
       <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400/90">Resource Completion &amp; Productivity</h3>
-          <span id="dashProductivityBadge" class="text-xs text-slate-400"></span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Resource Completion &amp; Productivity</h3>
+          <span id="dashProductivityBadge" class="text-xs text-zinc-400"></span>
         </div>
         <div id="dashResourceBars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-        <div id="dashProdStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-cyan-500/15"></div>
+        <div id="dashProdStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-zinc-800"></div>
       </div>
 
       <!-- Upcoming 5 Days Preview -->
       <div class="cyber-card rounded-2xl p-4">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400/80 mb-3">Coming Up Next (Auto-Adjusted)</h3>
-        <div id="upcomingPreview" class="divide-y divide-slate-800"></div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-3">Coming Up Next (Auto-Adjusted)</h3>
+        <div id="upcomingPreview" class="divide-y divide-zinc-800"></div>
       </div>
     </section>
 
@@ -355,29 +355,29 @@
     <section id="viewCalendar" class="hidden space-y-4">
       <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-4">
         <!-- Month Controls + Legend -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-cyan-500/15 pb-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-3.5">
           <div class="flex items-center gap-2">
-            <button id="btnCalPrev" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Previous month">
+            <button id="btnCalPrev" type="button" class="p-2 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-100/15 text-zinc-300 transition" aria-label="Previous month">
               <i data-lucide="chevron-left" class="w-4 h-4"></i>
             </button>
-            <h2 id="calMonthTitle" class="text-base sm:text-lg font-bold text-cyan-50 min-w-[165px] text-center">December 2026</h2>
-            <button id="btnCalNext" type="button" class="p-2 rounded-lg border border-cyan-500/25 bg-slate-900/80 hover:bg-cyan-500/15 text-cyan-300 transition" aria-label="Next month">
+            <h2 id="calMonthTitle" class="text-base sm:text-lg font-bold text-zinc-50 min-w-[165px] text-center">December 2026</h2>
+            <button id="btnCalNext" type="button" class="p-2 rounded-lg border border-zinc-800 bg-zinc-900/80 hover:bg-zinc-100/15 text-zinc-300 transition" aria-label="Next month">
               <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
-            <button id="btnCalToday" type="button" class="ml-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Today</button>
+            <button id="btnCalToday" type="button" class="ml-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-zinc-100/15 text-zinc-300 border border-zinc-800 hover:bg-zinc-100/25 transition">Today</button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs text-slate-300">
+          <div class="flex flex-wrap items-center gap-2.5 text-[11px] sm:text-xs text-zinc-300">
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-emerald-400 bg-emerald-500/25 inline-block"></span>Done</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-amber-400 bg-amber-500/25 inline-block"></span>Partial</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-rose-500 bg-rose-500/25 inline-block"></span>Missed</span>
-            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-slate-400 bg-slate-500/20 inline-block"></span>Rest</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-zinc-400 bg-zinc-500/20 inline-block"></span>Rest</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-full border-2 border-sky-400 bg-sky-500/25 inline-block"></span>Exam</span>
           </div>
         </div>
 
         <!-- Weekday Headers -->
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-cyan-400/75">
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase tracking-wider text-zinc-400">
           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
 
@@ -385,7 +385,7 @@
         <div id="calGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
 
         <!-- Month Stats Footer -->
-        <div id="calMonthStats" class="pt-3 border-t border-cyan-500/15 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400"></div>
+        <div id="calMonthStats" class="pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400"></div>
       </div>
 
       <!-- Calendar Day Detail Inspector -->
@@ -396,10 +396,10 @@
     <section id="viewSchedule" class="hidden space-y-4">
       <div class="cyber-card rounded-2xl p-4 flex flex-wrap items-center gap-2.5">
         <div class="relative flex-1 min-w-[180px]">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="schedSearch" type="text" placeholder="Search module, date, NBME, Final..." class="w-full pl-9 pr-3 py-2 text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="schedSearch" type="text" placeholder="Search module, date, NBME, Final..." class="w-full pl-9 pr-3 py-2 text-sm border border-zinc-800 rounded-xl bg-zinc-900 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500" />
         </div>
-        <select id="schedPhaseFilter" aria-label="Filter by Phase" class="px-3 py-2 text-xs sm:text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-200">
+        <select id="schedPhaseFilter" aria-label="Filter by Phase" class="px-3 py-2 text-xs sm:text-sm border border-zinc-800 rounded-xl bg-zinc-900 text-zinc-200">
           <option value="ALL">All Phases</option>
           <option value="Phase 1: GIT 361 Block">Phase 1: GIT 361</option>
           <option value="Phase 2: ERP 352 Block">Phase 2: ERP 352</option>
@@ -408,7 +408,7 @@
           <option value="Phase 5: Dedicated QBank & NBMEs">Phase 5: Dedicated &amp; NBMEs</option>
           <option value="REST">Post-Final Rests</option>
         </select>
-        <select id="schedStatusFilter" aria-label="Filter by Status" class="px-3 py-2 text-xs sm:text-sm border border-cyan-500/25 rounded-xl bg-slate-900 text-slate-200">
+        <select id="schedStatusFilter" aria-label="Filter by Status" class="px-3 py-2 text-xs sm:text-sm border border-zinc-800 rounded-xl bg-zinc-900 text-zinc-200">
           <option value="ALL">All Statuses</option>
           <option value="PENDING">Unfinished Study Days</option>
           <option value="DONE">Completed Days</option>
@@ -422,7 +422,7 @@
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-900/95 border-b border-cyan-500/20 text-[11px] font-bold uppercase tracking-wider text-cyan-300/90">
+              <tr class="bg-zinc-900/95 border-b border-zinc-800 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
                 <th class="py-2.5 px-3 w-10 text-center">Done</th>
                 <th class="py-2.5 px-3">Date</th>
                 <th class="py-2.5 px-3">Day Type</th>
@@ -431,10 +431,10 @@
                 <th class="py-2.5 px-3 text-right">Qs</th>
               </tr>
             </thead>
-            <tbody id="schedTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+            <tbody id="schedTableBody" class="divide-y divide-zinc-800/80 text-xs sm:text-sm"></tbody>
           </table>
         </div>
-        <div id="schedCountFooter" class="px-4 py-2.5 bg-slate-900/90 border-t border-cyan-500/15 text-xs text-slate-400"></div>
+        <div id="schedCountFooter" class="px-4 py-2.5 bg-zinc-900/90 border-t border-zinc-800 text-xs text-zinc-400"></div>
       </div>
     </section>
 
@@ -446,12 +446,12 @@
         <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-cyan-50">Boards &amp; Beyond Tracker</h2>
-              <p class="text-xs text-slate-400">442 videos · 122.0h base runtime</p>
+              <h2 class="text-sm sm:text-base font-bold text-zinc-50">Boards &amp; Beyond Tracker</h2>
+              <p class="text-xs text-zinc-400">442 videos · 122.0h base runtime</p>
             </div>
             <div class="flex items-center gap-1.5">
-              <label for="bnbSpeedSelect" class="text-xs text-slate-400">Speed:</label>
-              <select id="bnbSpeedSelect" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-200">
+              <label for="bnbSpeedSelect" class="text-xs text-zinc-400">Speed:</label>
+              <select id="bnbSpeedSelect" class="px-2.5 py-1 text-xs font-semibold rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-200">
                 <option value="1">1.0x</option>
                 <option value="1.25">1.25x</option>
                 <option value="1.5" selected>1.5x</option>
@@ -461,37 +461,37 @@
             </div>
           </div>
           <div id="bnbTrackerStats" class="grid grid-cols-3 gap-2"></div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
             <div id="bnbTrackerBar" class="h-full bg-gradient-to-r from-cyan-400 to-sky-400 rounded-full transition-all" style="width: 0%"></div>
           </div>
-          <div id="bnbEstFinish" class="text-xs text-cyan-300/90"></div>
+          <div id="bnbEstFinish" class="text-xs text-zinc-300"></div>
         </div>
 
         <!-- AnKing Tracker Card -->
         <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm sm:text-base font-bold text-cyan-50">AnKing Step 1 Tracker</h2>
-              <p class="text-xs text-slate-400">22,835 unique cards (B&amp;B + Sketchy Micro &amp; Pharm)</p>
+              <h2 class="text-sm sm:text-base font-bold text-zinc-50">AnKing Step 1 Tracker</h2>
+              <p class="text-xs text-zinc-400">22,835 unique cards (B&amp;B + Sketchy Micro &amp; Pharm)</p>
             </div>
             <span id="ankiEstBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Est. Finish</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div>
-              <label for="ankiCompletedInput" class="block text-[11px] text-slate-400 mb-1">Cards Completed</label>
-              <input id="ankiCompletedInput" type="number" min="0" max="22835" placeholder="Auto" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+              <label for="ankiCompletedInput" class="block text-[11px] text-zinc-400 mb-1">Cards Completed</label>
+              <input id="ankiCompletedInput" type="number" min="0" max="22835" placeholder="Auto" class="w-full px-2.5 py-1.5 text-xs border border-zinc-800 rounded-lg bg-zinc-900 text-zinc-100" />
             </div>
             <div>
-              <label for="ankiNewTargetInput" class="block text-[11px] text-slate-400 mb-1">Daily New Target</label>
-              <input id="ankiNewTargetInput" type="number" min="10" max="300" value="85" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+              <label for="ankiNewTargetInput" class="block text-[11px] text-zinc-400 mb-1">Daily New Target</label>
+              <input id="ankiNewTargetInput" type="number" min="10" max="300" value="85" class="w-full px-2.5 py-1.5 text-xs border border-zinc-800 rounded-lg bg-zinc-900 text-zinc-100" />
             </div>
             <div>
-              <label for="ankiReviewsInput" class="block text-[11px] text-slate-400 mb-1">Current Reviews/d</label>
-              <input id="ankiReviewsInput" type="number" min="0" max="2000" value="0" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+              <label for="ankiReviewsInput" class="block text-[11px] text-zinc-400 mb-1">Current Reviews/d</label>
+              <input id="ankiReviewsInput" type="number" min="0" max="2000" value="0" class="w-full px-2.5 py-1.5 text-xs border border-zinc-800 rounded-lg bg-zinc-900 text-zinc-100" />
             </div>
             <div>
-              <label for="ankiRetentionInput" class="block text-[11px] text-slate-400 mb-1">Retention %</label>
-              <input id="ankiRetentionInput" type="number" min="50" max="100" value="88" class="w-full px-2.5 py-1.5 text-xs border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
+              <label for="ankiRetentionInput" class="block text-[11px] text-zinc-400 mb-1">Retention %</label>
+              <input id="ankiRetentionInput" type="number" min="50" max="100" value="88" class="w-full px-2.5 py-1.5 text-xs border border-zinc-800 rounded-lg bg-zinc-900 text-zinc-100" />
             </div>
           </div>
           <div id="ankiTrackerReadout" class="grid grid-cols-3 gap-2 text-xs"></div>
@@ -500,10 +500,10 @@
       <div class="cyber-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-1.5">
           <button id="modFilterAll" type="button" data-modfilter="ALL" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-blue-900 text-white">All (31)</button>
-          <button id="modFilterBnb" type="button" data-modfilter="BNB" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Boards &amp; Beyond (20)</button>
-          <button id="modFilterSketchy" type="button" data-modfilter="SKETCHY" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Sketchy Micro &amp; Pharm (11)</button>
+          <button id="modFilterBnb" type="button" data-modfilter="BNB" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-zinc-100 text-zinc-700 hover:bg-zinc-200">Boards &amp; Beyond (20)</button>
+          <button id="modFilterSketchy" type="button" data-modfilter="SKETCHY" class="mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-zinc-100 text-zinc-700 hover:bg-zinc-200">Sketchy Micro &amp; Pharm (11)</button>
         </div>
-        <div id="modSummaryText" class="text-xs font-medium text-cyan-300/90"></div>
+        <div id="modSummaryText" class="text-xs font-medium text-zinc-300"></div>
       </div>
 
       <div id="modulesList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
@@ -513,17 +513,17 @@
     <section id="viewQbank" class="hidden space-y-5">
       <!-- Dedicated Practice Exams -->
       <div class="cyber-card rounded-2xl overflow-hidden">
-        <div class="px-4 py-3.5 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
+        <div class="px-4 py-3.5 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-cyan-50">Dedicated Practice Exams (Kept to the End)</h2>
-            <p class="text-xs text-slate-500">3 Coursology Self-Assessments + 7 NBMEs (Sep 12 – Nov 10, 2027)</p>
+            <h2 class="text-sm sm:text-base font-bold text-zinc-50">Dedicated Practice Exams (Kept to the End)</h2>
+            <p class="text-xs text-zinc-500">3 Coursology Self-Assessments + 7 NBMEs (Sep 12 – Nov 10, 2027)</p>
           </div>
-          <span id="nbmeSummaryBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">0 / 10 Done</span>
+          <span id="nbmeSummaryBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-zinc-800/80 text-zinc-300 border border-fuchsia-500/30">0 / 10 Done</span>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-900/95 border-b border-cyan-500/20 text-[11px] font-bold uppercase tracking-wider text-cyan-300/90">
+              <tr class="bg-zinc-900/95 border-b border-zinc-800 text-[11px] font-bold uppercase tracking-wider text-zinc-300">
                 <th class="py-2.5 px-3 w-10 text-center">Done</th>
                 <th class="py-2.5 px-3">Exam</th>
                 <th class="py-2.5 px-3">Target Date</th>
@@ -531,21 +531,21 @@
                 <th class="py-2.5 px-3 text-right">Score / EPC %</th>
               </tr>
             </thead>
-            <tbody id="nbmeTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+            <tbody id="nbmeTableBody" class="divide-y divide-zinc-800/80 text-xs sm:text-sm"></tbody>
           </table>
         </div>
       </div>
 
       <!-- Coursology 26 Systems -->
       <div class="cyber-card rounded-2xl overflow-hidden">
-        <div class="px-4 py-3.5 border-b border-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
+        <div class="px-4 py-3.5 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-cyan-50">Coursology USMLE 1 QBank by System</h2>
-            <p class="text-xs text-slate-500">Use +10 / +20 buttons or enter your completed count directly</p>
+            <h2 class="text-sm sm:text-base font-bold text-zinc-50">Coursology USMLE 1 QBank by System</h2>
+            <p class="text-xs text-zinc-500">Use +10 / +20 buttons or enter your completed count directly</p>
           </div>
-          <span id="qbankSystemSummary" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">0 / 3,653 Qs</span>
+          <span id="qbankSystemSummary" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-zinc-100/15 text-zinc-300 border border-zinc-800">0 / 3,653 Qs</span>
         </div>
-        <div id="qbankSystemsList" class="divide-y divide-slate-800/80"></div>
+        <div id="qbankSystemsList" class="divide-y divide-zinc-800/80"></div>
       </div>
     </section>
 
@@ -554,32 +554,32 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-cyan-50">Weekly Study Hours (Logged)</h2>
-            <span id="anWeeklyHrsNote" class="text-[11px] text-slate-400"></span>
+            <h2 class="text-sm font-bold text-zinc-50">Weekly Study Hours (Logged)</h2>
+            <span id="anWeeklyHrsNote" class="text-[11px] text-zinc-400"></span>
           </div>
           <div class="relative h-64"><canvas id="chartWeeklyHours"></canvas></div>
         </div>
 
         <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-cyan-50">Daily Task Completion Rate (%)</h2>
-            <span id="anCompletionNote" class="text-[11px] text-slate-400"></span>
+            <h2 class="text-sm font-bold text-zinc-50">Daily Task Completion Rate (%)</h2>
+            <span id="anCompletionNote" class="text-[11px] text-zinc-400"></span>
           </div>
           <div class="relative h-64"><canvas id="chartDailyCompletion"></canvas></div>
         </div>
 
         <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-cyan-50">Resource Completion (%)</h2>
-            <span class="text-[11px] text-slate-400">Live progress across all 5 pillars</span>
+            <h2 class="text-sm font-bold text-zinc-50">Resource Completion (%)</h2>
+            <span class="text-[11px] text-zinc-400">Live progress across all 5 pillars</span>
           </div>
           <div class="relative h-64"><canvas id="chartResources"></canvas></div>
         </div>
 
         <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-bold text-cyan-50">NBME &amp; Self-Assessment Score Trend</h2>
-            <span id="anTrendNote" class="text-[11px] text-slate-400"></span>
+            <h2 class="text-sm font-bold text-zinc-50">NBME &amp; Self-Assessment Score Trend</h2>
+            <span id="anTrendNote" class="text-[11px] text-zinc-400"></span>
           </div>
           <div class="relative h-64"><canvas id="chartExamTrend"></canvas></div>
         </div>
@@ -588,10 +588,10 @@
       <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-cyan-50">QBank Accuracy by Organ System (%)</h2>
-            <p class="text-xs text-slate-400">Log accuracy % next to any system in the QBank &amp; NBMEs tab to populate this graph</p>
+            <h2 class="text-sm font-bold text-zinc-50">QBank Accuracy by Organ System (%)</h2>
+            <p class="text-xs text-zinc-400">Log accuracy % next to any system in the QBank &amp; NBMEs tab to populate this graph</p>
           </div>
-          <span id="anQbankAccNote" class="text-xs text-cyan-300"></span>
+          <span id="anQbankAccNote" class="text-xs text-zinc-300"></span>
         </div>
         <div class="relative h-72"><canvas id="chartQbankAccuracy"></canvas></div>
       </div>
@@ -600,38 +600,38 @@
     <!-- ==================== TAB 6: WHAT-IF SIMULATOR ==================== -->
     <section id="viewSimulator" class="hidden space-y-4">
       <div class="cyber-card rounded-2xl p-4 sm:p-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/15 pb-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3.5">
           <div>
-            <h2 class="text-base font-bold text-cyan-50">What-If Timeline Simulator</h2>
-            <p class="text-xs text-slate-400">Test missed days, extra rest days, and pace changes without altering your real schedule</p>
+            <h2 class="text-base font-bold text-zinc-50">What-If Timeline Simulator</h2>
+            <p class="text-xs text-zinc-400">Test missed days, extra rest days, and pace changes without altering your real schedule</p>
           </div>
-          <button id="btnSimReset" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-200 hover:bg-cyan-500/15 transition">Reset Sliders</button>
+          <button id="btnSimReset" type="button" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-200 hover:bg-zinc-100/15 transition">Reset Sliders</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
-            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Simulated Missed Days</span><span id="simMissedVal" class="font-bold text-amber-400">0 days</span></div>
-            <input id="simMissed" type="range" min="0" max="30" value="0" class="w-full accent-cyan-400" />
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-zinc-300 font-medium">Simulated Missed Days</span><span id="simMissedVal" class="font-bold text-amber-400">0 days</span></div>
+            <input id="simMissed" type="range" min="0" max="30" value="0" class="w-full accent-zinc-100" />
           </div>
-          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
-            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Additional Rest Days</span><span id="simRestVal" class="font-bold text-slate-300">0 days</span></div>
-            <input id="simRest" type="range" min="0" max="20" value="0" class="w-full accent-cyan-400" />
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-zinc-300 font-medium">Additional Rest Days</span><span id="simRestVal" class="font-bold text-zinc-300">0 days</span></div>
+            <input id="simRest" type="range" min="0" max="20" value="0" class="w-full accent-zinc-100" />
           </div>
-          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
-            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Daily New AnKing Cards</span><span id="simCardsVal" class="font-bold text-emerald-400">95 / day</span></div>
-            <input id="simCards" type="range" min="40" max="200" step="5" value="95" class="w-full accent-cyan-400" />
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-zinc-300 font-medium">Daily New AnKing Cards</span><span id="simCardsVal" class="font-bold text-emerald-400">95 / day</span></div>
+            <input id="simCards" type="range" min="40" max="200" step="5" value="95" class="w-full accent-zinc-100" />
           </div>
-          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
-            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">BnB Playback Speed</span><span id="simSpeedVal" class="font-bold text-cyan-300">1.5x</span></div>
-            <input id="simSpeed" type="range" min="1" max="2" step="0.25" value="1.5" class="w-full accent-cyan-400" />
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-zinc-300 font-medium">BnB Playback Speed</span><span id="simSpeedVal" class="font-bold text-zinc-300">1.5x</span></div>
+            <input id="simSpeed" type="range" min="1" max="2" step="0.25" value="1.5" class="w-full accent-zinc-100" />
           </div>
-          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
-            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Daily BnB Video Time</span><span id="simVidHrsVal" class="font-bold text-cyan-300">1.0 hr/d</span></div>
-            <input id="simVidHrs" type="range" min="0.5" max="4" step="0.25" value="1" class="w-full accent-cyan-400" />
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-zinc-300 font-medium">Daily BnB Video Time</span><span id="simVidHrsVal" class="font-bold text-zinc-300">1.0 hr/d</span></div>
+            <input id="simVidHrs" type="range" min="0.5" max="4" step="0.25" value="1" class="w-full accent-zinc-100" />
           </div>
-          <div class="bg-slate-900/70 border border-cyan-500/20 rounded-xl p-3.5 space-y-2">
-            <div class="flex justify-between text-xs"><span class="text-slate-300 font-medium">Daily QBank Target</span><span id="simQsVal" class="font-bold text-fuchsia-400">25 Qs/d</span></div>
-            <input id="simQs" type="range" min="10" max="100" step="5" value="25" class="w-full accent-cyan-400" />
+          <div class="bg-zinc-900/70 border border-zinc-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-xs"><span class="text-zinc-300 font-medium">Daily QBank Target</span><span id="simQsVal" class="font-bold text-zinc-300">25 Qs/d</span></div>
+            <input id="simQs" type="range" min="10" max="100" step="5" value="25" class="w-full accent-zinc-100" />
           </div>
         </div>
 
@@ -643,84 +643,84 @@
   </main>
 
   <!-- Backup / Import Modal -->
-  <div id="modalBackup" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalBackup" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="cyber-card rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-cyan-50">Backup &amp; Restore Progress</h3>
-        <button id="btnCloseBackup" type="button" class="p-1 text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <h3 class="text-base font-bold text-zinc-50">Backup &amp; Restore Progress</h3>
+        <button id="btnCloseBackup" type="button" class="p-1 text-zinc-400 hover:text-zinc-700"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
-      <p class="text-xs text-slate-300">Your checklist saves automatically in this browser. Copy or download a JSON backup to transfer progress to another device.</p>
+      <p class="text-xs text-zinc-300">Your checklist saves automatically in this browser. Copy or download a JSON backup to transfer progress to another device.</p>
       <div class="flex flex-wrap gap-2">
-        <button id="btnDownloadJson" type="button" class="flex-1 px-3 py-2 text-xs font-semibold rounded-xl bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition">Download JSON</button>
-        <button id="btnCopyJson" type="button" class="flex-1 px-3 py-2 text-xs font-semibold rounded-xl border border-cyan-500/30 bg-slate-900 text-cyan-200 hover:bg-cyan-500/15 transition">Copy JSON</button>
+        <button id="btnDownloadJson" type="button" class="flex-1 px-3 py-2 text-xs font-semibold rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white transition">Download JSON</button>
+        <button id="btnCopyJson" type="button" class="flex-1 px-3 py-2 text-xs font-semibold rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-200 hover:bg-zinc-100/15 transition">Copy JSON</button>
       </div>
-      <div class="space-y-2 pt-2 border-t border-cyan-500/15">
+      <div class="space-y-2 pt-2 border-t border-zinc-800">
         <div class="flex items-center justify-between">
-          <label for="importJsonInput" class="block text-xs font-semibold text-cyan-200">Restore from Backup JSON</label>
-          <label class="text-[11px] font-semibold text-cyan-300 hover:underline cursor-pointer">
+          <label for="importJsonInput" class="block text-xs font-semibold text-zinc-200">Restore from Backup JSON</label>
+          <label class="text-[11px] font-semibold text-zinc-300 hover:underline cursor-pointer">
             Upload .json File
             <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
-        <textarea id="importJsonInput" rows="3" placeholder="Paste your saved JSON or upload a .json file..." class="w-full p-2.5 text-xs font-mono border border-cyan-500/25 rounded-xl bg-slate-950 text-cyan-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400"></textarea>
+        <textarea id="importJsonInput" rows="3" placeholder="Paste your saved JSON or upload a .json file..." class="w-full p-2.5 text-xs font-mono border border-zinc-800 rounded-xl bg-zinc-950 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500"></textarea>
         <div id="importConfirmBox" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs text-amber-200 space-y-2">
           <div>This will overwrite your current saved progress. Are you sure?</div>
           <div class="flex gap-2">
-            <button id="btnCancelImport" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
-            <button id="btnConfirmImport" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold hover:bg-emerald-400">Confirm Overwrite</button>
+            <button id="btnCancelImport" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800">Cancel</button>
+            <button id="btnConfirmImport" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 font-semibold hover:bg-emerald-400">Confirm Overwrite</button>
           </div>
         </div>
-        <button id="btnImportJson" type="button" class="w-full px-3 py-2 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition">Restore Progress</button>
+        <button id="btnImportJson" type="button" class="w-full px-3 py-2 text-xs font-semibold rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white transition">Restore Progress</button>
       </div>
     </div>
   </div>
 
   <!-- Reset Confirmation Modal -->
-  <div id="modalReset" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalReset" class="hidden fixed inset-0 z-50 bg-zinc-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="cyber-card rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
-      <h3 class="text-base font-bold text-cyan-50">Reset All Progress?</h3>
-      <p class="text-xs text-slate-300">This clears all checked daily items, missed-day shifts, module ticks, QBank counts, and NBME scores back to Day 1.</p>
+      <h3 class="text-base font-bold text-zinc-50">Reset All Progress?</h3>
+      <p class="text-xs text-zinc-300">This clears all checked daily items, missed-day shifts, module ticks, QBank counts, and NBME scores back to Day 1.</p>
       <div class="flex justify-end gap-2">
-        <button id="btnCancelReset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
+        <button id="btnCancelReset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-zinc-700 text-zinc-300 hover:bg-zinc-800">Cancel</button>
         <button id="btnConfirmReset" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-rose-600 text-white hover:bg-rose-700">Yes, Reset Everything</button>
       </div>
     </div>
   </div>
 
   <!-- Intelligent Reschedule Preview Modal -->
-  <div id="modalReschedule" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modalReschedule" class="hidden fixed inset-0 z-50 bg-zinc-900/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="cyber-card rounded-2xl max-w-2xl w-full p-5 shadow-2xl space-y-4 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-cyan-500/15 pb-3">
+      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
         <div>
-          <h3 class="text-base font-bold text-cyan-50">Intelligent Reschedule Preview</h3>
-          <p class="text-xs text-slate-400">Redistributes incomplete past tasks across upcoming Study days while preserving exams, block finals, and rest days.</p>
+          <h3 class="text-base font-bold text-zinc-50">Intelligent Reschedule Preview</h3>
+          <p class="text-xs text-zinc-400">Redistributes incomplete past tasks across upcoming Study days while preserving exams, block finals, and rest days.</p>
         </div>
-        <button id="btnCloseReschedule" type="button" class="p-1 text-slate-400 hover:text-cyan-200"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <button id="btnCloseReschedule" type="button" class="p-1 text-zinc-400 hover:text-zinc-200"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div class="flex flex-wrap items-center gap-3 text-xs">
-        <label class="flex items-center gap-1.5 text-slate-300">
+        <label class="flex items-center gap-1.5 text-zinc-300">
           Max extra video mins/day:
-          <input id="reschedMaxMins" type="number" min="15" max="90" value="35" class="w-16 px-2 py-1 rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-100 text-right" />
+          <input id="reschedMaxMins" type="number" min="15" max="90" value="35" class="w-16 px-2 py-1 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-100 text-right" />
         </label>
-        <label class="flex items-center gap-1.5 text-slate-300">
+        <label class="flex items-center gap-1.5 text-zinc-300">
           Max extra cards/day:
-          <input id="reschedMaxCards" type="number" min="15" max="150" value="45" class="w-16 px-2 py-1 rounded-lg border border-cyan-500/30 bg-slate-900 text-cyan-100 text-right" />
+          <input id="reschedMaxCards" type="number" min="15" max="150" value="45" class="w-16 px-2 py-1 rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-100 text-right" />
         </label>
-        <button id="btnRecomputePreview" type="button" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 font-semibold">Recalculate Preview</button>
+        <button id="btnRecomputePreview" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-100/15 text-zinc-300 border border-zinc-800 hover:bg-zinc-100/25 font-semibold">Recalculate Preview</button>
       </div>
       <div id="reschedulePreviewBody" class="overflow-y-auto flex-1 space-y-2 text-xs pr-1"></div>
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-cyan-500/15">
-        <button id="btnClearReschedule" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">Clear Previous Reschedules</button>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-800">
+        <button id="btnClearReschedule" type="button" class="px-3 py-2 text-xs font-semibold rounded-xl border border-zinc-700 text-zinc-300 hover:bg-zinc-800">Clear Previous Reschedules</button>
         <div class="flex gap-2">
-          <button id="btnCancelReschedule" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800">Cancel</button>
-          <button id="btnApproveReschedule" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:from-cyan-300 hover:to-teal-300 cyber-glow">Approve &amp; Apply Changes</button>
+          <button id="btnCancelReschedule" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-zinc-700 text-zinc-300 hover:bg-zinc-800">Cancel</button>
+          <button id="btnApproveReschedule" type="button" class="px-4 py-2 text-xs font-semibold rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white cyber-glow">Approve &amp; Apply Changes</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-xs bg-slate-950 border border-cyan-400/50 text-cyan-200 text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl cyber-glow"></div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-xs bg-zinc-950 border border-zinc-600 text-zinc-200 text-xs font-medium px-4 py-2.5 rounded-xl shadow-2xl cyber-glow"></div>
 
   <script>
     (function () {
@@ -1278,7 +1278,7 @@
           }
           if (day.cards > 0) {
             const cardEst = Math.max(10, Math.round(day.cards * 0.45));
-            const tagHint = day.ankiTag ? ` <span class="block text-[11px] font-mono text-cyan-400/90 mt-0.5">Tag: ${day.ankiTag}</span>` : '';
+            const tagHint = day.ankiTag ? ` <span class="block text-[11px] font-mono text-zinc-400 mt-0.5">Tag: ${day.ankiTag}</span>` : '';
             items.push({ key: 'newCards', category: 'anki', label: `Unsuspend & complete ${day.cards} new AnKing cards${tagHint}`, est: `~${cardEst}m` });
           }
           items.push({ key: 'reviews', category: 'anki', label: 'Complete all due daily AnKing review cards', est: `~${day.revMins || 35}m` });
@@ -1370,8 +1370,8 @@
         document.querySelectorAll('.block-filter-btn').forEach(btn => {
           const isAct = btn.dataset.blockfilter === activeFilter;
           btn.className = isAct
-            ? 'block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-cyan-400 text-slate-950'
-            : 'block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-slate-900 text-slate-300 border border-cyan-500/20 hover:border-cyan-400/40';
+            ? 'block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-zinc-100 text-zinc-950'
+            : 'block-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-zinc-600';
         });
 
         const visibleTasks = allBlockTasks.filter(t => {
@@ -1385,23 +1385,23 @@
 
         const listEl = document.getElementById('currentBlockChecklist');
         if (!visibleTasks.length) {
-          listEl.innerHTML = `<div class="text-xs text-slate-400 py-4 text-center rounded-xl border border-cyan-500/15 bg-slate-900/50">${activeFilter === 'remaining' ? 'All tasks in this block are completed!' : 'No tasks match this filter.'}</div>`;
+          listEl.innerHTML = `<div class="text-xs text-zinc-400 py-4 text-center rounded-xl border border-zinc-800 bg-zinc-900/50">${activeFilter === 'remaining' ? 'All tasks in this block are completed!' : 'No tasks match this filter.'}</div>`;
           return;
         }
 
         listEl.innerHTML = visibleTasks.map(t => {
           const isSelectedDay = t.date === state.selectedDate;
           return `
-            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${t.checked ? 'border-emerald-500/30 bg-emerald-500/10' : isSelectedDay ? 'border-cyan-400/45 bg-cyan-500/10' : 'border-cyan-500/15 bg-slate-900/70 hover:border-cyan-400/35'} transition">
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${t.checked ? 'border-emerald-500/30 bg-emerald-500/10' : isSelectedDay ? 'border-zinc-600 bg-zinc-100/10' : 'border-zinc-800 bg-zinc-900/70 hover:border-zinc-600'} transition">
               <label class="flex items-start gap-2.5 min-w-0 flex-1 cursor-pointer">
-                <input type="checkbox" data-bdate="${t.date}" data-bkey="${t.key}" ${t.checked ? 'checked' : ''} class="block-check-input mt-0.5 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0" />
+                <input type="checkbox" data-bdate="${t.date}" data-bkey="${t.key}" ${t.checked ? 'checked' : ''} class="block-check-input mt-0.5 w-4 h-4 rounded accent-zinc-100 cursor-pointer shrink-0" />
                 <div class="min-w-0 flex-1">
-                  <span class="text-xs sm:text-sm ${t.checked ? 'line-through text-slate-400' : 'text-slate-200'} leading-snug">${t.label}</span>
+                  <span class="text-xs sm:text-sm ${t.checked ? 'line-through text-zinc-400' : 'text-zinc-200'} leading-snug">${t.label}</span>
                 </div>
               </label>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-jumpdate="${t.date}" class="block-jump-date px-2 py-0.5 text-[10px] font-semibold rounded-md ${isSelectedDay ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:text-cyan-300 border border-slate-700'} transition" title="Open this day in Today view">${formatShortDate(t.date)}</button>
-                ${t.est ? `<span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-800/90 text-cyan-300 border border-cyan-500/25">${t.est}</span>` : ''}
+                <button type="button" data-jumpdate="${t.date}" class="block-jump-date px-2 py-0.5 text-[10px] font-semibold rounded-md ${isSelectedDay ? 'bg-zinc-100 text-zinc-950' : 'bg-zinc-800 text-zinc-300 hover:text-zinc-300 border border-zinc-700'} transition" title="Open this day in Today view">${formatShortDate(t.date)}</button>
+                ${t.est ? `<span class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-semibold rounded-md bg-zinc-800/90 text-zinc-300 border border-zinc-800">${t.est}</span>` : ''}
               </div>
             </div>
           `;
@@ -1455,11 +1455,11 @@
           statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30';
         } else {
           statusBadge.textContent = 'In Progress';
-          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700';
+          statusBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700';
         }
 
         const isRealToday = day.date === getLocalTodayIso();
-        document.getElementById('todayHeading').innerHTML = `${formatPrettyDate(day.date)}${isRealToday ? ' <span class="ml-2 align-middle px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-cyan-400 text-slate-950">Today</span>' : ''}`;
+        document.getElementById('todayHeading').innerHTML = `${formatPrettyDate(day.date)}${isRealToday ? ' <span class="ml-2 align-middle px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-zinc-100 text-zinc-950">Today</span>' : ''}`;
         document.getElementById('todayFocusText').textContent = day.focus;
         document.getElementById('todayTargetHrs').textContent = `${day.hrs}h`;
         document.getElementById('todayTargetCards').textContent = day.cards.toLocaleString();
@@ -1473,12 +1473,12 @@
         container.innerHTML = items.map(it => {
           const isChecked = !!checks[it.key];
           return `
-            <label class="check-item flex items-center justify-between gap-3 p-3 rounded-xl border ${isChecked ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-cyan-500/20 bg-slate-900/75 hover:border-cyan-400/45 hover:bg-slate-900'} cursor-pointer transition">
+            <label class="check-item flex items-center justify-between gap-3 p-3 rounded-xl border ${isChecked ? 'border-emerald-500/30 bg-emerald-500/10' : 'border-zinc-800 bg-zinc-900/75 hover:border-zinc-600 hover:bg-zinc-900'} cursor-pointer transition">
               <div class="flex items-start gap-3 min-w-0 flex-1">
-                <input type="checkbox" data-checkkey="${it.key}" ${isChecked ? 'checked' : ''} class="daily-check-input mt-0.5 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0" />
-                <span class="text-sm text-slate-200 leading-snug">${it.label}</span>
+                <input type="checkbox" data-checkkey="${it.key}" ${isChecked ? 'checked' : ''} class="daily-check-input mt-0.5 w-4 h-4 rounded accent-zinc-100 cursor-pointer shrink-0" />
+                <span class="text-sm text-zinc-200 leading-snug">${it.label}</span>
               </div>
-              ${it.est ? `<span class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-md bg-slate-800/90 text-cyan-300 border border-cyan-500/25">${it.est}</span>` : ''}
+              ${it.est ? `<span class="shrink-0 px-2 py-0.5 text-[11px] font-semibold rounded-md bg-zinc-800/90 text-zinc-300 border border-zinc-800">${it.est}</span>` : ''}
             </label>
           `;
         }).join('');
@@ -1502,28 +1502,28 @@
         const doneLbl = document.getElementById('btnToggleDayDoneLabel');
         if (day.done) {
           doneLbl.textContent = 'Completed (Undo)';
-          doneBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+          doneBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-zinc-800 text-zinc-300 border border-zinc-700 hover:bg-zinc-700 transition';
         } else {
           doneLbl.textContent = 'Mark Day Complete';
-          doneBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950 hover:from-cyan-300 hover:to-teal-300 transition cyber-glow';
+          doneBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white transition cyber-glow';
         }
 
         // Render Upcoming 5 days
         const nextFive = schedule.slice(idx + 1, idx + 6);
         const upEl = document.getElementById('upcomingPreview');
         if (!nextFive.length) {
-          upEl.innerHTML = '<div class="text-xs text-slate-500 py-2">You have reached Exam Day!</div>';
+          upEl.innerHTML = '<div class="text-xs text-zinc-500 py-2">You have reached Exam Day!</div>';
         } else {
           upEl.innerHTML = nextFive.map(d => `
-            <button type="button" data-jumpdate="${d.date}" class="upcoming-row w-full py-2.5 flex items-center justify-between gap-3 text-left hover:bg-cyan-500/10 px-2 rounded-lg transition">
+            <button type="button" data-jumpdate="${d.date}" class="upcoming-row w-full py-2.5 flex items-center justify-between gap-3 text-left hover:bg-zinc-100/10 px-2 rounded-lg transition">
               <div class="min-w-0">
-                <div class="text-xs font-semibold text-cyan-100">${formatShortDate(d.date)} <span class="text-[11px] font-medium text-slate-400 ml-1">(${d.dayType})</span>${d.hasCarryIn ? ' <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300">+Rolled</span>' : ''}</div>
-                <div class="text-xs text-slate-200 font-medium truncate">${d.vidSummary ? `BnB: ${d.vidSummary}` : d.focus}</div>
-                ${d.vidSummary ? `<div class="text-[11px] text-slate-400 truncate">${d.focus}</div>` : ''}
+                <div class="text-xs font-semibold text-zinc-100">${formatShortDate(d.date)} <span class="text-[11px] font-medium text-zinc-400 ml-1">(${d.dayType})</span>${d.hasCarryIn ? ' <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-amber-500/20 text-amber-300">+Rolled</span>' : ''}</div>
+                <div class="text-xs text-zinc-200 font-medium truncate">${d.vidSummary ? `BnB: ${d.vidSummary}` : d.focus}</div>
+                ${d.vidSummary ? `<div class="text-[11px] text-zinc-400 truncate">${d.focus}</div>` : ''}
               </div>
-              <div class="text-right shrink-0 text-[11px] font-medium text-slate-400">
+              <div class="text-right shrink-0 text-[11px] font-medium text-zinc-400">
                 ${d.cards > 0 ? `<span class="text-emerald-400 font-semibold">${d.cards}c</span>` : ''}
-                ${d.qs > 0 ? `<span class="text-fuchsia-400 font-semibold ml-1.5">${d.qs}Q</span>` : ''}
+                ${d.qs > 0 ? `<span class="text-zinc-300 font-semibold ml-1.5">${d.qs}Q</span>` : ''}
               </div>
             </button>
           `).join('');
@@ -1562,33 +1562,33 @@
         const typeOptions = ['Study', 'Buffer', 'Rest', 'Missed', 'Final Prep', 'School Final', 'NBME / SA', 'Exam Day'];
 
         tbody.innerHTML = filtered.map(d => {
-          let rowCls = 'hover:bg-cyan-500/5';
+          let rowCls = 'hover:bg-zinc-100/5';
           if (d.dayType === 'Missed') rowCls = 'bg-amber-500/10';
-          else if (d.dayType === 'Buffer' || d.dayType === 'Rest') rowCls = 'bg-slate-900/60';
-          else if (d.dayType === 'NBME / SA') rowCls = 'bg-fuchsia-500/10';
+          else if (d.dayType === 'Buffer' || d.dayType === 'Rest') rowCls = 'bg-zinc-900/60';
+          else if (d.dayType === 'NBME / SA') rowCls = 'bg-zinc-800/80';
           else if (d.dayType === 'School Final' || d.dayType === 'Exam Day') rowCls = 'bg-rose-500/10';
           else if (d.done) rowCls = 'bg-emerald-500/10';
 
           return `
             <tr class="${rowCls}">
               <td class="py-2 px-3 text-center">
-                <input type="checkbox" data-done-date="${d.date}" ${d.done ? 'checked' : ''} class="sched-done-cb w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+                <input type="checkbox" data-done-date="${d.date}" ${d.done ? 'checked' : ''} class="sched-done-cb w-4 h-4 rounded accent-zinc-100 cursor-pointer" />
               </td>
               <td class="py-2 px-3 whitespace-nowrap">
-                <button type="button" data-open-date="${d.date}" class="sched-open-btn font-semibold text-cyan-300 hover:underline text-left">${d.date}</button>
-                <div class="text-[11px] text-slate-400">${formatShortDate(d.date).split(',')[0]}</div>
+                <button type="button" data-open-date="${d.date}" class="sched-open-btn font-semibold text-zinc-300 hover:underline text-left">${d.date}</button>
+                <div class="text-[11px] text-zinc-400">${formatShortDate(d.date).split(',')[0]}</div>
               </td>
               <td class="py-2 px-3">
-                <select data-type-date="${d.date}" class="sched-type-sel px-2 py-1 text-xs rounded-lg border border-cyan-500/25 bg-slate-900 text-slate-200">
+                <select data-type-date="${d.date}" class="sched-type-sel px-2 py-1 text-xs rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-200">
                   ${typeOptions.map(opt => `<option value="${opt}" ${d.dayType === opt ? 'selected' : ''}>${opt}</option>`).join('')}
                 </select>
               </td>
               <td class="py-2 px-3">
-                <div class="font-medium text-slate-100 ${d.done ? 'line-through text-slate-500' : ''}">${d.vidSummary ? `BnB: ${d.vidSummary}` : d.focus}</div>
-                <div class="text-[11px] text-slate-400">${d.vidSummary ? `${d.focus} · ` : ''}${d.phase}${d.studyNum ? ` · Day #${d.studyNum}` : ''}</div>
+                <div class="font-medium text-zinc-100 ${d.done ? 'line-through text-zinc-500' : ''}">${d.vidSummary ? `BnB: ${d.vidSummary}` : d.focus}</div>
+                <div class="text-[11px] text-zinc-400">${d.vidSummary ? `${d.focus} · ` : ''}${d.phase}${d.studyNum ? ` · Day #${d.studyNum}` : ''}</div>
               </td>
               <td class="py-2 px-3 text-right font-medium text-emerald-400">${d.cards > 0 ? d.cards : '—'}</td>
-              <td class="py-2 px-3 text-right font-medium text-fuchsia-400">${d.qs > 0 ? d.qs : '—'}</td>
+              <td class="py-2 px-3 text-right font-medium text-zinc-300">${d.qs > 0 ? d.qs : '—'}</td>
             </tr>
           `;
         }).join('');
@@ -1626,7 +1626,7 @@
         const f = state.modFilter;
         document.querySelectorAll('.mod-filter-btn').forEach(b => {
           const active = b.dataset.modfilter === f;
-          b.className = `mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition ${active ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300 border border-cyan-500/20 hover:bg-cyan-500/15'}`;
+          b.className = `mod-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition ${active ? 'bg-zinc-100 text-zinc-950' : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-100/15'}`;
         });
 
         const list = ALL_MODULES.filter(m => f === 'ALL' || m.type === f);
@@ -1641,15 +1641,15 @@
             ? `${m.vids} vids · ${(m.mins / 60).toFixed(1)}h (${(m.mins / 90).toFixed(1)}h @1.5x) · ${m.cards.toLocaleString()} cards`
             : `${m.cards.toLocaleString()} tagged AnKing cards`;
           return `
-            <label class="check-item flex items-start gap-3 p-3.5 rounded-2xl border ${checked ? 'border-emerald-500/35 bg-emerald-500/10' : 'border-cyan-500/20 bg-slate-900/80 hover:border-cyan-400/50'} cursor-pointer transition">
-              <input type="checkbox" data-modid="${m.id}" ${checked ? 'checked' : ''} class="mod-cb mt-0.5 w-4 h-4 rounded accent-cyan-400 cursor-pointer shrink-0" />
+            <label class="check-item flex items-start gap-3 p-3.5 rounded-2xl border ${checked ? 'border-emerald-500/35 bg-emerald-500/10' : 'border-zinc-800 bg-zinc-900/80 hover:border-zinc-600'} cursor-pointer transition">
+              <input type="checkbox" data-modid="${m.id}" ${checked ? 'checked' : ''} class="mod-cb mt-0.5 w-4 h-4 rounded accent-zinc-100 cursor-pointer shrink-0" />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-sm font-semibold text-slate-100">${m.name}</span>
-                  <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${m.type === 'BNB' ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'bg-teal-500/15 text-teal-300 border border-teal-500/30'}">${m.type === 'BNB' ? 'B&B' : 'Sketchy'}</span>
+                  <span class="text-sm font-semibold text-zinc-100">${m.name}</span>
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${m.type === 'BNB' ? 'bg-zinc-100/15 text-zinc-300 border border-zinc-800' : 'bg-zinc-800/80 text-zinc-300 border border-teal-500/30'}">${m.type === 'BNB' ? 'B&B' : 'Sketchy'}</span>
                 </div>
-                <div class="text-xs text-slate-400 mt-0.5">${meta}</div>
-                <div class="text-[11px] text-slate-500 mt-0.5">${m.phase}</div>
+                <div class="text-xs text-zinc-400 mt-0.5">${meta}</div>
+                <div class="text-[11px] text-zinc-500 mt-0.5">${m.phase}</div>
               </div>
             </label>
           `;
@@ -1674,15 +1674,15 @@
           const checked = !!state.examDone[ex.id];
           const score = state.examScores[ex.id] || '';
           return `
-            <tr class="${checked ? 'bg-emerald-500/10' : 'hover:bg-cyan-500/5'}">
+            <tr class="${checked ? 'bg-emerald-500/10' : 'hover:bg-zinc-100/5'}">
               <td class="py-2.5 px-3 text-center">
-                <input type="checkbox" data-exid="${ex.id}" ${checked ? 'checked' : ''} class="ex-cb w-4 h-4 rounded accent-cyan-400 cursor-pointer" />
+                <input type="checkbox" data-exid="${ex.id}" ${checked ? 'checked' : ''} class="ex-cb w-4 h-4 rounded accent-zinc-100 cursor-pointer" />
               </td>
-              <td class="py-2.5 px-3 font-semibold text-slate-100 ${checked ? 'line-through text-slate-500' : ''}">${ex.name}</td>
-              <td class="py-2.5 px-3 text-cyan-300 whitespace-nowrap">${ex.date}</td>
-              <td class="py-2.5 px-3 text-right text-slate-300">${ex.qs}</td>
+              <td class="py-2.5 px-3 font-semibold text-zinc-100 ${checked ? 'line-through text-zinc-500' : ''}">${ex.name}</td>
+              <td class="py-2.5 px-3 text-zinc-300 whitespace-nowrap">${ex.date}</td>
+              <td class="py-2.5 px-3 text-right text-zinc-300">${ex.qs}</td>
               <td class="py-2.5 px-3 text-right">
-                <input type="text" data-exscore="${ex.id}" value="${score}" placeholder="e.g. 72%" class="ex-score w-20 px-2 py-1 text-xs text-right border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+                <input type="text" data-exscore="${ex.id}" value="${score}" placeholder="e.g. 72%" class="ex-score w-20 px-2 py-1 text-xs text-right border border-zinc-800 rounded-lg bg-zinc-900 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-500" />
               </td>
             </tr>
           `;
@@ -1712,22 +1712,22 @@
           const val = Number(state.qbankDone[s.id]) || 0;
           const pct = Math.min(100, Math.round((val / s.total) * 100));
           return `
-            <div class="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-cyan-500/5">
+            <div class="p-3.5 flex flex-wrap items-center justify-between gap-3 hover:bg-zinc-100/5">
               <div class="flex-1 min-w-[200px]">
                 <div class="flex items-center justify-between text-xs sm:text-sm">
-                  <span class="font-semibold text-slate-100">${s.name}</span>
-                  <span class="text-xs font-medium text-cyan-300">${val} / ${s.total} (${pct}%)</span>
+                  <span class="font-semibold text-zinc-100">${s.name}</span>
+                  <span class="text-xs font-medium text-zinc-300">${val} / ${s.total} (${pct}%)</span>
                 </div>
-                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1.5 overflow-hidden">
+                <div class="w-full h-1.5 bg-zinc-800 rounded-full mt-1.5 overflow-hidden">
                   <div class="h-full bg-gradient-to-r from-cyan-400 to-fuchsia-400 rounded-full transition-all" style="width: ${pct}%"></div>
                 </div>
-                <div class="text-[11px] text-slate-400 mt-1">${s.phase}</div>
+                <div class="text-[11px] text-zinc-400 mt-1">${s.phase}</div>
               </div>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-addsys="${s.id}" data-delta="10" class="qb-add-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">+10</button>
-                <button type="button" data-addsys="${s.id}" data-delta="20" class="qb-add-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">+20</button>
-                <input type="number" min="0" max="${s.total}" value="${val}" data-inpsys="${s.id}" aria-label="${s.name} completed" class="qb-num-inp w-16 px-2 py-1 text-xs text-right border border-cyan-500/25 rounded-lg bg-slate-900 text-cyan-100" />
-                <input type="number" min="0" max="100" value="${state.qbankAccuracy && state.qbankAccuracy[s.id] !== undefined ? state.qbankAccuracy[s.id] : ''}" placeholder="Acc%" data-accsys="${s.id}" aria-label="${s.name} accuracy percent" class="qb-acc-inp w-16 px-2 py-1 text-xs text-right border border-fuchsia-500/25 rounded-lg bg-slate-900 text-fuchsia-200 placeholder-slate-500" />
+                <button type="button" data-addsys="${s.id}" data-delta="10" class="qb-add-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-zinc-100/15 text-zinc-300 border border-zinc-800 hover:bg-zinc-100/25 transition">+10</button>
+                <button type="button" data-addsys="${s.id}" data-delta="20" class="qb-add-btn px-2.5 py-1 text-xs font-semibold rounded-lg bg-zinc-100/15 text-zinc-300 border border-zinc-800 hover:bg-zinc-100/25 transition">+20</button>
+                <input type="number" min="0" max="${s.total}" value="${val}" data-inpsys="${s.id}" aria-label="${s.name} completed" class="qb-num-inp w-16 px-2 py-1 text-xs text-right border border-zinc-800 rounded-lg bg-zinc-900 text-zinc-100" />
+                <input type="number" min="0" max="100" value="${state.qbankAccuracy && state.qbankAccuracy[s.id] !== undefined ? state.qbankAccuracy[s.id] : ''}" placeholder="Acc%" data-accsys="${s.id}" aria-label="${s.name} accuracy percent" class="qb-acc-inp w-16 px-2 py-1 text-xs text-right border border-fuchsia-500/25 rounded-lg bg-zinc-900 text-fuchsia-200 placeholder-zinc-500" />
               </div>
             </div>
           `;
@@ -1802,7 +1802,7 @@
 
         let cellsHtml = '';
         for (let i = 0; i < startDow; i++) {
-          cellsHtml += '<div class="h-14 sm:h-16 rounded-xl bg-slate-950/30"></div>';
+          cellsHtml += '<div class="h-14 sm:h-16 rounded-xl bg-zinc-950/30"></div>';
         }
 
         let doneCount = 0, partialCount = 0, missedCount = 0, restCount = 0, examCount = 0;
@@ -1810,12 +1810,12 @@
           const iso = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(dNum).padStart(2, '0')}`;
           const day = schedMap[iso];
           if (!day) {
-            cellsHtml += `<div class="h-14 sm:h-16 rounded-xl bg-slate-950/30 flex items-center justify-center text-xs text-slate-700">${dNum}</div>`;
+            cellsHtml += `<div class="h-14 sm:h-16 rounded-xl bg-zinc-950/30 flex items-center justify-center text-xs text-zinc-700">${dNum}</div>`;
             continue;
           }
 
           const status = getDayCompletionState(day);
-          let circleCls = 'text-slate-300';
+          let circleCls = 'text-zinc-300';
           if (status === 'done') {
             doneCount++;
             circleCls = 'border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 font-bold shadow-[0_0_10px_rgba(52,211,153,0.35)]';
@@ -1827,7 +1827,7 @@
             circleCls = 'border-2 border-rose-500 bg-rose-500/20 text-rose-200 font-bold';
           } else if (status === 'rest') {
             restCount++;
-            circleCls = 'border-2 border-slate-500/70 bg-slate-700/30 text-slate-300';
+            circleCls = 'border-2 border-zinc-500/70 bg-zinc-700/30 text-zinc-300';
           } else if (status === 'exam') {
             examCount++;
             circleCls = 'border-2 border-sky-400 bg-sky-500/25 text-sky-200 font-bold shadow-[0_0_10px_rgba(56,189,248,0.35)]';
@@ -1836,13 +1836,13 @@
           const isRealToday = iso === getLocalTodayIso();
           const isSelected = (state.calSelectedDate || state.selectedDate) === iso;
           const cellBorder = isSelected
-            ? 'border-cyan-400 bg-cyan-500/15'
-            : (isRealToday ? 'border-cyan-400/80 bg-cyan-500/10 cyber-glow' : 'border-slate-800/80 bg-slate-900/60 hover:border-cyan-500/40 hover:bg-slate-900');
+            ? 'border-cyan-400 bg-zinc-100/15'
+            : (isRealToday ? 'border-cyan-400/80 bg-zinc-100/10 cyber-glow' : 'border-zinc-800/80 bg-zinc-900/60 hover:border-zinc-800 hover:bg-zinc-900');
 
           cellsHtml += `
             <button type="button" data-caldate="${iso}" class="cal-day-btn relative h-14 sm:h-16 rounded-xl border ${cellBorder} flex flex-col items-center justify-center transition p-1" title="${iso}${isRealToday ? ' (TODAY)' : ''} — ${day.dayType}: ${day.focus}">
               <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs sm:text-sm ${circleCls}">${dNum}</span>
-              ${isRealToday ? '<span class="text-[9px] font-bold uppercase tracking-wider text-cyan-300 leading-none mt-0.5">Today</span>' : ''}
+              ${isRealToday ? '<span class="text-[9px] font-bold uppercase tracking-wider text-zinc-300 leading-none mt-0.5">Today</span>' : ''}
             </button>
           `;
         }
@@ -1859,11 +1859,11 @@
 
         document.getElementById('calMonthStats').innerHTML = `
           <div>Click any date below to inspect its tasks, completed work, and missed work.</div>
-          <div class="font-medium text-slate-300 flex flex-wrap gap-2.5">
+          <div class="font-medium text-zinc-300 flex flex-wrap gap-2.5">
             <span class="text-emerald-400">${doneCount} done</span>
             <span class="text-amber-400">${partialCount} partial</span>
             <span class="text-rose-400">${missedCount} missed</span>
-            <span class="text-slate-400">${restCount} rest</span>
+            <span class="text-zinc-400">${restCount} rest</span>
             <span class="text-sky-400">${examCount} exams</span>
           </div>
         `;
@@ -1894,22 +1894,22 @@
         }
         const inspector = document.getElementById('calDayInspector');
         inspector.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/15 pb-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
             <div>
-              <div class="text-xs font-semibold text-cyan-400">${d.phase} · ${d.dayType}</div>
-              <h3 class="text-base font-bold text-slate-50">${formatPrettyDate(d.date)}</h3>
-              <p class="text-xs text-slate-300 mt-0.5">${d.focus}</p>
+              <div class="text-xs font-semibold text-zinc-400">${d.phase} · ${d.dayType}</div>
+              <h3 class="text-base font-bold text-zinc-50">${formatPrettyDate(d.date)}</h3>
+              <p class="text-xs text-zinc-300 mt-0.5">${d.focus}</p>
             </div>
-            <button type="button" id="btnCalOpenToday" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-cyan-400 text-slate-950 hover:bg-cyan-300 transition">Open in Today Tab</button>
+            <button type="button" id="btnCalOpenToday" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-zinc-100 text-zinc-950 hover:bg-white transition">Open in Today Tab</button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
             <div class="bg-emerald-500/5 border border-emerald-500/20 rounded-xl p-3">
               <div class="font-bold text-emerald-300 mb-1.5">Completed Work (${completedList.length})</div>
-              ${completedList.length ? `<ul class="space-y-1 text-slate-200">${completedList.map(x => `<li>✓ ${x}</li>`).join('')}</ul>` : '<div class="text-slate-500">No completed tasks recorded for this date.</div>'}
+              ${completedList.length ? `<ul class="space-y-1 text-zinc-200">${completedList.map(x => `<li>✓ ${x}</li>`).join('')}</ul>` : '<div class="text-zinc-500">No completed tasks recorded for this date.</div>'}
             </div>
             <div class="bg-rose-500/5 border border-rose-500/20 rounded-xl p-3">
               <div class="font-bold text-rose-300 mb-1.5">Remaining / Missed Work (${missedList.length})</div>
-              ${missedList.length ? `<ul class="space-y-1 text-slate-200">${missedList.map(x => `<li>• ${x}</li>`).join('')}</ul>` : '<div class="text-slate-500">No remaining tasks for this date.</div>'}
+              ${missedList.length ? `<ul class="space-y-1 text-zinc-200">${missedList.map(x => `<li>• ${x}</li>`).join('')}</ul>` : '<div class="text-zinc-500">No remaining tasks for this date.</div>'}
             </div>
           </div>
         `;
@@ -1963,10 +1963,10 @@
           { name: 'Coursology QBank', pct: qsPct, sub: `${qsDone.toLocaleString()} done · ${Math.max(0, 3660 - qsDone).toLocaleString()} left`, cls: 'from-fuchsia-400 to-cyan-400' },
         ];
         document.getElementById('dashResourceBars').innerHTML = bars.map(b => `
-          <div class="bg-slate-900/75 border border-cyan-500/15 rounded-xl p-3">
-            <div class="flex justify-between text-xs font-semibold"><span class="text-slate-200">${b.name}</span><span class="text-cyan-300">${b.pct}%</span></div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full my-1.5 overflow-hidden"><div class="h-full bg-gradient-to-r ${b.cls} rounded-full" style="width:${b.pct}%"></div></div>
-            <div class="text-[11px] text-slate-400">${b.sub}</div>
+          <div class="bg-zinc-900/75 border border-zinc-800 rounded-xl p-3">
+            <div class="flex justify-between text-xs font-semibold"><span class="text-zinc-200">${b.name}</span><span class="text-zinc-300">${b.pct}%</span></div>
+            <div class="w-full h-1.5 bg-zinc-800 rounded-full my-1.5 overflow-hidden"><div class="h-full bg-gradient-to-r ${b.cls} rounded-full" style="width:${b.pct}%"></div></div>
+            <div class="text-[11px] text-zinc-400">${b.sub}</div>
           </div>
         `).join('');
 
@@ -1985,10 +1985,10 @@
 
         document.getElementById('dashProductivityBadge').textContent = `Window ending ${state.selectedDate}`;
         document.getElementById('dashProdStats').innerHTML = `
-          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">7-Day Study Days</div><div class="text-sm font-bold text-cyan-200">${wkDone.length} / ${wkStudy.length}</div></div>
-          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">7-Day Est. Hours</div><div class="text-sm font-bold text-emerald-300">${wkHrs.toFixed(1)}h</div></div>
-          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">Monthly Study Days</div><div class="text-sm font-bold text-cyan-200">${moDone.length} / ${moStudy.length}</div></div>
-          <div class="bg-slate-900/60 rounded-xl p-2.5 border border-slate-800"><div class="text-[11px] text-slate-400">Monthly Est. Hours</div><div class="text-sm font-bold text-fuchsia-300">${moHrs.toFixed(1)}h</div></div>
+          <div class="bg-zinc-900/60 rounded-xl p-2.5 border border-zinc-800"><div class="text-[11px] text-zinc-400">7-Day Study Days</div><div class="text-sm font-bold text-zinc-200">${wkDone.length} / ${wkStudy.length}</div></div>
+          <div class="bg-zinc-900/60 rounded-xl p-2.5 border border-zinc-800"><div class="text-[11px] text-zinc-400">7-Day Est. Hours</div><div class="text-sm font-bold text-emerald-300">${wkHrs.toFixed(1)}h</div></div>
+          <div class="bg-zinc-900/60 rounded-xl p-2.5 border border-zinc-800"><div class="text-[11px] text-zinc-400">Monthly Study Days</div><div class="text-sm font-bold text-zinc-200">${moDone.length} / ${moStudy.length}</div></div>
+          <div class="bg-zinc-900/60 rounded-xl p-2.5 border border-zinc-800"><div class="text-[11px] text-zinc-400">Monthly Est. Hours</div><div class="text-sm font-bold text-zinc-300">${moHrs.toFixed(1)}h</div></div>
         `;
       }
 
@@ -2011,9 +2011,9 @@
         const pct = Math.min(100, Math.round((doneMins / totalMins) * 100));
 
         document.getElementById('bnbTrackerStats').innerHTML = `
-          <div class="bg-slate-900/80 border border-cyan-500/15 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Completed</div><div class="text-sm font-bold text-emerald-400">${(doneMins / 60).toFixed(1)}h (${pct}%)</div></div>
-          <div class="bg-slate-900/80 border border-cyan-500/15 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Remaining (${speed}x)</div><div class="text-sm font-bold text-cyan-300">${remHrsAtSpeed.toFixed(1)}h</div></div>
-          <div class="bg-slate-900/80 border border-cyan-500/15 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Base Left (1.0x)</div><div class="text-sm font-bold text-slate-200">${(remMins / 60).toFixed(1)}h</div></div>
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-2.5"><div class="text-[11px] text-zinc-400">Completed</div><div class="text-sm font-bold text-emerald-400">${(doneMins / 60).toFixed(1)}h (${pct}%)</div></div>
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-2.5"><div class="text-[11px] text-zinc-400">Remaining (${speed}x)</div><div class="text-sm font-bold text-zinc-300">${remHrsAtSpeed.toFixed(1)}h</div></div>
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-2.5"><div class="text-[11px] text-zinc-400">Base Left (1.0x)</div><div class="text-sm font-bold text-zinc-200">${(remMins / 60).toFixed(1)}h</div></div>
         `;
         document.getElementById('bnbTrackerBar').style.width = `${pct}%`;
 
@@ -2045,9 +2045,9 @@
 
         document.getElementById('ankiEstBadge').textContent = remCards === 0 ? 'Complete!' : `Est. Finish: ${estDate}`;
         document.getElementById('ankiTrackerReadout').innerHTML = `
-          <div class="bg-slate-900/80 border border-emerald-500/20 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Remaining Cards</div><div class="text-sm font-bold text-emerald-300">${remCards.toLocaleString()}</div><div class="text-[10px] text-slate-500">${studyDaysNeeded} study days</div></div>
-          <div class="bg-slate-900/80 border border-amber-500/20 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Proj. Peak Reviews</div><div class="text-sm font-bold text-amber-300">~${projPeakReviews}/day</div><div class="text-[10px] text-slate-500">~${projReviewHrs}h/d reviews</div></div>
-          <div class="bg-slate-900/80 border border-cyan-500/20 rounded-xl p-2.5"><div class="text-[11px] text-slate-400">Total Progress</div><div class="text-sm font-bold text-cyan-300">${Math.round((completedCards / 22835) * 100)}%</div><div class="text-[10px] text-slate-500">${completedCards.toLocaleString()} / 22,835</div></div>
+          <div class="bg-zinc-900/80 border border-emerald-500/20 rounded-xl p-2.5"><div class="text-[11px] text-zinc-400">Remaining Cards</div><div class="text-sm font-bold text-emerald-300">${remCards.toLocaleString()}</div><div class="text-[10px] text-zinc-500">${studyDaysNeeded} study days</div></div>
+          <div class="bg-zinc-900/80 border border-amber-500/20 rounded-xl p-2.5"><div class="text-[11px] text-zinc-400">Proj. Peak Reviews</div><div class="text-sm font-bold text-amber-300">~${projPeakReviews}/day</div><div class="text-[10px] text-zinc-500">~${projReviewHrs}h/d reviews</div></div>
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-2.5"><div class="text-[11px] text-zinc-400">Total Progress</div><div class="text-sm font-bold text-zinc-300">${Math.round((completedCards / 22835) * 100)}%</div><div class="text-[10px] text-zinc-500">${completedCards.toLocaleString()} / 22,835</div></div>
         `;
       }
 
@@ -2059,7 +2059,7 @@
 
       function renderAnalytics(schedule) {
         if (!window.Chart) return;
-        const gridColor = 'rgba(148, 163, 184, 0.12)';
+        const gridColor = 'rgba(255, 255, 255, 0.06)';
         const tickColor = '#94a3b8';
 
         // 1. Weekly Study Hours (group completed study days by week)
@@ -2080,7 +2080,7 @@
           type: 'bar',
           data: {
             labels: wkLabels.length ? wkLabels : ['No logged weeks yet'],
-            datasets: [{ label: 'Hours', data: wkData.length ? wkData : [0], backgroundColor: 'rgba(34, 211, 238, 0.7)', borderColor: '#22d3ee', borderWidth: 1, borderRadius: 6 }]
+            datasets: [{ label: 'Hours', data: wkData.length ? wkData : [0], backgroundColor: 'rgba(34, 211, 238, 0.7)', borderColor: '#f4f4f5', borderWidth: 1, borderRadius: 6 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: gridColor } }, y: { beginAtZero: true, ticks: { color: tickColor }, grid: { color: gridColor } } } }
         });
@@ -2120,7 +2120,7 @@
           type: 'bar',
           data: {
             labels: ['Boards & Beyond', 'AnKing', 'Sketchy', 'Coursology QBank', 'NBMEs / SAs'],
-            datasets: [{ label: '% Complete', data: [bnbPct, ankiPct, skPct, qbPct, exPct], backgroundColor: ['#22d3ee', '#34d399', '#2dd4bf', '#e879f9', '#38bdf8'], borderRadius: 6 }]
+            datasets: [{ label: '% Complete', data: [bnbPct, ankiPct, skPct, qbPct, exPct], backgroundColor: ['#f4f4f5', '#34d399', '#2dd4bf', '#a1a1aa', '#d4d4d8'], borderRadius: 6 }]
           },
           options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } }, y: { ticks: { color: '#e2e8f0', font: { size: 11 } }, grid: { display: false } } } }
         });
@@ -2133,7 +2133,7 @@
           type: 'line',
           data: {
             labels: scoredExams.length ? scoredExams.map(e => e.name.replace(' (Coursology)', '').replace(' (of 7)', '')) : ['No scores logged'],
-            datasets: [{ label: 'Score / EPC %', data: scoredExams.length ? scoredExams.map(e => parseFloat(state.examScores[e.id])) : [0], borderColor: '#e879f9', backgroundColor: 'rgba(232, 121, 249, 0.15)', fill: true, tension: 0.25, pointRadius: 5 }]
+            datasets: [{ label: 'Score / EPC %', data: scoredExams.length ? scoredExams.map(e => parseFloat(state.examScores[e.id])) : [0], borderColor: '#a1a1aa', backgroundColor: 'rgba(232, 121, 249, 0.15)', fill: true, tension: 0.25, pointRadius: 5 }]
           },
           options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tickColor, font: { size: 10 } }, grid: { color: gridColor } }, y: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } } } }
         });
@@ -2146,7 +2146,7 @@
           type: 'bar',
           data: {
             labels: accSystems.length ? accSystems.map(s => s.name) : ['No system accuracy logged yet'],
-            datasets: [{ label: 'Accuracy %', data: accSystems.length ? accSystems.map(s => state.qbankAccuracy[s.id]) : [0], backgroundColor: 'rgba(56, 189, 248, 0.75)', borderColor: '#38bdf8', borderWidth: 1, borderRadius: 5 }]
+            datasets: [{ label: 'Accuracy %', data: accSystems.length ? accSystems.map(s => state.qbankAccuracy[s.id]) : [0], backgroundColor: 'rgba(56, 189, 248, 0.75)', borderColor: '#d4d4d8', borderWidth: 1, borderRadius: 5 }]
           },
           options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, ticks: { color: tickColor }, grid: { color: gridColor } }, y: { ticks: { color: '#e2e8f0', font: { size: 10 } }, grid: { display: false } } } }
         });
@@ -2197,10 +2197,10 @@
         const dedicatedMargin = netAvailDays - Math.max(cardsDays, bnbDays);
 
         document.getElementById('simResultsGrid').innerHTML = `
-          <div class="bg-slate-900/80 border border-emerald-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Projected AnKing Finish</div><div class="text-base font-bold text-emerald-300 mt-1">${ankiFinish}</div><div class="text-[11px] text-slate-500">${cardsDays} study days needed</div></div>
-          <div class="bg-slate-900/80 border border-cyan-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Projected BnB Finish (${speed}x)</div><div class="text-base font-bold text-cyan-300 mt-1">${bnbFinish}</div><div class="text-[11px] text-slate-500">${remBnbHrs.toFixed(1)}h across ${bnbDays} days</div></div>
-          <div class="bg-slate-900/80 border border-fuchsia-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Projected QBank Finish</div><div class="text-base font-bold text-fuchsia-300 mt-1">${qbankFinish}</div><div class="text-[11px] text-slate-500">${remQs.toLocaleString()} Qs across ${qbankDays} days</div></div>
-          <div class="bg-slate-900/80 border border-sky-500/25 rounded-xl p-3.5"><div class="text-[11px] text-slate-400">Dedicated Revision Margin</div><div class="text-base font-bold ${dedicatedMargin >= 30 ? 'text-emerald-300' : (dedicatedMargin >= 0 ? 'text-amber-300' : 'text-rose-400')} mt-1">${dedicatedMargin} study days</div><div class="text-[11px] text-slate-500">Net study days left: ${netAvailDays}</div></div>
+          <div class="bg-zinc-900/80 border border-emerald-500/25 rounded-xl p-3.5"><div class="text-[11px] text-zinc-400">Projected AnKing Finish</div><div class="text-base font-bold text-emerald-300 mt-1">${ankiFinish}</div><div class="text-[11px] text-zinc-500">${cardsDays} study days needed</div></div>
+          <div class="bg-zinc-900/80 border border-zinc-800 rounded-xl p-3.5"><div class="text-[11px] text-zinc-400">Projected BnB Finish (${speed}x)</div><div class="text-base font-bold text-zinc-300 mt-1">${bnbFinish}</div><div class="text-[11px] text-zinc-500">${remBnbHrs.toFixed(1)}h across ${bnbDays} days</div></div>
+          <div class="bg-zinc-900/80 border border-fuchsia-500/25 rounded-xl p-3.5"><div class="text-[11px] text-zinc-400">Projected QBank Finish</div><div class="text-base font-bold text-zinc-300 mt-1">${qbankFinish}</div><div class="text-[11px] text-zinc-500">${remQs.toLocaleString()} Qs across ${qbankDays} days</div></div>
+          <div class="bg-zinc-900/80 border border-sky-500/25 rounded-xl p-3.5"><div class="text-[11px] text-zinc-400">Dedicated Revision Margin</div><div class="text-base font-bold ${dedicatedMargin >= 30 ? 'text-emerald-300' : (dedicatedMargin >= 0 ? 'text-amber-300' : 'text-rose-400')} mt-1">${dedicatedMargin} study days</div><div class="text-[11px] text-zinc-500">Net study days left: ${netAvailDays}</div></div>
         `;
 
         const verdict = document.getElementById('simVerdictBanner');
@@ -2307,19 +2307,19 @@
         }
         const targetEntries = Object.entries(addonsPatch).filter(([, v]) => v.videos.length || v.cards || v.qs);
         body.innerHTML = `
-          <div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-200">
+          <div class="p-3 rounded-xl bg-zinc-100/10 border border-zinc-800 text-zinc-200">
             Found <strong>${missedPool.length}</strong> incomplete day(s) on/before ${state.selectedDate}. Redistributing evenly across <strong>${targetEntries.length}</strong> upcoming Study day(s) (finals, NBMEs, and rest days untouched).
           </div>
           <div class="space-y-2 mt-2">
             ${targetEntries.map(([dt, add]) => `
-              <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="font-bold text-cyan-300">${dt} (${formatShortDate(dt)})</div>
-                  <div class="text-slate-300 mt-0.5">${add.videos.length ? `+${add.videos.length} BnB video(s): ${add.videos.map(v => `${v[0]} (${v[1]}m)`).join(', ')}` : 'No extra videos'}</div>
+                  <div class="font-bold text-zinc-300">${dt} (${formatShortDate(dt)})</div>
+                  <div class="text-zinc-300 mt-0.5">${add.videos.length ? `+${add.videos.length} BnB video(s): ${add.videos.map(v => `${v[0]} (${v[1]}m)`).join(', ')}` : 'No extra videos'}</div>
                 </div>
                 <div class="text-right font-semibold space-x-2">
                   ${add.cards ? `<span class="text-emerald-400">+${add.cards} cards</span>` : ''}
-                  ${add.qs ? `<span class="text-fuchsia-400">+${add.qs} Qs</span>` : ''}
+                  ${add.qs ? `<span class="text-zinc-300">+${add.qs} Qs</span>` : ''}
                 </div>
               </div>
             `).join('')}
